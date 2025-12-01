@@ -55,7 +55,7 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6">
-            {navLinks.map(link => <Link key={link.href} to={link.href} className={`text-sm font-medium transition-colors ${location.pathname === link.href ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}>
+            {navLinks.map(link => <Link key={link.href} to={link.href} className={`text-sm font-medium transition-colors ${location.pathname === link.href ? 'text-gold' : isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white hover:text-gold'}`}>
                 {link.label}
               </Link>)}
           </div>
