@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Award, BookOpen, Briefcase, Globe, Lightbulb, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import jeremiahProfile from '@/assets/jeremiah-profile.png';
@@ -255,9 +256,9 @@ const About = () => {
                 Book a Call
                 <ArrowRight className="ml-2 h-5 w-5" />
               </button>
-              <button className="inline-flex items-center px-8 py-4 bg-transparent border-2 border-primary-foreground text-primary-foreground font-semibold rounded-xl hover:bg-primary-foreground/10 transition-colors">
+              <Link to="/portfolio" className="inline-flex items-center px-8 py-4 bg-transparent border-2 border-primary-foreground text-primary-foreground font-semibold rounded-xl hover:bg-primary-foreground/10 transition-colors">
                 View Portfolio
-              </button>
+              </Link>
             </div>
           </motion.div>
         </div>
