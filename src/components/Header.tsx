@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/hooks/useTheme';
@@ -6,16 +7,19 @@ import logoIconDark from '@/assets/logo-icon-dark.png';
 import logoIconLight from '@/assets/logo-icon-light.png';
 
 const navLinks = [
-  { href: '#pain', label: 'The Problem' },
-  { href: '#solution', label: 'The Solution' },
-  { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
+  { href: '/', label: 'Home' },
+  { href: '/professionals', label: 'For Professionals' },
+  { href: '/business', label: 'For Business' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/about', label: 'About' },
+  { href: '/events', label: 'Events' },
 ];
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,11 +29,9 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
+  useEffect(() => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  }, [location.pathname]);
 
   return (
     <header
@@ -54,15 +56,19 @@ export function Header() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
-              <button
+              <Link
                 key={link.href}
-                onClick={() => scrollToSection(link.href)}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                to={link.href}
+                className={`text-sm font-medium transition-colors ${
+                  location.pathname === link.href
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
               >
                 {link.label}
-              </button>
+              </Link>
             ))}
           </div>
 
@@ -82,12 +88,12 @@ export function Header() {
             </button>
 
             {/* CTA Button */}
-            <button
-              onClick={() => scrollToSection('#offer')}
+            <Link
+              to="/professionals#offer"
               className="hidden sm:block btn-primary text-sm py-2 px-4"
             >
               Get the Blueprint
-            </button>
+            </Link>
 
             {/* Mobile Menu Toggle */}
             <button
@@ -116,20 +122,24 @@ export function Header() {
           >
             <div className="container-wide py-4 flex flex-col gap-2">
               {navLinks.map((link) => (
-                <button
+                <Link
                   key={link.href}
-                  onClick={() => scrollToSection(link.href)}
-                  className="text-left py-3 px-4 rounded-lg font-medium text-foreground hover:bg-muted transition-colors"
+                  to={link.href}
+                  className={`text-left py-3 px-4 rounded-lg font-medium transition-colors ${
+                    location.pathname === link.href
+                      ? 'text-primary bg-primary/10'
+                      : 'text-foreground hover:bg-muted'
+                  }`}
                 >
                   {link.label}
-                </button>
+                </Link>
               ))}
-              <button
-                onClick={() => scrollToSection('#offer')}
+              <Link
+                to="/professionals#offer"
                 className="btn-primary text-center mt-2"
               >
                 Get the Blueprint
-              </button>
+              </Link>
             </div>
           </motion.div>
         )}
