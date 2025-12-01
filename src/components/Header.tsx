@@ -48,7 +48,7 @@ export function Header() {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
             <img src={theme === 'dark' ? logoIconDark : logoIconLight} alt="The DigiTech Strategist" className="h-10 w-10 md:h-12 md:w-12" />
-            <span className="hidden sm:block font-semibold text-primary-foreground">
+            <span className={`hidden sm:block font-semibold transition-colors ${isScrolled ? 'text-foreground' : 'text-white'}`}>
               The DigiTech Strategist
             </span>
           </a>
