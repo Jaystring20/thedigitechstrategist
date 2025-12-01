@@ -92,43 +92,79 @@ const Home = () => {
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
               <Link to="/professionals">
                 <motion.div
-                  whileHover={{ scale: 1.02, y: -4 }}
+                  whileHover={{ scale: 1.03, y: -6 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-300 shadow-lg dark:shadow-none"
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 dark:bg-[hsl(222,75%,30%)] rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity" />
-                  <Briefcase className="h-12 w-12 text-amber-500 mb-4" />
-                  <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2">
-                    I'm a Professional
-                  </h3>
-                  <p className="text-muted-foreground dark:text-white/60 mb-4">
-                    Future-proof your career and thrive in the AI age
-                  </p>
-                  <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
-                    Explore <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
+                  {/* Shimmer effect */}
+                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                  {/* Gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  {/* Glow orb */}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 dark:bg-[hsl(222,75%,30%)] rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-500 group-hover:scale-150" />
+                  {/* Corner accent */}
+                  <div className="absolute bottom-0 left-0 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
+                  
+                  <motion.div
+                    className="relative z-10"
+                    initial={false}
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="relative inline-block mb-4">
+                      <Briefcase className="h-12 w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
+                      I'm a Professional
+                    </h3>
+                    <p className="text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
+                      Future-proof your career and thrive in the AI age
+                    </p>
+                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
+                      Explore 
+                      <ArrowRight className="ml-2 h-4 w-4 transition-all duration-300 group-hover:translate-x-2 group-hover:scale-110" />
+                    </span>
+                  </motion.div>
                 </motion.div>
               </Link>
 
               <Link to="/business">
                 <motion.div
-                  whileHover={{ scale: 1.02, y: -4 }}
+                  whileHover={{ scale: 1.03, y: -6 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-300 shadow-lg dark:shadow-none"
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-violet-400/20 dark:bg-[hsl(280,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity" />
-                  <Building2 className="h-12 w-12 text-amber-500 mb-4" />
-                  <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2">
-                    I'm a Business Owner
-                  </h3>
-                  <p className="text-muted-foreground dark:text-white/60 mb-4">
-                    Transform your business with AI-powered strategies
-                  </p>
-                  <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
-                    Explore <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
+                  {/* Shimmer effect */}
+                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                  {/* Gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  {/* Glow orb */}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-violet-400/20 dark:bg-[hsl(280,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-500 group-hover:scale-150" />
+                  {/* Corner accent */}
+                  <div className="absolute bottom-0 left-0 w-24 h-24 bg-violet-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
+                  
+                  <motion.div
+                    className="relative z-10"
+                    initial={false}
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="relative inline-block mb-4">
+                      <Building2 className="h-12 w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
+                      I'm a Business Owner
+                    </h3>
+                    <p className="text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
+                      Transform your business with AI-powered strategies
+                    </p>
+                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
+                      Explore 
+                      <ArrowRight className="ml-2 h-4 w-4 transition-all duration-300 group-hover:translate-x-2 group-hover:scale-110" />
+                    </span>
+                  </motion.div>
                 </motion.div>
               </Link>
             </div>
