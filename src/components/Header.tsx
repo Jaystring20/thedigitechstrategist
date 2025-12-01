@@ -48,14 +48,14 @@ export function Header() {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
             <img src={theme === 'dark' ? logoIconDark : logoIconLight} alt="The DigiTech Strategist" className="h-10 w-10 md:h-12 md:w-12" />
-            <span className={`hidden sm:block font-semibold transition-colors ${isScrolled ? 'text-foreground' : 'text-white'}`}>
+            <span className={`hidden sm:block font-semibold transition-colors ${isScrolled || theme === 'light' ? 'text-foreground' : 'text-white'}`}>
               The DigiTech Strategist
             </span>
           </a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6">
-            {navLinks.map(link => <Link key={link.href} to={link.href} className={`text-sm font-medium transition-colors ${location.pathname === link.href ? 'text-gold' : isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white hover:text-gold'}`}>
+            {navLinks.map(link => <Link key={link.href} to={link.href} className={`text-sm font-medium transition-colors ${location.pathname === link.href ? 'text-gold' : (isScrolled || theme === 'light') ? 'text-muted-foreground hover:text-foreground' : 'text-white hover:text-gold'}`}>
                 {link.label}
               </Link>)}
           </div>
