@@ -9,6 +9,9 @@ const navLinks = [{
   href: '/',
   label: 'Home'
 }, {
+  href: '/about',
+  label: 'About'
+}, {
   href: '/professionals',
   label: 'For Professionals'
 }, {
@@ -17,9 +20,6 @@ const navLinks = [{
 }, {
   href: '/portfolio',
   label: 'Portfolio'
-}, {
-  href: '/about',
-  label: 'About'
 }, {
   href: '/events',
   label: 'Events'
