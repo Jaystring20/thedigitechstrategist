@@ -65,10 +65,15 @@ const About = () => {
                 a unique perspective to helping others future-proof their careers and 
                 transform their businesses.
               </p>
-              <button className="btn-primary">
+              <a
+                href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex"
+              >
                 Let's Connect
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </button>
+              </a>
             </motion.div>
 
             <motion.div
