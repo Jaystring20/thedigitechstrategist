@@ -1,9 +1,25 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Award, BookOpen, Briefcase, Globe, Lightbulb, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import jeremiahProfile from '@/assets/jeremiah-profile.png';
 
+const titles = [
+  "The DigiTech Strategist",
+  "AI Generalist",
+  "The Career Architect"
+];
+
 const About = () => {
+  const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -23,7 +39,20 @@ const About = () => {
               <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
                 Hi, I'm Jeremiah
                 <br />
-                <span className="text-primary">The DigiTech Strategist</span>
+                <span className="text-primary h-[1.2em] inline-block overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={currentTitleIndex}
+                      initial={{ y: 40, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -40, opacity: 0 }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                      className="inline-block"
+                    >
+                      {titles[currentTitleIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </h1>
               <p className="text-lg text-muted-foreground mb-6">
                 I help professionals and businesses navigate the AI age with clarity, 
