@@ -7,7 +7,8 @@ import jeremiahProfile from '@/assets/jeremiah-profile.png';
 const titles = [
   "The DigiTech Strategist",
   "AI Generalist",
-  "The Career Architect"
+  "The Career Architect",
+  "The Solutions Architect"
 ];
 
 const About = () => {
