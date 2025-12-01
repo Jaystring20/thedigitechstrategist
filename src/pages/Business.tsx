@@ -2,65 +2,24 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowRight, TrendingUp, Zap, Target, Users, BarChart3, Lightbulb, CheckCircle2 } from 'lucide-react';
 import { Layout } from '@/components/Layout';
+import { BusinessHeroSection } from '@/components/BusinessHeroSection';
 
 const Business = () => {
-  const heroRef = useRef(null);
   const painRef = useRef(null);
   const solutionRef = useRef(null);
   const servicesRef = useRef(null);
   
-  const heroInView = useInView(heroRef, { once: true });
   const painInView = useInView(painRef, { once: true });
   const solutionInView = useInView(solutionRef, { once: true });
   const servicesInView = useInView(servicesRef, { once: true });
 
-  const scrollToOffer = () => {
-    document.querySelector('#business-cta')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <Layout>
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-background to-primary/5" />
-        
-        <div className="container-wide relative z-10 py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl"
-          >
-            <span className="inline-block px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
-              For Business Owners
-            </span>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Transform Your Business
-              <br />
-              <span className="text-accent">for the AI Age</span>
-            </h1>
-            
-            <p className="text-xl text-muted-foreground mb-8 max-w-2xl">
-              Don't let your competitors outpace you. Leverage AI-powered strategies 
-              to scale operations, boost efficiency, and unlock new revenue streams.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button onClick={scrollToOffer} className="btn-primary">
-                Book a Strategy Call
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </button>
-              <a href="#business-services" className="btn-secondary">
-                View Services
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <BusinessHeroSection />
 
       {/* Pain Section */}
-      <section ref={painRef} className="py-20 bg-muted/30">
+      <section ref={painRef} id="business-pain" className="py-20 bg-muted/30">
         <div className="container-wide">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
