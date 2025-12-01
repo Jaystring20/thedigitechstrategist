@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Building, Users2, Award, Sparkles, Quote } from 'lucide-react';
+import { useRef, useEffect } from 'react';
+import { Building, Users2, Award, Sparkles, Quote, Linkedin } from 'lucide-react';
 
 const credibilityPoints = [
   {
@@ -42,6 +42,23 @@ export function SocialProofSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
+  useEffect(() => {
+    // Load LinkedIn badge script
+    const script = document.createElement('script');
+    script.src = 'https://platform.linkedin.com/badges/js/profile.js';
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Cleanup script on unmount
+      const existingScript = document.querySelector('script[src="https://platform.linkedin.com/badges/js/profile.js"]');
+      if (existingScript) {
+        existingScript.remove();
+      }
+    };
+  }, []);
+
   return (
     <section id="about" className="section-padding bg-background" ref={ref}>
       <div className="container-wide">
@@ -58,6 +75,23 @@ export function SocialProofSection() {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             I don't just talk about the future of work—I build in it.
           </p>
+        </motion.div>
+
+        {/* LinkedIn Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex justify-center mb-16"
+        >
+          <div className="badge-base LI-profile-badge" data-locale="en_US" data-size="large" data-theme="dark" data-type="HORIZONTAL" data-vanity="jeremiah-adeyemi-b623b1100" data-version="v1">
+            <a className="badge-base__link LI-simple-link" href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100?trk=profile-badge" target="_blank" rel="noopener noreferrer">
+              <span className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors">
+                <Linkedin className="h-5 w-5" />
+                Connect on LinkedIn
+              </span>
+            </a>
+          </div>
         </motion.div>
 
         {/* Credibility Points */}
