@@ -50,7 +50,7 @@ export function Header() {
               alt="The DigiTech Strategist"
               className="h-10 w-10 md:h-12 md:w-12"
             />
-            <span className="hidden sm:block font-semibold text-foreground">
+            <span className="hidden sm:block font-semibold text-foreground dark:text-white">
               The DigiTech Strategist
             </span>
           </a>
