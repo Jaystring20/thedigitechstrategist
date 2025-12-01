@@ -1,0 +1,29 @@
+{
+  "name": "The DigiTech Strategist - Jeremiah Adeyemi",
+  "short_name": "DigiTech Strategist",
+  "description": "Build Career Agency in the AI Age. Get the Professional Builder's Blueprint.",
+  "theme_color": "#0c1631",
+  "background_color": "#0c1631",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
