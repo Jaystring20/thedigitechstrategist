@@ -239,17 +239,36 @@ const Home = () => {
                 key={service.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ scale: 1.02, y: -8 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group relative"
+                className="group relative cursor-pointer"
               >
-                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                <div className="relative bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-8 text-center hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-xl ${service.iconBg} mb-6`}>
-                    <service.icon className={`h-8 w-8 ${service.iconColor}`} />
+                {/* Background gradient layer */}
+                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-all duration-500`} />
+                
+                {/* Glow effect */}
+                <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-50 blur-xl transition-all duration-700`} />
+                
+                <div className="relative overflow-hidden bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-8 text-center hover:border-primary/40 transition-all duration-500 hover:shadow-2xl">
+                  {/* Shimmer effect */}
+                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                  
+                  {/* Corner glow */}
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-150" />
+                  <div className="absolute bottom-0 left-0 w-20 h-20 bg-accent/10 rounded-full blur-2xl opacity-0 group-hover:opacity-80 transition-all duration-700" />
+                  
+                  {/* Icon container with animations */}
+                  <div className="relative z-10">
+                    <div className={`relative inline-flex items-center justify-center w-16 h-16 rounded-xl ${service.iconBg} mb-6 transition-all duration-300 group-hover:scale-110`}>
+                      <service.icon className={`h-8 w-8 ${service.iconColor} transition-transform duration-300 group-hover:scale-110`} />
+                      {/* Icon glow */}
+                      <div className={`absolute inset-0 rounded-xl ${service.iconBg} blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-300`} />
+                    </div>
+                    
+                    <h3 className="text-xl font-semibold text-foreground mb-3 transition-colors duration-300">{service.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed transition-colors duration-300 group-hover:text-muted-foreground/80">{service.description}</p>
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{service.description}</p>
                 </div>
               </motion.div>
             ))}
