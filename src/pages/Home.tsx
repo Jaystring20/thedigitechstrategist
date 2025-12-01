@@ -7,15 +7,15 @@ const Home = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[hsl(222,75%,6%)] dark:bg-[hsl(222,75%,4%)]">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:bg-[hsl(222,75%,4%)] dark:from-[hsl(222,75%,6%)] dark:via-[hsl(222,75%,6%)] dark:to-[hsl(222,75%,6%)]">
         {/* Animated Grid Background */}
-        <div className="absolute inset-0 hero-grid opacity-40" />
+        <div className="absolute inset-0 hero-grid-light dark:hero-grid opacity-30 dark:opacity-40" />
         
         {/* Gradient Mesh */}
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(222,75%,25%)] rounded-full blur-[128px] opacity-40 animate-pulse-slow" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(40,95%,50%)] rounded-full blur-[120px] opacity-20 animate-pulse-slow animation-delay-2000" />
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(280,70%,40%)] rounded-full blur-[100px] opacity-15 animate-pulse-slow animation-delay-4000" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 dark:bg-[hsl(222,75%,25%)] rounded-full blur-[128px] opacity-60 dark:opacity-40 animate-pulse-slow" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-400/30 dark:bg-[hsl(40,95%,50%)] rounded-full blur-[120px] opacity-40 dark:opacity-20 animate-pulse-slow animation-delay-2000" />
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-violet-400/20 dark:bg-[hsl(280,70%,40%)] rounded-full blur-[100px] opacity-30 dark:opacity-15 animate-pulse-slow animation-delay-4000" />
         </div>
 
         {/* Floating Particles */}
@@ -23,7 +23,7 @@ const Home = () => {
           {[...Array(15)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-1 h-1 bg-white/30 rounded-full"
+              className="absolute w-1 h-1 bg-primary/40 dark:bg-white/30 rounded-full"
               initial={{
                 x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
                 y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 800),
@@ -42,7 +42,7 @@ const Home = () => {
         </div>
 
         {/* Scan Lines Effect */}
-        <div className="absolute inset-0 scan-lines opacity-[0.02]" />
+        <div className="absolute inset-0 scan-lines opacity-[0.01] dark:opacity-[0.02]" />
         
         {/* Bottom Gradient Fade - Enhanced for smoother transition */}
         <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-background via-background/80 to-transparent" />
@@ -59,21 +59,21 @@ const Home = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 dark:bg-white/5 border border-primary/20 dark:border-white/10 backdrop-blur-sm mb-6"
             >
-              <Sparkles className="w-4 h-4 text-[hsl(40,95%,50%)]" />
-              <span className="text-[hsl(40,95%,50%)] font-medium text-sm tracking-wide">
+              <Sparkles className="w-4 h-4 text-amber-500" />
+              <span className="text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium text-sm tracking-wide">
                 The DigiTech Strategist
               </span>
             </motion.div>
             
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground dark:text-white mb-6 leading-tight">
               Building Agency.
               <br />
               <span className="relative inline-block">
                 <span className="text-gradient-gold">Bridging Gaps.</span>
                 <motion.span
-                  className="absolute -inset-2 bg-[hsl(40,95%,50%)]/20 blur-xl rounded-lg -z-10"
+                  className="absolute -inset-2 bg-amber-500/20 blur-xl rounded-lg -z-10"
                   animate={{ opacity: [0.3, 0.6, 0.3] }}
                   transition={{ duration: 3, repeat: Infinity }}
                 />
@@ -82,10 +82,10 @@ const Home = () => {
               Empowering Growth.
             </h1>
             
-            <p className="text-xl md:text-2xl text-white/70 mb-12 max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-muted-foreground dark:text-white/70 mb-12 max-w-2xl mx-auto">
               The world doesn't need more consumers. It needs builders.
               <br className="hidden md:block" />
-              <span className="text-white/90">Let's build your future together.</span>
+              <span className="text-foreground dark:text-white/90">Let's build your future together.</span>
             </p>
 
             {/* Audience Selection */}
@@ -94,18 +94,18 @@ const Home = () => {
                 <motion.div
                   whileHover={{ scale: 1.02, y: -4 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-[hsl(40,95%,50%)]/50 hover:bg-white/10 transition-all duration-300"
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-300 shadow-lg dark:shadow-none"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-[hsl(40,95%,50%)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(222,75%,30%)] rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity" />
-                  <Briefcase className="h-12 w-12 text-[hsl(40,95%,50%)] mb-4" />
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 dark:bg-[hsl(222,75%,30%)] rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity" />
+                  <Briefcase className="h-12 w-12 text-amber-500 mb-4" />
+                  <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2">
                     I'm a Professional
                   </h3>
-                  <p className="text-white/60 mb-4">
+                  <p className="text-muted-foreground dark:text-white/60 mb-4">
                     Future-proof your career and thrive in the AI age
                   </p>
-                  <span className="inline-flex items-center text-[hsl(40,95%,50%)] font-medium">
+                  <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
                     Explore <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </motion.div>
@@ -115,18 +115,18 @@ const Home = () => {
                 <motion.div
                   whileHover={{ scale: 1.02, y: -4 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-[hsl(40,95%,50%)]/50 hover:bg-white/10 transition-all duration-300"
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-300 shadow-lg dark:shadow-none"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-[hsl(40,95%,50%)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(280,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity" />
-                  <Building2 className="h-12 w-12 text-[hsl(40,95%,50%)] mb-4" />
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-violet-400/20 dark:bg-[hsl(280,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity" />
+                  <Building2 className="h-12 w-12 text-amber-500 mb-4" />
+                  <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2">
                     I'm a Business Owner
                   </h3>
-                  <p className="text-white/60 mb-4">
+                  <p className="text-muted-foreground dark:text-white/60 mb-4">
                     Transform your business with AI-powered strategies
                   </p>
-                  <span className="inline-flex items-center text-[hsl(40,95%,50%)] font-medium">
+                  <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
                     Explore <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </motion.div>
