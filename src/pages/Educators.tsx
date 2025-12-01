@@ -159,10 +159,21 @@ const Educators = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={painInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-xl p-6"
+                whileHover={{ scale: 1.02, y: -5 }}
+                className="group relative bg-card border border-border rounded-xl p-6 overflow-hidden cursor-pointer"
               >
-                <h3 className="text-lg font-semibold text-foreground mb-2">{pain.title}</h3>
-                <p className="text-muted-foreground">{pain.description}</p>
+                {/* Hover gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                </div>
+                
+                {/* Corner glow */}
+                <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <h3 className="relative z-10 text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">{pain.title}</h3>
+                <p className="relative z-10 text-muted-foreground">{pain.description}</p>
               </motion.div>
             ))}
           </div>
@@ -212,17 +223,41 @@ const Educators = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={solutionInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
-                className="relative bg-card border border-border rounded-2xl p-8"
+                whileHover={{ scale: 1.03, y: -8 }}
+                className="group relative bg-card border border-border rounded-2xl p-8 overflow-hidden cursor-pointer"
               >
-                <div className="absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-primary-foreground font-bold text-xl">
-                  {index + 1}
+                {/* Hover gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-[hsl(40,95%,50%)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 </div>
-                <step.icon className="h-10 w-10 text-primary mb-4 mt-4" />
-                <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
-                <p className="text-muted-foreground mb-4">{step.description}</p>
-                <ul className="space-y-2">
+                
+                {/* Outer glow */}
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 to-[hsl(40,95%,50%)]/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
+                
+                {/* Corner glow */}
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <motion.div 
+                  className="absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-primary-foreground font-bold text-xl z-10"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                >
+                  {index + 1}
+                </motion.div>
+                <motion.div
+                  className="relative z-10"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 400 }}
+                >
+                  <step.icon className="h-10 w-10 text-primary mb-4 mt-4 group-hover:drop-shadow-[0_0_8px_hsl(var(--primary)/0.5)] transition-all duration-300" />
+                </motion.div>
+                <h3 className="relative z-10 text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">{step.title}</h3>
+                <p className="relative z-10 text-muted-foreground mb-4">{step.description}</p>
+                <ul className="relative z-10 space-y-2">
                   {step.points.map((point) => (
-                    <li key={point} className="flex items-center text-sm text-muted-foreground">
+                    <li key={point} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors duration-300">
                       <CheckCircle2 className="h-4 w-4 text-primary mr-2 flex-shrink-0" />
                       {point}
                     </li>
@@ -283,14 +318,37 @@ const Educators = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={servicesInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-colors"
+                whileHover={{ scale: 1.02, y: -5 }}
+                className="group relative bg-card border border-border rounded-2xl p-8 overflow-hidden cursor-pointer"
               >
-                <service.icon className="h-12 w-12 text-primary mb-4" />
-                <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                <p className="text-muted-foreground mb-4">{service.description}</p>
-                <ul className="space-y-2">
+                {/* Hover gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-[hsl(40,95%,50%)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                </div>
+                
+                {/* Outer glow */}
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 to-[hsl(40,95%,50%)]/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
+                
+                {/* Corner glows */}
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute -bottom-10 -left-10 w-20 h-20 bg-[hsl(40,95%,50%)]/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                {/* Icon with glow */}
+                <motion.div
+                  className="relative z-10"
+                  whileHover={{ scale: 1.15, rotate: 5 }}
+                  transition={{ type: "spring", stiffness: 400 }}
+                >
+                  <service.icon className="h-12 w-12 text-primary mb-4 group-hover:drop-shadow-[0_0_12px_hsl(var(--primary)/0.6)] transition-all duration-300" />
+                </motion.div>
+                <h3 className="relative z-10 text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">{service.title}</h3>
+                <p className="relative z-10 text-muted-foreground mb-4">{service.description}</p>
+                <ul className="relative z-10 space-y-2">
                   {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center text-sm text-muted-foreground">
+                    <li key={feature} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors duration-300">
                       <CheckCircle2 className="h-4 w-4 text-primary mr-2 flex-shrink-0" />
                       {feature}
                     </li>
