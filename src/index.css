@@ -238,13 +238,22 @@
     text-wrap: balance;
   }
 
-  /* Tech Grid Background */
+  /* Tech Grid Background - Dark */
   .hero-grid {
     background-image: 
       linear-gradient(to right, hsl(40 95% 50% / 0.03) 1px, transparent 1px),
       linear-gradient(to bottom, hsl(40 95% 50% / 0.03) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  /* Tech Grid Background - Light Mode */
+  .hero-grid-light {
+    background-image: 
+      linear-gradient(to right, hsl(222 75% 20% / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(222 75% 20% / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
   }
 
   /* Scan Lines Effect */
