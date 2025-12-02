@@ -32,8 +32,8 @@ const About = () => {
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
                 About Me
               </span>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">Hi, I am Jeremiah 
-The DigiTech Strategist<br />
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">Hi, I am Jeremiah    
+              <br />
                 <span className="text-primary h-[1.2em] inline-block overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.span key={currentTitleIndex} initial={{
