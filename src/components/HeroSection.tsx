@@ -3,7 +3,7 @@ import { ArrowDown, Check, Sparkles } from 'lucide-react';
 import profileImage from '@/assets/jeremiah-profile.png';
 
 const trustPoints = [
-  'Trusted by 4,000+ Professionals',
+  'Trusted by 500+ Professionals',
   'Partner at AI Peers',
   'Founder, The Digital Creatives Hub & BuildWithJA',
 ];
@@ -227,7 +227,7 @@ export function HeroSection() {
               >
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-[hsl(40,95%,50%)] rounded-full" />
-                  4K+ Guided
+                  500+ Guided
                 </div>
               </motion.div>
             </div>
