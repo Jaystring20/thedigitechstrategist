@@ -6,8 +6,9 @@ import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.pn
 import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-design.png';
 import ecopathCircularEconomy from '@/assets/portfolio/ecopath-circular-economy.png';
 import everythingHousehold from '@/assets/portfolio/everything-household.png';
+import bunmiflexYoga from '@/assets/portfolio/bunmiflex-yoga.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness'];
 
 const projects = [
   {
@@ -41,6 +42,14 @@ const projects = [
     tags: ['E-commerce', 'Household Essentials', 'Turkish Products', 'Premium Goods', 'International Products'],
     image: everythingHousehold,
     url: 'https://everythinghousehold.lovable.app',
+  },
+  {
+    title: 'Bunmi Flex | Yoga for Movement, Healing & Alignment',
+    category: 'Health & Wellness',
+    description: 'A yoga platform offering accessible, intentional yoga classes designed to help individuals reconnect with their bodies through movement, breath, and mindfulness. Features group Vinyasa, Yin yoga, restorative sessions, private one-on-one sessions, and wellness consultations.',
+    tags: ['Yoga', 'Mindfulness', 'Movement Therapy', 'Healing & Recovery', 'Wellness Consultations'],
+    image: bunmiflexYoga,
+    url: 'https://bunmiflex.lovable.app',
   },
 ];
 
