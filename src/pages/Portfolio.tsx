@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight, Bot, Brain, Workflow, GraduationCap, Briefcase, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
 import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-design.png';
@@ -10,7 +10,15 @@ import bunmiflexYoga from '@/assets/portfolio/bunmiflex-yoga.png';
 import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
 import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
+
+// Placeholder icon component for service projects without images
+const PlaceholderImage = ({ icon: Icon, title }: { icon: React.ElementType; title: string }) => (
+  <div className="w-full h-full bg-gradient-to-br from-primary/20 via-accent/10 to-gold/20 flex flex-col items-center justify-center gap-3">
+    <Icon className="h-16 w-16 text-primary/60" />
+    <span className="text-sm font-medium text-muted-foreground">Coming Soon</span>
+  </div>
+);
 
 const projects = [
   {
@@ -68,6 +76,55 @@ const projects = [
     tags: ['Foundation', 'Widow Support', 'Bereavement', 'Community Support', 'Healing & Recovery'],
     image: healingBrokenHearted,
     url: 'https://healingthebrokenhearted.lovable.app',
+  },
+  // Service Placeholder Projects
+  {
+    title: 'AI Strategy Consulting',
+    category: 'AI Consulting',
+    description: 'Strategic AI consulting engagement helping organizations identify high-impact AI opportunities, develop implementation roadmaps, and build internal AI capabilities for sustainable competitive advantage.',
+    tags: ['AI Strategy', 'Digital Transformation', 'Consulting', 'Enterprise AI', 'Change Management'],
+    placeholderIcon: Brain,
+    isPlaceholder: true,
+  },
+  {
+    title: 'Custom AI Agent Development',
+    category: 'Agent Building',
+    description: 'End-to-end development of intelligent AI agents for customer service automation, internal operations, and specialized domain tasks. Includes design, training, deployment, and optimization.',
+    tags: ['AI Agents', 'Automation', 'Custom Development', 'LLM Integration', 'Conversational AI'],
+    placeholderIcon: Bot,
+    isPlaceholder: true,
+  },
+  {
+    title: 'AI Workflow Automation Suite',
+    category: 'AI Workflow',
+    description: 'Comprehensive workflow automation solutions leveraging AI to streamline business processes, reduce manual tasks, and improve operational efficiency across departments.',
+    tags: ['Workflow Automation', 'Process Optimization', 'AI Integration', 'Efficiency', 'Business Intelligence'],
+    placeholderIcon: Workflow,
+    isPlaceholder: true,
+  },
+  {
+    title: 'AI Mastery Training Program',
+    category: 'Training',
+    description: 'Hands-on training programs designed to upskill professionals and teams in AI tools, prompt engineering, and AI-assisted productivity. Tailored for various skill levels and industries.',
+    tags: ['Training', 'Upskilling', 'Prompt Engineering', 'AI Tools', 'Workshops'],
+    placeholderIcon: GraduationCap,
+    isPlaceholder: true,
+  },
+  {
+    title: 'Business Digital Transformation',
+    category: 'Business Consulting',
+    description: 'Holistic digital transformation consulting for SMEs and enterprises. Covers technology stack modernization, digital strategy, and change management for sustainable growth.',
+    tags: ['Digital Transformation', 'Business Strategy', 'Technology Modernization', 'Growth', 'SME Consulting'],
+    placeholderIcon: Briefcase,
+    isPlaceholder: true,
+  },
+  {
+    title: 'Team AI Readiness Workshop',
+    category: 'Training',
+    description: 'Interactive workshops to assess and build organizational AI readiness. Covers AI literacy, use case identification, ethical considerations, and implementation planning.',
+    tags: ['Workshop', 'Team Training', 'AI Readiness', 'Organizational Change', 'Leadership'],
+    placeholderIcon: Users,
+    isPlaceholder: true,
   },
 ];
 
@@ -137,25 +194,31 @@ const Portfolio = () => {
                 className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-colors"
               >
                 <div className="aspect-video bg-muted relative overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-                    <div className="flex gap-3">
-                      {project.url && (
-                        <a 
-                          href={project.url} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="p-2 bg-background/90 rounded-full hover:bg-background transition-colors"
-                        >
-                          <ExternalLink className="h-5 w-5 text-foreground" />
-                        </a>
-                      )}
+                  {project.isPlaceholder && project.placeholderIcon ? (
+                    <PlaceholderImage icon={project.placeholderIcon} title={project.title} />
+                  ) : (
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  )}
+                  {!project.isPlaceholder && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
+                      <div className="flex gap-3">
+                        {project.url && (
+                          <a 
+                            href={project.url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="p-2 bg-background/90 rounded-full hover:bg-background transition-colors"
+                          >
+                            <ExternalLink className="h-5 w-5 text-foreground" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
                 <div className="p-6">
                   <span className="text-xs font-medium text-primary uppercase tracking-wide">
