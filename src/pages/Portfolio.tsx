@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
+import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-design.png';
 
-const categories = ['All', 'Web Development', 'Education'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design'];
 
 const projects = [
   {
@@ -14,6 +15,14 @@ const projects = [
     tags: ['Education', 'Neuroscience-Based Learning', 'Structured Literacy', 'Child Psychology', 'Hybrid Learning'],
     image: ddoLearningLiberation,
     url: 'https://thelearningliberationspecialist.lovable.app/',
+  },
+  {
+    title: 'Innerspace - Nigerian Interior Design Studio',
+    category: 'Interior Design',
+    description: 'A Nigerian interior design studio offering a guided, tech-enabled design journey for homes, offices, salons, and gyms. Features style assessments, virtual consultations, and curated design directions tailored to lifestyle and budget.',
+    tags: ['Interior Design', 'Nigerian Design', 'Tech-Enabled Design', 'Bespoke Interiors', 'Virtual Consultation'],
+    image: innerspaceInteriorDesign,
+    url: 'https://innerspace-innovations.lovable.app/',
   },
 ];
 
