@@ -2,6 +2,12 @@ import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Check, Mail, Sparkles, ArrowRight, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { z } from 'zod';
+
+const formSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
+  email: z.string().trim().email('Please enter a valid email address').max(255, 'Email must be less than 255 characters'),
+});
 
 const outcomes = [
   'Understand why traditional career strategies are failing in the AI age',
@@ -29,9 +35,13 @@ export function HomeOfferSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!name.trim() || !email.trim()) {
+    const result = formSchema.safeParse({ name, email });
+    
+    if (!result.success) {
+      const errorMessage = result.error.errors[0]?.message || 'Please check your input';
       toast({
-        title: 'Please fill in all fields',
+        title: 'Validation Error',
+        description: errorMessage,
         variant: 'destructive',
       });
       return;
@@ -39,7 +49,9 @@ export function HomeOfferSection() {
 
     setIsSubmitting(true);
 
-    // Simulate submission
+    // Simulate submission - use validated data
+    const validatedData = result.data;
+    console.log('Submitting validated data:', { name: validatedData.name, email: validatedData.email });
     await new Promise(resolve => setTimeout(resolve, 1500));
 
     toast({
