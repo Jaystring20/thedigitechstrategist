@@ -7,8 +7,9 @@ import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-des
 import ecopathCircularEconomy from '@/assets/portfolio/ecopath-circular-economy.png';
 import everythingHousehold from '@/assets/portfolio/everything-household.png';
 import bunmiflexYoga from '@/assets/portfolio/bunmiflex-yoga.png';
+import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy'];
 
 const projects = [
   {
@@ -50,6 +51,14 @@ const projects = [
     tags: ['Yoga', 'Mindfulness', 'Movement Therapy', 'Healing & Recovery', 'Wellness Consultations'],
     image: bunmiflexYoga,
     url: 'https://bunmiflex.lovable.app',
+  },
+  {
+    title: 'The DigiTech Strategist',
+    category: 'Career Strategy',
+    description: 'A strategic platform focused on building career agency in the AI age. Offers guidance, resources, and consulting to help individuals navigate and succeed amidst the evolving landscape shaped by artificial intelligence and digital transformation.',
+    tags: ['Career Strategy', 'AI Age', 'Digital Transformation', 'Personal Branding', 'Professional Development'],
+    image: digitechStrategist,
+    url: 'https://thedigitechstrategist.lovable.app/',
   },
 ];
 
