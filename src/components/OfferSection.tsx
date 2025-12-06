@@ -2,6 +2,12 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Check, Mail, User, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { z } from 'zod';
+
+const formSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
+  email: z.string().trim().email('Please enter a valid email address').max(255, 'Email must be less than 255 characters'),
+});
 
 const outcomes = [
   'Identify the single biggest barrier holding your career back in an AI world',
@@ -29,10 +35,13 @@ export function OfferSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!name.trim() || !email.trim()) {
+    const result = formSchema.safeParse({ name, email });
+    
+    if (!result.success) {
+      const errorMessage = result.error.errors[0]?.message || 'Please check your input';
       toast({
-        title: 'Missing Information',
-        description: 'Please enter your name and email.',
+        title: 'Validation Error',
+        description: errorMessage,
         variant: 'destructive',
       });
       return;
@@ -40,7 +49,9 @@ export function OfferSection() {
 
     setIsSubmitting(true);
     
-    // Simulate form submission
+    // Simulate form submission - use validated data
+    const validatedData = result.data;
+    console.log('Submitting validated data:', { name: validatedData.name, email: validatedData.email });
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     toast({
