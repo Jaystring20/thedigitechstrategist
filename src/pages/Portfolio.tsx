@@ -1,52 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { Layout } from '@/components/Layout';
+import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
 
-const categories = ['All', 'AI Strategy', 'Web Development', 'Consulting', 'Content'];
+const categories = ['All', 'Web Development', 'Education'];
 
 const projects = [
   {
-    title: 'AI-Powered Customer Service Platform',
-    category: 'AI Strategy',
-    description: 'Implemented an AI chatbot solution that reduced response times by 60% and improved customer satisfaction scores.',
-    tags: ['AI', 'Automation', 'Customer Experience'],
-    image: '/placeholder.svg',
-  },
-  {
-    title: 'E-commerce Digital Transformation',
-    category: 'Consulting',
-    description: 'Led end-to-end digital transformation for a retail business, resulting in 3x online revenue growth.',
-    tags: ['E-commerce', 'Strategy', 'Growth'],
-    image: '/placeholder.svg',
-  },
-  {
-    title: 'Career Development Platform',
-    category: 'Web Development',
-    description: 'Built a comprehensive platform helping professionals track skills, set goals, and advance their careers.',
-    tags: ['React', 'TypeScript', 'Supabase'],
-    image: '/placeholder.svg',
-  },
-  {
-    title: 'AI Implementation Roadmap',
-    category: 'AI Strategy',
-    description: 'Created a strategic roadmap for AI adoption across a mid-sized enterprise, identifying $2M in potential savings.',
-    tags: ['AI', 'Strategy', 'Enterprise'],
-    image: '/placeholder.svg',
-  },
-  {
-    title: 'BuildWithJA Newsletter',
-    category: 'Content',
-    description: 'Weekly insights on AI, career development, and digital strategy reaching 5,000+ professionals.',
-    tags: ['Writing', 'AI', 'Career'],
-    image: '/placeholder.svg',
-  },
-  {
-    title: 'Process Automation Suite',
-    category: 'AI Strategy',
-    description: 'Designed and implemented automation workflows that saved 20+ hours per week for a consulting firm.',
-    tags: ['Automation', 'Efficiency', 'Tools'],
-    image: '/placeholder.svg',
+    title: 'DDO - The Learning Liberation Specialist',
+    category: 'Education',
+    description: 'A specialized educational platform helping children who struggle with reading, math, and learning challenges using neuroscience-backed, evidence-based methods including structured literacy techniques and Montessori-informed practices.',
+    tags: ['Education', 'Neuroscience-Based Learning', 'Structured Literacy', 'Child Psychology', 'Hybrid Learning'],
+    image: ddoLearningLiberation,
+    url: 'https://thelearningliberationspecialist.lovable.app/',
   },
 ];
 
@@ -123,12 +90,16 @@ const Portfolio = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
                     <div className="flex gap-3">
-                      <button className="p-2 bg-background/90 rounded-full hover:bg-background transition-colors">
-                        <ExternalLink className="h-5 w-5 text-foreground" />
-                      </button>
-                      <button className="p-2 bg-background/90 rounded-full hover:bg-background transition-colors">
-                        <Github className="h-5 w-5 text-foreground" />
-                      </button>
+                      {project.url && (
+                        <a 
+                          href={project.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="p-2 bg-background/90 rounded-full hover:bg-background transition-colors"
+                        >
+                          <ExternalLink className="h-5 w-5 text-foreground" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
