@@ -8,8 +8,9 @@ import ecopathCircularEconomy from '@/assets/portfolio/ecopath-circular-economy.
 import everythingHousehold from '@/assets/portfolio/everything-household.png';
 import bunmiflexYoga from '@/assets/portfolio/bunmiflex-yoga.png';
 import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
+import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit'];
 
 const projects = [
   {
@@ -59,6 +60,14 @@ const projects = [
     tags: ['Career Strategy', 'AI Age', 'Digital Transformation', 'Personal Branding', 'Professional Development'],
     image: digitechStrategist,
     url: 'https://thedigitechstrategist.lovable.app/',
+  },
+  {
+    title: 'Healing The Broken Hearted Foundation',
+    category: 'Non-Profit',
+    description: 'A foundation dedicated to empowering widows and widowers across Nigeria through compassionate support, community connection, and programs that rebuild hope and resilience.',
+    tags: ['Foundation', 'Widow Support', 'Bereavement', 'Community Support', 'Healing & Recovery'],
+    image: healingBrokenHearted,
+    url: 'https://healingthebrokenhearted.lovable.app',
   },
 ];
 
