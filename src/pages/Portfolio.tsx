@@ -11,7 +11,7 @@ import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
 import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
 import soteriaEyeClinic from '@/assets/portfolio/soteria-eye-clinic.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'Healthcare', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
 
 // Placeholder icon component for service projects without images
 const PlaceholderImage = ({ icon: Icon, title }: { icon: React.ElementType; title: string }) => (
@@ -80,9 +80,9 @@ const projects = [
   },
   {
     title: 'Soteria Eye Clinic | M & H Eyewear',
-    category: 'Healthcare',
-    description: 'A unified experience combining premium eye care services with designer eyewear. Features comprehensive eye exams, specialist care, contact lens fittings, and AI-powered virtual try-on technology for luxury designer frames. Multi-location clinic across Lagos, Delta, and Uyo.',
-    tags: ['Eye Care', 'Optometry', 'Designer Eyewear', 'AI Try-On Technology', 'Premium Eyewear'],
+    category: 'Web Development',
+    description: 'A unified experience combining premium eye care services with designer eyewear. The platform provides comprehensive eye exams, specialist care, contact lens fittings, and a curated collection of luxury designer frames with advanced AI-powered try-on technology. Multi-location clinic across Lagos, Delta, and Uyo.',
+    tags: ['Eye Care', 'Optometry', 'Designer Eyewear', 'AI Try-On Technology', 'Premium Eyewear', 'Multi-Location Clinic'],
     image: soteriaEyeClinic,
     url: 'https://soteriaeyeclinic.lovable.app/',
   },
