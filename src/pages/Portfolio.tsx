@@ -4,8 +4,9 @@ import { ExternalLink, ArrowRight } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
 import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-design.png';
+import ecopathCircularEconomy from '@/assets/portfolio/ecopath-circular-economy.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability'];
 
 const projects = [
   {
@@ -23,6 +24,14 @@ const projects = [
     tags: ['Interior Design', 'Nigerian Design', 'Tech-Enabled Design', 'Bespoke Interiors', 'Virtual Consultation'],
     image: innerspaceInteriorDesign,
     url: 'https://innerspace-innovations.lovable.app/',
+  },
+  {
+    title: 'Ecopath - Circular Economy Platform',
+    category: 'Sustainability',
+    description: 'A pioneering circular economy platform connecting Nigerian universities with sustainable cartridge remanufacturing. Features token-based incentives, university portals, mobile field tools with GPS tracking, Paystack integration, and real-time environmental impact dashboards.',
+    tags: ['Circular Economy', 'Sustainability', 'Environmental Tech', 'Token Incentives', 'Nigerian Universities'],
+    image: ecopathCircularEconomy,
+    url: 'https://ecopath.lovable.app',
   },
 ];
 
