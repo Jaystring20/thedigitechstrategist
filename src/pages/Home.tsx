@@ -2,6 +2,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Briefcase, Building2, GraduationCap, Sparkles, Zap, Target, TrendingUp } from 'lucide-react';
 import { Layout } from '@/components/Layout';
+import { HomePainSection } from '@/components/HomePainSection';
+import { AboutPreviewSection } from '@/components/AboutPreviewSection';
+import { PortfolioPreviewSection } from '@/components/PortfolioPreviewSection';
+import { HomeOfferSection } from '@/components/HomeOfferSection';
+import { HomeSocialProofSection } from '@/components/HomeSocialProofSection';
+import { FAQSection } from '@/components/FAQSection';
+import { HomeCTASection } from '@/components/HomeCTASection';
 
 const Home = () => {
   return (
@@ -44,7 +51,7 @@ const Home = () => {
         {/* Scan Lines Effect */}
         <div className="absolute inset-0 scan-lines opacity-[0.01] dark:opacity-[0.02]" />
         
-        {/* Bottom Gradient Fade - Enhanced for smoother transition */}
+        {/* Bottom Gradient Fade */}
         <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-background via-background/80 to-transparent" />
 
         <div className="container-wide relative z-10 py-20">
@@ -96,13 +103,9 @@ const Home = () => {
                   whileTap={{ scale: 0.98 }}
                   className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-6 sm:p-8 w-full text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
-                  {/* Shimmer effect */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                  {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  {/* Glow orb */}
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 dark:bg-[hsl(222,75%,30%)] rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-500 group-hover:scale-150" />
-                  {/* Corner accent */}
                   <div className="absolute bottom-0 left-0 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
                   
                   <motion.div
@@ -135,13 +138,9 @@ const Home = () => {
                   whileTap={{ scale: 0.98 }}
                   className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-6 sm:p-8 w-full text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
-                  {/* Shimmer effect */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                  {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  {/* Glow orb */}
                   <div className="absolute top-0 right-0 w-32 h-32 bg-violet-400/20 dark:bg-[hsl(280,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-500 group-hover:scale-150" />
-                  {/* Corner accent */}
                   <div className="absolute bottom-0 left-0 w-24 h-24 bg-violet-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
                   
                   <motion.div
@@ -174,13 +173,9 @@ const Home = () => {
                   whileTap={{ scale: 0.98 }}
                   className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-6 sm:p-8 w-full text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
-                  {/* Shimmer effect */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                  {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  {/* Glow orb */}
                   <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400/20 dark:bg-[hsl(160,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-500 group-hover:scale-150" />
-                  {/* Corner accent */}
                   <div className="absolute bottom-0 left-0 w-24 h-24 bg-emerald-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
                   
                   <motion.div
@@ -211,13 +206,14 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Brief Services Overview - Enhanced for Light Mode */}
+      {/* Pain Section */}
+      <HomePainSection />
+
+      {/* Brief Services Overview */}
       <section className="relative py-24 overflow-hidden">
-        {/* Subtle Background Pattern */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/30 to-background" />
         <div className="absolute inset-0 hero-grid-light opacity-30" />
         
-        {/* Decorative Orbs */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px]" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-[100px]" />
 
@@ -283,25 +279,17 @@ const Home = () => {
                 transition={{ delay: index * 0.1 }}
                 className="group relative cursor-pointer"
               >
-                {/* Background gradient layer */}
                 <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-all duration-500`} />
-                
-                {/* Glow effect */}
                 <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-50 blur-xl transition-all duration-700`} />
                 
                 <div className="relative overflow-hidden bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-8 text-center hover:border-primary/40 transition-all duration-500 hover:shadow-2xl">
-                  {/* Shimmer effect */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-                  
-                  {/* Corner glow */}
                   <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-150" />
                   <div className="absolute bottom-0 left-0 w-20 h-20 bg-accent/10 rounded-full blur-2xl opacity-0 group-hover:opacity-80 transition-all duration-700" />
                   
-                  {/* Icon container with animations */}
                   <div className="relative z-10">
                     <div className={`relative inline-flex items-center justify-center w-16 h-16 rounded-xl ${service.iconBg} mb-6 transition-all duration-300 group-hover:scale-110`}>
                       <service.icon className={`h-8 w-8 ${service.iconColor} transition-transform duration-300 group-hover:scale-110`} />
-                      {/* Icon glow */}
                       <div className={`absolute inset-0 rounded-xl ${service.iconBg} blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-300`} />
                     </div>
                     
@@ -315,50 +303,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* CTA Section - Enhanced */}
-      <section className="py-20">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl bg-[hsl(222,75%,10%)] p-12 md:p-16 text-center"
-          >
-            {/* Tech Grid Background */}
-            <div className="absolute inset-0 hero-grid opacity-20" />
-            
-            {/* Gradient Orbs */}
-            <div className="absolute top-0 left-1/4 w-64 h-64 bg-primary/30 rounded-full blur-[80px]" />
-            <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-accent/20 rounded-full blur-[80px]" />
-            
-            <div className="relative z-10">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6"
-              >
-                <Sparkles className="w-4 h-4 text-[hsl(40,95%,50%)]" />
-                <span className="text-[hsl(40,95%,50%)] font-medium text-sm">Join the Community</span>
-              </motion.div>
-              
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                Ready to Start Building?
-              </h2>
-              <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto">
-                Join the BuildWithJA community and get exclusive insights, strategies, and resources delivered to your inbox.
-              </p>
-              <Link
-                to="/professionals#offer"
-                className="inline-flex items-center px-8 py-4 bg-[hsl(40,95%,50%)] text-[hsl(222,75%,10%)] font-semibold rounded-xl hover:bg-[hsl(40,95%,55%)] transition-all duration-300 hover:scale-105 shadow-lg shadow-[hsl(40,95%,50%)]/25"
-              >
-                Get the Free Blueprint
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      {/* About Preview Section */}
+      <AboutPreviewSection />
+
+      {/* Portfolio Preview Section */}
+      <PortfolioPreviewSection />
+
+      {/* Lead Magnet/Offer Section */}
+      <HomeOfferSection />
+
+      {/* Social Proof Section */}
+      <HomeSocialProofSection />
+
+      {/* FAQ Section */}
+      <FAQSection />
+
+      {/* Final CTA Section */}
+      <HomeCTASection />
     </Layout>
   );
 };
