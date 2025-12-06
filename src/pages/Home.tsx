@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Briefcase, Building2, Sparkles, Zap, Target, TrendingUp } from 'lucide-react';
+import { ArrowRight, Briefcase, Building2, GraduationCap, Sparkles, Zap, Target, TrendingUp } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 
 const Home = () => {
@@ -89,12 +89,12 @@ const Home = () => {
             </p>
 
             {/* Audience Selection */}
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 justify-center items-center max-w-5xl mx-auto">
               <Link to="/professionals">
                 <motion.div
                   whileHover={{ scale: 1.03, y: -6 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-6 sm:p-8 w-full text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
                   {/* Shimmer effect */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -112,16 +112,16 @@ const Home = () => {
                     transition={{ duration: 0.3 }}
                   >
                     <div className="relative inline-block mb-4">
-                      <Briefcase className="h-12 w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
+                      <Briefcase className="h-10 w-10 sm:h-12 sm:w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
                       <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
-                    <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
                       I'm a Professional
                     </h3>
-                    <p className="text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
+                    <p className="text-sm sm:text-base text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
                       Future-proof your career and thrive in the AI age
                     </p>
-                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
+                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium text-sm sm:text-base">
                       Explore 
                       <ArrowRight className="ml-2 h-4 w-4 transition-all duration-300 group-hover:translate-x-2 group-hover:scale-110" />
                     </span>
@@ -133,7 +133,7 @@ const Home = () => {
                 <motion.div
                   whileHover={{ scale: 1.03, y: -6 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-8 w-full sm:w-80 text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-6 sm:p-8 w-full text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
                 >
                   {/* Shimmer effect */}
                   <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -151,16 +151,55 @@ const Home = () => {
                     transition={{ duration: 0.3 }}
                   >
                     <div className="relative inline-block mb-4">
-                      <Building2 className="h-12 w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
+                      <Building2 className="h-10 w-10 sm:h-12 sm:w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
                       <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
-                    <h3 className="text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
                       I'm a Business Owner
                     </h3>
-                    <p className="text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
+                    <p className="text-sm sm:text-base text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
                       Transform your business with AI-powered strategies
                     </p>
-                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium">
+                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium text-sm sm:text-base">
+                      Explore 
+                      <ArrowRight className="ml-2 h-4 w-4 transition-all duration-300 group-hover:translate-x-2 group-hover:scale-110" />
+                    </span>
+                  </motion.div>
+                </motion.div>
+              </Link>
+
+              <Link to="/educators">
+                <motion.div
+                  whileHover={{ scale: 1.03, y: -6 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-sm p-6 sm:p-8 w-full text-left hover:border-amber-500/50 hover:bg-white dark:hover:bg-white/10 transition-all duration-500 shadow-lg dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
+                >
+                  {/* Shimmer effect */}
+                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                  {/* Gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  {/* Glow orb */}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400/20 dark:bg-[hsl(160,70%,40%)] rounded-full blur-3xl opacity-0 group-hover:opacity-40 transition-all duration-500 group-hover:scale-150" />
+                  {/* Corner accent */}
+                  <div className="absolute bottom-0 left-0 w-24 h-24 bg-emerald-400/10 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
+                  
+                  <motion.div
+                    className="relative z-10"
+                    initial={false}
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="relative inline-block mb-4">
+                      <GraduationCap className="h-10 w-10 sm:h-12 sm:w-12 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-semibold text-foreground dark:text-white mb-2 transition-colors duration-300">
+                      I'm an Educator
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted-foreground dark:text-white/60 mb-4 transition-colors duration-300 group-hover:text-muted-foreground/80 dark:group-hover:text-white/70">
+                      Empower your teaching with AI-enhanced learning
+                    </p>
+                    <span className="inline-flex items-center text-amber-600 dark:text-[hsl(40,95%,50%)] font-medium text-sm sm:text-base">
                       Explore 
                       <ArrowRight className="ml-2 h-4 w-4 transition-all duration-300 group-hover:translate-x-2 group-hover:scale-110" />
                     </span>
