@@ -5,8 +5,9 @@ import { Layout } from '@/components/Layout';
 import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
 import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-design.png';
 import ecopathCircularEconomy from '@/assets/portfolio/ecopath-circular-economy.png';
+import everythingHousehold from '@/assets/portfolio/everything-household.png';
 
-const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability'];
+const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce'];
 
 const projects = [
   {
@@ -32,6 +33,14 @@ const projects = [
     tags: ['Circular Economy', 'Sustainability', 'Environmental Tech', 'Token Incentives', 'Nigerian Universities'],
     image: ecopathCircularEconomy,
     url: 'https://ecopath.lovable.app',
+  },
+  {
+    title: 'Everything Household',
+    category: 'E-commerce',
+    description: 'An online platform offering premium Turkish and international household essentials. Features curated product showcases, elegant design inspiration, and a seamless shopping experience for quality home goods.',
+    tags: ['E-commerce', 'Household Essentials', 'Turkish Products', 'Premium Goods', 'International Products'],
+    image: everythingHousehold,
+    url: 'https://everythinghousehold.lovable.app',
   },
 ];
 
