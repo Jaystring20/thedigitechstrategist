@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { Check, Mail, User, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
+import blueprintCover from '@/assets/blueprint-cover.jpg';
 
 const formSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
@@ -83,7 +84,24 @@ export function OfferSection() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+          {/* Book Cover */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex justify-center lg:justify-start"
+          >
+            <div className="relative w-64 aspect-[3/4] rounded-lg overflow-hidden shadow-2xl transform hover:scale-105 transition-transform duration-300">
+              <img 
+                src={blueprintCover} 
+                alt="The Professional Builder's Blueprint - 7 Days to Start Building Agency in the AI Age" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+            </div>
+          </motion.div>
+
           {/* Benefits */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
