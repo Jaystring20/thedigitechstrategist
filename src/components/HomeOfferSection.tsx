@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Check, Mail, Sparkles, ArrowRight, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
+import blueprintCover from '@/assets/blueprint-cover.jpg';
 
 const formSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
@@ -137,8 +138,12 @@ export function HomeOfferSection() {
           >
             <div className="bg-card border border-border rounded-2xl p-8 shadow-xl">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Mail className="h-8 w-8 text-primary" />
+                <div className="relative mx-auto mb-4 w-48 aspect-[3/4] rounded-lg overflow-hidden shadow-2xl">
+                  <img 
+                    src={blueprintCover} 
+                    alt="The Professional Builder's Blueprint - 7 Days to Start Building Agency in the AI Age" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">
                   Get Your Free Blueprint
