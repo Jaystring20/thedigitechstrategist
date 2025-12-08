@@ -138,29 +138,38 @@ export function HomeOfferSection() {
           >
             <div className="bg-card border border-border rounded-2xl p-8 shadow-xl">
               <div className="text-center mb-6">
-                <motion.div 
-                  className="relative mx-auto mb-4 w-48 aspect-[3/4] rounded-lg overflow-hidden shadow-2xl"
-                  animate={{ 
-                    y: [0, -8, 0],
-                    boxShadow: [
-                      '0 25px 50px -12px rgba(0, 82, 204, 0.25), 0 0 30px rgba(245, 158, 11, 0.2)',
-                      '0 35px 60px -15px rgba(0, 82, 204, 0.35), 0 0 50px rgba(245, 158, 11, 0.35)',
-                      '0 25px 50px -12px rgba(0, 82, 204, 0.25), 0 0 30px rgba(245, 158, 11, 0.2)'
-                    ]
-                  }}
-                  transition={{ 
-                    duration: 3, 
-                    repeat: Infinity, 
-                    ease: "easeInOut" 
-                  }}
-                >
-                  <img 
-                    src={blueprintCover} 
-                    alt="The Professional Builder's Blueprint - 7 Days to Start Building Agency in the AI Age" 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
-                </motion.div>
+                <div className="relative mx-auto mb-4 w-48" style={{ perspective: '1000px' }}>
+                  <motion.div 
+                    className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-2xl"
+                    animate={{ 
+                      y: [0, -8, 0],
+                      boxShadow: [
+                        '0 25px 50px -12px rgba(0, 82, 204, 0.25), 0 0 30px rgba(245, 158, 11, 0.2)',
+                        '0 35px 60px -15px rgba(0, 82, 204, 0.35), 0 0 50px rgba(245, 158, 11, 0.35)',
+                        '0 25px 50px -12px rgba(0, 82, 204, 0.25), 0 0 30px rgba(245, 158, 11, 0.2)'
+                      ]
+                    }}
+                    transition={{ 
+                      duration: 3, 
+                      repeat: Infinity, 
+                      ease: "easeInOut" 
+                    }}
+                    whileHover={{ 
+                      rotateY: 15,
+                      rotateX: -5,
+                      scale: 1.05,
+                      transition: { duration: 0.3 }
+                    }}
+                    style={{ transformStyle: 'preserve-3d' }}
+                  >
+                    <img 
+                      src={blueprintCover} 
+                      alt="The Professional Builder's Blueprint - 7 Days to Start Building Agency in the AI Age" 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent" />
+                  </motion.div>
+                </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">
                   Get Your Free Blueprint
                 </h3>
