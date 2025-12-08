@@ -10,6 +10,7 @@ import bunmiflexYoga from '@/assets/portfolio/bunmiflex-yoga.png';
 import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
 import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
 import soteriaEyeClinic from '@/assets/portfolio/soteria-eye-clinic.png';
+import theDiscoveryChurch from '@/assets/portfolio/the-discovery-church.png';
 
 const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
 
@@ -85,6 +86,14 @@ const projects = [
     tags: ['Eye Care', 'Optometry', 'Designer Eyewear', 'AI Try-On Technology', 'Premium Eyewear', 'Multi-Location Clinic'],
     image: soteriaEyeClinic,
     url: 'https://soteriaeyeclinic.lovable.app/',
+  },
+  {
+    title: 'The Discovery Church',
+    category: 'Web Development',
+    description: 'A global movement website for young people to grow spiritually, experience the supernatural, and become bold followers of Christ. Features dynamic community pages, event listings, sermon archives, and an engaging feed platform. Designed with a modern dark theme and inspiring visual identity.',
+    tags: ['Church Website', 'Youth Ministry', 'Faith Community', 'Global Movement', 'Spiritual Growth', 'Events Platform'],
+    image: theDiscoveryChurch,
+    url: 'https://thediscoverychurch.lovable.app/',
   },
   // Service Placeholder Projects
   {
