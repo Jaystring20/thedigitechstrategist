@@ -9,8 +9,12 @@ import logoIconLight from '@/assets/logo-icon-light.png';
 const mainNavLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/portfolio', label: 'Portfolio' },
   { href: '/events', label: 'Events' },
+];
+
+const workLinks = [
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/resume', label: 'Resume' },
 ];
 
 const servicesLinks = [
@@ -25,9 +29,12 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isWorkOpen, setIsWorkOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const workDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,7 +47,9 @@ export function Header() {
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsServicesOpen(false);
+    setIsWorkOpen(false);
     setIsMobileServicesOpen(false);
+    setIsMobileWorkOpen(false);
   }, [location.pathname]);
 
   // Close dropdown when clicking outside
@@ -49,12 +58,16 @@ export function Header() {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsServicesOpen(false);
       }
+      if (workDropdownRef.current && !workDropdownRef.current.contains(event.target as Node)) {
+        setIsWorkOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const isServicesActive = servicesLinks.some(link => location.pathname === link.href);
+  const isWorkActive = workLinks.some(link => location.pathname === link.href);
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md shadow-md' : 'bg-transparent'}`}>
@@ -116,6 +129,49 @@ export function Header() {
                     className="absolute top-full left-0 mt-2 w-48 py-2 bg-card border border-border rounded-xl shadow-lg z-50"
                   >
                     {servicesLinks.map(link => (
+                      <Link
+                        key={link.href}
+                        to={link.href}
+                        className={`block px-4 py-2.5 text-sm transition-colors ${
+                          location.pathname === link.href
+                            ? 'text-gold bg-gold/10'
+                            : 'text-foreground hover:bg-muted hover:text-foreground'
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Work Dropdown */}
+            <div ref={workDropdownRef} className="relative">
+              <button
+                onClick={() => setIsWorkOpen(!isWorkOpen)}
+                className={`flex items-center gap-1 text-sm font-medium transition-colors ${
+                  isWorkActive
+                    ? 'text-gold'
+                    : (isScrolled || theme === 'light')
+                    ? 'text-muted-foreground hover:text-foreground'
+                    : 'text-white hover:text-gold'
+                }`}
+              >
+                Work
+                <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isWorkOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              <AnimatePresence>
+                {isWorkOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute top-full left-0 mt-2 w-40 py-2 bg-card border border-border rounded-xl shadow-lg z-50"
+                  >
+                    {workLinks.map(link => (
                       <Link
                         key={link.href}
                         to={link.href}
@@ -234,6 +290,48 @@ export function Header() {
                     >
                       <div className="pl-4 flex flex-col gap-1 mt-1">
                         {servicesLinks.map(link => (
+                          <Link
+                            key={link.href}
+                            to={link.href}
+                            className={`text-left py-2.5 px-4 rounded-lg text-sm transition-colors ${
+                              location.pathname === link.href
+                                ? 'text-gold bg-gold/10'
+                                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                            }`}
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Mobile Work Dropdown */}
+              <div className="flex flex-col">
+                <button
+                  onClick={() => setIsMobileWorkOpen(!isMobileWorkOpen)}
+                  className={`flex items-center justify-between py-3 px-4 rounded-lg font-medium transition-colors ${
+                    isWorkActive
+                      ? 'text-primary bg-primary/10'
+                      : 'text-foreground hover:bg-muted'
+                  }`}
+                >
+                  Work
+                  <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isMobileWorkOpen ? 'rotate-180' : ''}`} />
+                </button>
+                
+                <AnimatePresence>
+                  {isMobileWorkOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pl-4 flex flex-col gap-1 mt-1">
+                        {workLinks.map(link => (
                           <Link
                             key={link.href}
                             to={link.href}
