@@ -93,7 +93,7 @@ const projects = [
     description: 'A global movement website for young people to grow spiritually, experience the supernatural, and become bold followers of Christ. Features dynamic community pages, event listings, sermon archives, and an engaging feed platform. Designed with a modern dark theme and inspiring visual identity.',
     tags: ['Church Website', 'Youth Ministry', 'Faith Community', 'Global Movement', 'Spiritual Growth', 'Events Platform'],
     image: theDiscoveryChurch,
-    url: 'https://thediscoverychurch.lovable.app/',
+    url: 'https://www.thediscoverylagos.org',
   },
   // Service Placeholder Projects
   {
