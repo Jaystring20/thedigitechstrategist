@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowRight, BookOpen, Users, Lightbulb, GraduationCap, CheckCircle2, Sparkles } from 'lucide-react';
 import { Layout } from '@/components/Layout';
+import { TeachReadyVaultSection } from '@/components/TeachReadyVaultSection';
 
 const Educators = () => {
   const heroRef = useRef(null);
@@ -359,6 +360,9 @@ const Educators = () => {
           </div>
         </div>
       </section>
+
+      {/* TeachReady Vault Featured Product */}
+      <TeachReadyVaultSection />
 
       {/* CTA Section */}
       <section id="educators-cta" className="py-20">
