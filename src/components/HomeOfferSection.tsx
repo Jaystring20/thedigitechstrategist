@@ -51,14 +51,28 @@ export function HomeOfferSection() {
 
     setIsSubmitting(true);
 
-    // Simulate submission - use validated data
     const validatedData = result.data;
-    console.log('Submitting validated data:', { name: validatedData.name, email: validatedData.email });
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    const outcome = await submitBlueprintLead(
+      validatedData.name,
+      validatedData.email,
+      'home-offer-form',
+    );
+
+    if (!outcome.ok) {
+      toast({
+        title: 'Something went wrong',
+        description: outcome.error ?? 'Please try again in a moment.',
+        variant: 'destructive',
+      });
+      setIsSubmitting(false);
+      return;
+    }
 
     toast({
-      title: 'Welcome to BuildWithJA!',
-      description: 'Check your email for the Professional Builder\'s Blueprint.',
+      title: outcome.alreadySubscribed
+        ? 'Welcome back to BuildWithJA! 👋'
+        : 'Welcome to BuildWithJA!',
+      description: "Check your email for the Professional Builder's Blueprint.",
     });
 
     setName('');
