@@ -13,6 +13,7 @@ import Resume from "./pages/Resume";
 import About from "./pages/About";
 import Events from "./pages/Events";
 import NotFound from "./pages/NotFound";
+import Unsubscribe from "./pages/Unsubscribe";
 
 const queryClient = new QueryClient();
 
