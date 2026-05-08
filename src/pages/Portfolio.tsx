@@ -11,6 +11,7 @@ import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
 import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
 import soteriaEyeClinic from '@/assets/portfolio/soteria-eye-clinic.png';
 import theDiscoveryChurch from '@/assets/portfolio/the-discovery-church.png';
+import naijaHealthBuddy from '@/assets/portfolio/naija-health-buddy.png';
 
 const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
 
@@ -23,6 +24,14 @@ const PlaceholderImage = ({ icon: Icon, title }: { icon: React.ElementType; titl
 );
 
 const projects = [
+  {
+    title: 'Naija Health Buddy — VeriDIA',
+    category: 'Health & Wellness',
+    description: 'An AI-powered health companion built for Nigerians — translating clinical lab results into plain English and culturally-grounded Nigerian dietary plans. Every interpretation is cross-checked against authoritative sources including WHO, CDC, FMOH Nigeria, Mayo Clinic, NIH MedlinePlus, USDA, and Africa CDC. Conceptualized, designed, and shipped end-to-end as a solo product build leveraging AI.',
+    tags: ['AI Product', 'HealthTech', 'Nigeria', 'End-to-End Build', 'Product Management', 'Solo-Built'],
+    image: naijaHealthBuddy,
+    url: 'https://www.getveridia.app',
+  },
   {
     title: 'DDO - The Learning Liberation Specialist',
     category: 'Education',
