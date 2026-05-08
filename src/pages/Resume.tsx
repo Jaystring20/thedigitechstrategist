@@ -167,7 +167,7 @@ const Resume = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gold" />
-                <span>+234 809 414 9609</span>
+                <span>+234 803 883 8094</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-gold" />
