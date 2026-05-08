@@ -4,6 +4,7 @@ import { Check, Mail, Sparkles, ArrowRight, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 import blueprintCover from '@/assets/blueprint-cover.jpg';
+import { submitBlueprintLead } from '@/lib/blueprintLead';
 
 const formSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
@@ -50,14 +51,28 @@ export function HomeOfferSection() {
 
     setIsSubmitting(true);
 
-    // Simulate submission - use validated data
     const validatedData = result.data;
-    console.log('Submitting validated data:', { name: validatedData.name, email: validatedData.email });
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    const outcome = await submitBlueprintLead(
+      validatedData.name,
+      validatedData.email,
+      'home-offer-form',
+    );
+
+    if (!outcome.ok) {
+      toast({
+        title: 'Something went wrong',
+        description: outcome.error ?? 'Please try again in a moment.',
+        variant: 'destructive',
+      });
+      setIsSubmitting(false);
+      return;
+    }
 
     toast({
-      title: 'Welcome to BuildWithJA!',
-      description: 'Check your email for the Professional Builder\'s Blueprint.',
+      title: outcome.alreadySubscribed
+        ? 'Welcome back to BuildWithJA! 👋'
+        : 'Welcome to BuildWithJA!',
+      description: "Check your email for the Professional Builder's Blueprint.",
     });
 
     setName('');
