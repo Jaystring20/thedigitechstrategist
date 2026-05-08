@@ -4,6 +4,7 @@ import { Check, Mail, User, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 import blueprintCover from '@/assets/blueprint-cover.jpg';
+import { submitBlueprintLead } from '@/lib/blueprintLead';
 
 const formSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100, 'Name must be less than 100 characters'),
