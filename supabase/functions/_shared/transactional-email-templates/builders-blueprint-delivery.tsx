@@ -37,7 +37,7 @@ const BuildersBlueprintDeliveryEmail = ({
         <Container style={container}>
           <Section style={brandBar}>
             <Text style={brandText}>{SITE_NAME}</Text>
-            <Text style={brandTagline}>by Jeremiah Adekola</Text>
+            <Text style={brandTagline}>by Jeremiah Adeyemi</Text>
           </Section>
 
           <Heading style={h1}>{greeting}</Heading>
@@ -100,7 +100,7 @@ const BuildersBlueprintDeliveryEmail = ({
           <Text style={signature}>
             Build boldly,
             <br />
-            <strong>Jeremiah Adekola</strong>
+            <strong>Jeremiah Adeyemi</strong>
             <br />
             <span style={mutedSmall}>The DigiTech Strategist</span>
           </Text>
