@@ -105,7 +105,7 @@ export function OfferSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex justify-center lg:justify-start"
+            className="lg:col-span-3 flex justify-center lg:justify-start lg:sticky lg:top-24"
           >
             <div className="relative w-64" style={{ perspective: '1000px' }}>
               <motion.div 
