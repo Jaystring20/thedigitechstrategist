@@ -180,7 +180,7 @@ export function OfferSection() {
             initial={{ opacity: 0, x: 20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="bg-card rounded-2xl p-8 shadow-xl"
+            className="lg:col-span-5 bg-card rounded-2xl p-8 shadow-xl"
           >
             <h3 className="text-2xl font-bold text-foreground mb-2 text-center">
               Get Your Free Blueprint
