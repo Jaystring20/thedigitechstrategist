@@ -82,7 +82,7 @@ export function OfferSection() {
 
   return (
     <section id="offer" className="section-padding bg-[hsl(222,75%,8%)]" ref={ref}>
-      <div className="container-narrow relative z-10">
+      <div className="container-wide relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
