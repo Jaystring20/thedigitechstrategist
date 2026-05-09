@@ -146,6 +146,7 @@ export function OfferSection() {
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
+            className="lg:col-span-4"
           >
             <h3 className="text-xl font-semibold text-white mb-4">
               In this free 7-day mini-guide, you'll:
