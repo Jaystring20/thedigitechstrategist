@@ -82,7 +82,7 @@ export function OfferSection() {
 
   return (
     <section id="offer" className="section-padding bg-[hsl(222,75%,8%)]" ref={ref}>
-      <div className="container-narrow relative z-10">
+      <div className="container-wide relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -99,13 +99,13 @@ export function OfferSection() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Book Cover */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex justify-center lg:justify-start"
+            className="lg:col-span-3 flex justify-center lg:justify-start lg:sticky lg:top-24"
           >
             <div className="relative w-64" style={{ perspective: '1000px' }}>
               <motion.div 
@@ -146,6 +146,7 @@ export function OfferSection() {
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
+            className="lg:col-span-4"
           >
             <h3 className="text-xl font-semibold text-white mb-4">
               In this free 7-day mini-guide, you'll:
@@ -179,7 +180,7 @@ export function OfferSection() {
             initial={{ opacity: 0, x: 20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="bg-card rounded-2xl p-8 shadow-xl"
+            className="lg:col-span-5 bg-card rounded-2xl p-8 shadow-xl"
           >
             <h3 className="text-2xl font-bold text-foreground mb-2 text-center">
               Get Your Free Blueprint
