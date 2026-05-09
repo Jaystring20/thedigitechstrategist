@@ -99,7 +99,7 @@ export function OfferSection() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Book Cover */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
