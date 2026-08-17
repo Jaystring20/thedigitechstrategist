@@ -53,17 +53,19 @@ export function ProductArchitectHero() {
             Product Architect
           </span>
 
-          <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-[1.08] mb-6">
+          <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-[1.08] mb-4">
             I build the product
             <span className="text-accent"> and </span>
             the system that grows it.
           </h1>
 
+          <p className="text-base md:text-lg font-medium text-muted-foreground mb-6">
+            Building Agency. Bridging Gaps. Empowering Growth.
+          </p>
+
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
             Most people do one or the other. I architect products end-to-end — then
             build the acquisition and activation loops that make them compound.
-            Ten shipped products, and a background spanning software product
-            management and growth.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
