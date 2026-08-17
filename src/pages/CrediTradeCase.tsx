@@ -1,9 +1,16 @@
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import creditradePreview from '@/assets/ventures/creditrade-preview.webp';
 
-export default function ClosedLoopCase() {
+/**
+ * CrediTrade is an ideated system design, not a shipped product — unlike
+ * VeriDIA and M&H Eyewear, which are live. The metrics below are the
+ * design's target/modeled outcomes, not measured results, and the page
+ * says so explicitly rather than implying it shipped.
+ */
+export default function CrediTradeCase() {
   return (
     <Layout>
       {/* Back Link */}
@@ -23,13 +30,46 @@ export default function ClosedLoopCase() {
       <section className="relative border-b border-border bg-background pt-24 pb-16 md:pt-32 md:pb-20">
         <div className="container-wide max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">Case Study</p>
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <p className="text-sm uppercase tracking-widest text-muted-foreground">Case Study</p>
+              <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
+                Concept · Not Yet Implemented
+              </span>
+            </div>
             <h1 className="text-5xl md:text-6xl font-light leading-[1.1] text-foreground mb-8">
-              Closed-Loop Advantage
+              CrediTrade
             </h1>
             <p className="text-xl text-muted-foreground font-light">
               Dual-Engine Economics: When Capital Visibility Becomes System Trust
             </p>
+            <p className="mt-6 mb-8 text-sm text-muted-foreground max-w-xl">
+              This is a system I designed, not one I've shipped. It's included because the
+              architecture — and the reasoning behind it — is real, even though the product
+              isn't built yet.
+            </p>
+
+            <a
+              href="/creditrade"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-lg border border-border"
+            >
+              <img
+                src={creditradePreview}
+                alt="CrediTrade concept demo — Make capital impossible to lose track of"
+                className="w-full transition-opacity group-hover:opacity-90"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="/creditrade"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent transition-colors"
+            >
+              View the concept demo
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </motion.div>
         </div>
       </section>
@@ -118,7 +158,7 @@ export default function ClosedLoopCase() {
             <h2 className="text-3xl font-light text-foreground mb-8">The System I Designed</h2>
 
             <p className="text-lg text-muted-foreground mb-8">
-              I architected a closed-loop where capital stays visible as inventory throughout the
+              CrediTrade: a closed-loop where capital stays visible as inventory throughout the
               cycle.
             </p>
 
@@ -130,7 +170,7 @@ export default function ClosedLoopCase() {
                 { step: '4', title: 'Retail customers buy via BNPL', description: '(Buy Now, Pay Later). Payment flows back immediately.' },
                 { step: '5', title: 'Platform takes payment', description: 'pays warehouse, pays supplier, pays importer\'s debt automatically. All in real-time.' },
                 { step: '6', title: 'Because debt was paid fast', description: 'importer\'s credit line opens immediately. They can order more. Cycle repeats. Faster.' },
-                { step: '7', title: 'Lender sees every step', description: 'Capital visibility drops risk from 40% (traditional) to near-zero (asset-backed). Default risk disappears because collateral is real and visible, not invisible and hoped-for.' },
+                { step: '7', title: 'Lender sees every step', description: 'Capital visibility is designed to drop risk from ~40% (traditional) to near-zero (asset-backed). Default risk drops because collateral is real and visible, not invisible and hoped-for.' },
               ].map((item, index) => (
                 <motion.div
                   key={item.step}
@@ -161,38 +201,42 @@ export default function ClosedLoopCase() {
 
             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
               <p>
-                Growth emerges from solving the lender's real problem (visibility), not just the
-                importer's (capital access). When you align incentives across all three
-                stakeholders, everyone's success compounds. Capital velocity increases. Prices
-                drop. Access expands.
+                Growth is designed to emerge from solving the lender's real problem
+                (visibility), not just the importer's (capital access). When incentives align
+                across all three stakeholders, everyone's success compounds. Capital velocity
+                increases. Prices drop. Access expands.
               </p>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Metrics */}
+      {/* Projected Impact */}
       <section className="relative border-b border-border bg-muted/20 py-16 md:py-20">
         <div className="container-wide max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
-            <h2 className="text-3xl font-light text-foreground mb-8">The Metrics</h2>
+            <h2 className="text-3xl font-light text-foreground mb-3">Projected Impact</h2>
+            <p className="text-sm text-muted-foreground mb-8">
+              Modeled outcomes from the system design — not measured results from a live
+              product.
+            </p>
 
             <div className="space-y-8">
               {[
                 {
                   label: 'Lender confidence',
-                  value: '40% → near-zero',
-                  detail: 'Default rate dropped from 40% to near-zero. Visibility created trust.',
+                  value: '~40% → near-zero (modeled)',
+                  detail: 'Default rate is designed to drop from ~40% to near-zero. Visibility is the mechanism that creates trust.',
                 },
                 {
                   label: 'Importer behavior',
-                  value: '3x',
-                  detail: 'Importers reorder 3x more frequently. The cycle is automatic. They\'re not waiting for cash to rebuild.',
+                  value: '3x (targeted)',
+                  detail: 'Importers are modeled to reorder 3x more frequently once the cycle is automatic and they\'re not waiting for cash to rebuild.',
                 },
                 {
                   label: 'Ecosystem health',
-                  value: '15-20%',
-                  detail: 'Retail prices dropped 15-20%. Better pricing meant more customer buying. More buying meant faster importer repayment. The whole system got cheaper and stronger at the same time.',
+                  value: '15-20% (projected)',
+                  detail: 'Retail prices projected to drop 15-20%. Better pricing drives more buying, faster importer repayment — the system gets cheaper and stronger at the same time.',
                 },
               ].map((metric, index) => (
                 <motion.div
@@ -223,11 +267,12 @@ export default function ClosedLoopCase() {
             transition={{ duration: 0.6, delay: 0.45 }}
             className="bg-muted/30 border border-border rounded-lg p-8 md:p-12"
           >
-            <h3 className="text-2xl font-light text-foreground mb-6">What This Proved</h3>
+            <h3 className="text-2xl font-light text-foreground mb-6">What This Demonstrates</h3>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              The best growth emerges when you make the invisible visible. When you connect
-              separate actors into one system. When you stop extracting value and start aligning
-              it.
+              The best growth designs make the invisible visible. They connect separate actors
+              into one system instead of extracting value from each in isolation. CrediTrade is
+              that thinking applied to a real, unsolved constraint — even before a line of code
+              ships.
             </p>
           </motion.div>
 

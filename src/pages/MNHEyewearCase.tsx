@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import mnhPreview from '@/assets/ventures/mnh-eyewear-preview.webp';
 
 export default function MNHEyewearCase() {
   return (
@@ -27,9 +28,32 @@ export default function MNHEyewearCase() {
             <h1 className="text-5xl md:text-6xl font-light leading-[1.1] text-foreground mb-8">
               M&H Eyewear
             </h1>
-            <p className="text-xl text-muted-foreground font-light">
+            <p className="text-xl text-muted-foreground font-light mb-8">
               Feature-Led Growth: When Removing Friction Removes CAC
             </p>
+
+            <a
+              href="https://www.mandheyewear.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-lg border border-border"
+            >
+              <img
+                src={mnhPreview}
+                alt="M&H Eyewear homepage — The Only Outlook That Fits"
+                className="w-full transition-opacity group-hover:opacity-90"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="https://www.mandheyewear.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent transition-colors"
+            >
+              mandheyewear.com
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </motion.div>
         </div>
       </section>

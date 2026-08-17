@@ -15,6 +15,7 @@ const mainNavLinks = [
 const workLinks = [
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/resume', label: 'Resume' },
+  { href: '/plg-case', label: 'PLG Case Studies' },
 ];
 
 const servicesLinks = [

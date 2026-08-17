@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
 import { ArrowRight } from 'lucide-react';
+import veridiaPreview from '@/assets/ventures/veridia-preview.webp';
+import mnhPreview from '@/assets/ventures/mnh-eyewear-preview.webp';
+import creditradePreview from '@/assets/ventures/creditrade-preview.webp';
 
 export default function Ventures() {
   return (
@@ -94,18 +97,21 @@ export default function Ventures() {
                 subtitle: 'B2B2C Motion',
                 description: 'When product differentiation becomes patient clarity becomes referral',
                 href: '/ventures/veridia',
+                image: veridiaPreview,
               },
               {
                 title: 'M&H Eyewear',
                 subtitle: 'Feature-Led Growth',
                 description: 'When removing friction removes CAC',
                 href: '/ventures/mnh-eyewear',
+                image: mnhPreview,
               },
               {
-                title: 'Closed-Loop Advantage',
-                subtitle: 'Dual-Engine Economics',
+                title: 'CrediTrade',
+                subtitle: 'Dual-Engine Economics · Concept',
                 description: 'When capital visibility becomes system trust',
-                href: '/ventures/closed-loop',
+                href: '/ventures/creditrade',
+                image: creditradePreview,
               },
             ].map((venture, index) => (
               <motion.div
@@ -116,19 +122,30 @@ export default function Ventures() {
               >
                 <Link
                   to={venture.href}
-                  className="group block border-t border-border py-12 hover:bg-muted/50 transition-colors duration-300 -mx-6 px-6"
+                  className="group flex flex-col-reverse gap-6 border-t border-border py-12 hover:bg-muted/50 transition-colors duration-300 -mx-6 px-6 sm:flex-row sm:items-center"
                 >
-                  <div className="flex items-baseline justify-between">
-                    <div className="flex-1">
-                      <h3 className="text-2xl md:text-3xl font-light text-foreground mb-2 group-hover:text-accent transition-colors">
-                        {venture.title}
-                      </h3>
-                      <p className="text-sm uppercase tracking-widest text-muted-foreground mb-3">
-                        {venture.subtitle}
-                      </p>
-                      <p className="text-lg text-muted-foreground">{venture.description}</p>
+                  <div className="flex-1">
+                    <h3 className="text-2xl md:text-3xl font-light text-foreground mb-2 group-hover:text-accent transition-colors">
+                      {venture.title}
+                    </h3>
+                    <p className="text-sm uppercase tracking-widest text-muted-foreground mb-3">
+                      {venture.subtitle}
+                    </p>
+                    <p className="text-lg text-muted-foreground mb-4">{venture.description}</p>
+                    <span className="inline-flex items-center text-sm font-medium text-accent">
+                      Read the case study
+                      <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                  <div className="w-full sm:w-56 flex-shrink-0">
+                    <div className="overflow-hidden rounded-lg border border-border">
+                      <img
+                        src={venture.image}
+                        alt={`${venture.title} product preview`}
+                        className="w-full transition-opacity group-hover:opacity-90"
+                        loading="lazy"
+                      />
                     </div>
-                    <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-accent group-hover:translate-x-2 transition-all ml-6 flex-shrink-0 mt-1" />
                   </div>
                 </Link>
               </motion.div>
@@ -159,9 +176,8 @@ export default function Ventures() {
             </p>
 
             <p>
-              <span className="text-foreground font-medium">Closed-Loop Advantage:</span> Scale
-              becomes inevitable when you make the invisible visible and align stakeholder
-              incentives.
+              <span className="text-foreground font-medium">CrediTrade:</span> Scale becomes
+              inevitable when you make the invisible visible and align stakeholder incentives.
             </p>
 
             <p className="pt-4 border-t border-border">

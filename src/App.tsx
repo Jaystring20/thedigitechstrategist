@@ -16,7 +16,8 @@ import Events from "./pages/Events";
 import Ventures from "./pages/Ventures";
 import VeriDIACase from "./pages/VeriDIACase";
 import MNHEyewearCase from "./pages/MNHEyewearCase";
-import ClosedLoopCase from "./pages/ClosedLoopCase";
+import CrediTradeCase from "./pages/CrediTradeCase";
+import CrediTradeDemo from "./pages/CrediTradeDemo";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
 
@@ -42,7 +43,8 @@ const App = () => (
           <Route path="/ventures" element={<Ventures />} />
           <Route path="/ventures/veridia" element={<VeriDIACase />} />
           <Route path="/ventures/mnh-eyewear" element={<MNHEyewearCase />} />
-          <Route path="/ventures/closed-loop" element={<ClosedLoopCase />} />
+          <Route path="/ventures/creditrade" element={<CrediTradeCase />} />
+          <Route path="/creditrade" element={<CrediTradeDemo />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
