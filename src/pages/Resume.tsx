@@ -133,6 +133,15 @@ const Resume = () => {
     document.body.removeChild(link);
   };
 
+  const handleDownloadPLGCase = () => {
+    const link = document.createElement('a');
+    link.href = '/downloads/JEREMIAH_ADEYEMI_PLG_CASE.pdf';
+    link.download = 'Jeremiah_Adeyemi_PLG_Case.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -184,15 +193,26 @@ const Resume = () => {
               </a>
             </div>
 
-            {/* Download Button */}
-            <Button
-              onClick={handleDownload}
-              size="lg"
-              className="bg-gold hover:bg-gold/90 text-primary-foreground gap-2 text-lg px-8 py-6"
-            >
-              <Download className="h-5 w-5" />
-              Download CV
-            </Button>
+            {/* Download Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button
+                onClick={handleDownload}
+                size="lg"
+                className="bg-gold hover:bg-gold/90 text-primary-foreground gap-2 text-lg px-8 py-6"
+              >
+                <Download className="h-5 w-5" />
+                Download CV
+              </Button>
+              <Button
+                onClick={handleDownloadPLGCase}
+                size="lg"
+                variant="outline"
+                className="border-gold/40 text-foreground hover:bg-gold/10 gap-2 text-lg px-8 py-6"
+              >
+                <Download className="h-5 w-5" />
+                Download PLG Case
+              </Button>
+            </div>
           </motion.div>
         </div>
       </section>
