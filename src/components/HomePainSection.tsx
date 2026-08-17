@@ -1,6 +1,7 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { 
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
+import { SectionBadge } from '@/components/SectionBadge';
+import {
   AlertTriangle, 
   TrendingDown, 
   Clock, 
@@ -51,8 +52,7 @@ const painPoints = [
 ];
 
 export function HomePainSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section id="pain" className="section-padding bg-muted/30" ref={ref}>
@@ -63,14 +63,9 @@ export function HomePainSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-destructive/10 border border-destructive/20 mb-6"
-          >
-            <Compass className="w-4 h-4 text-destructive" />
-            <span className="text-destructive font-medium text-sm">The Challenge</span>
-          </motion.span>
+          <SectionBadge icon={Compass} tone="destructive" isInView={isInView}>
+            The Challenge
+          </SectionBadge>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             The AI Age is Here. <span className="text-primary">Are You Ready?</span>
           </h2>

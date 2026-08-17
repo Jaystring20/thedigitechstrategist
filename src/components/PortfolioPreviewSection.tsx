@@ -1,5 +1,5 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+﻿import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
@@ -39,8 +39,7 @@ const featuredProjects = [
 ];
 
 export function PortfolioPreviewSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section className="section-padding bg-muted/30" ref={ref}>

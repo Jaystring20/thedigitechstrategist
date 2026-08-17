@@ -1,5 +1,6 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
+﻿import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
+import { useState } from 'react';
 import { Check, Mail, User, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
@@ -27,8 +28,7 @@ const designedFor = [
 ];
 
 export function OfferSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -70,8 +70,8 @@ export function OfferSection() {
 
     toast({
       title: outcome.alreadySubscribed
-        ? 'Welcome back, Builder! 👋'
-        : 'Welcome, Builder! 🎉',
+        ? 'Welcome back, Builder! ðŸ‘‹'
+        : 'Welcome, Builder! ðŸŽ‰',
       description: "Check your inbox for the Professional Builder's Blueprint.",
     });
 

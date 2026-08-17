@@ -10,8 +10,13 @@ import Educators from "./pages/Educators";
 import Trainings from "./pages/Trainings";
 import Portfolio from "./pages/Portfolio";
 import Resume from "./pages/Resume";
+import PLGCase from "./pages/PLGCase";
 import About from "./pages/About";
 import Events from "./pages/Events";
+import Ventures from "./pages/Ventures";
+import VeriDIACase from "./pages/VeriDIACase";
+import MNHEyewearCase from "./pages/MNHEyewearCase";
+import ClosedLoopCase from "./pages/ClosedLoopCase";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
 
@@ -31,8 +36,13 @@ const App = () => (
           <Route path="/trainings" element={<Trainings />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/resume" element={<Resume />} />
+          <Route path="/plg-case" element={<PLGCase />} />
           <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/ventures" element={<Ventures />} />
+          <Route path="/ventures/veridia" element={<VeriDIACase />} />
+          <Route path="/ventures/mnh-eyewear" element={<MNHEyewearCase />} />
+          <Route path="/ventures/closed-loop" element={<ClosedLoopCase />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

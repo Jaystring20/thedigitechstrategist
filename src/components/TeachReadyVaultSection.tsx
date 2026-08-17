@@ -1,5 +1,6 @@
-import { useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { Library, CheckCircle2, Bell, ArrowRight, Loader2, User, School, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,8 +43,7 @@ const pricingTiers = [
 ];
 
 export function TeachReadyVaultSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);

@@ -1,5 +1,5 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+﻿import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { HelpCircle } from 'lucide-react';
 import {
   Accordion,
@@ -36,8 +36,7 @@ const faqs = [
 ];
 
 export function FAQSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section className="section-padding bg-background" ref={ref}>

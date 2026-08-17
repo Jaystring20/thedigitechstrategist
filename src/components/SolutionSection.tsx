@@ -1,5 +1,5 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { Compass, Users, Lightbulb, ArrowRight } from 'lucide-react';
 
 const shifts = [
@@ -27,8 +27,7 @@ const shifts = [
 ];
 
 export function SolutionSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   const scrollToOffer = () => {
     document.querySelector('#offer')?.scrollIntoView({ behavior: 'smooth' });

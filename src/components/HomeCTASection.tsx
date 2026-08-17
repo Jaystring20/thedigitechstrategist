@@ -1,10 +1,9 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+﻿import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { ArrowRight, Sparkles, Rocket } from 'lucide-react';
 
 export function HomeCTASection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   const scrollToOffer = () => {
     document.querySelector('#offer')?.scrollIntoView({ behavior: 'smooth' });

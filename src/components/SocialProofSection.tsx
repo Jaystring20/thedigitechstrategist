@@ -1,5 +1,6 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
+import { useEffect } from 'react';
 import { Building, Users2, Award, Sparkles, Quote, Linkedin } from 'lucide-react';
 
 const credibilityPoints = [
@@ -39,8 +40,7 @@ const testimonials = [
 ];
 
 export function SocialProofSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   useEffect(() => {
     // Load LinkedIn badge script

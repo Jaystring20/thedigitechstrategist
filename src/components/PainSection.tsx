@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { AlertTriangle, Target, Clock, Shield } from 'lucide-react';
 
 const painPoints = [
@@ -27,8 +26,7 @@ const painPoints = [
 ];
 
 export function PainSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section id="pain" className="section-padding bg-muted" ref={ref}>

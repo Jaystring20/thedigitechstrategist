@@ -1,5 +1,5 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { Building, Users2, Award, Sparkles, Quote } from 'lucide-react';
 
 const credibilityPoints = [
@@ -39,8 +39,7 @@ const testimonials = [
 ];
 
 export function HomeSocialProofSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section className="section-padding bg-background" ref={ref}>

@@ -1,5 +1,5 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { Target, BookOpen, Rocket, ArrowRight } from 'lucide-react';
 
 const services = [
@@ -30,8 +30,7 @@ const services = [
 ];
 
 export function ServicesSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   return (
     <section id="services" className="section-padding bg-muted" ref={ref}>

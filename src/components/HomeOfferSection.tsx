@@ -1,5 +1,6 @@
-import { useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+﻿import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useSectionInView } from '@/hooks/useSectionInView';
 import { Check, Mail, Sparkles, ArrowRight, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
@@ -31,8 +32,7 @@ export function HomeOfferSection() {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { ref, isInView } = useSectionInView();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,7 +70,7 @@ export function HomeOfferSection() {
 
     toast({
       title: outcome.alreadySubscribed
-        ? 'Welcome back to BuildWithJA! 👋'
+        ? 'Welcome back to BuildWithJA! ðŸ‘‹'
         : 'Welcome to BuildWithJA!',
       description: "Check your email for the Professional Builder's Blueprint.",
     });
