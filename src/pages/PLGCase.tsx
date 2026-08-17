@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 
 /**
@@ -42,6 +42,15 @@ const trackRecord = [
 ];
 
 export default function PLGCase() {
+  const handleDownload = () => {
+    const link = document.createElement('a');
+    link.href = '/downloads/JEREMIAH_ADEYEMI_PLG_CASE.pdf';
+    link.download = 'Jeremiah_Adeyemi_PLG_Case.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <Layout>
       {/* Hero */}
@@ -70,6 +79,14 @@ export default function PLGCase() {
                 without a company's resources behind me.
               </p>
             </div>
+
+            <button
+              onClick={handleDownload}
+              className="group mt-8 inline-flex items-center gap-2 border-b border-accent pb-1 text-sm font-medium text-accent transition-colors hover:text-accent/80"
+            >
+              <Download className="h-4 w-4" />
+              Download this as a PDF
+            </button>
           </motion.div>
         </div>
       </section>
