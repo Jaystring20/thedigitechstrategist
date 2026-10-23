@@ -16,7 +16,7 @@ export function Footer() {
             <p className="text-sm text-muted-foreground text-center md:text-left max-w-sm">
               <strong className="text-foreground">Jeremiah Adeyemi</strong> | The DigiTech Strategist
               <br />
-              Building Agency. Bridging Gaps. Empowering Growth.
+              Build Agency. Create Value. Drive Growth.
             </p>
           </div>
 

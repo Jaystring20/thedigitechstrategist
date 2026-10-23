@@ -13,10 +13,10 @@ import { ArrowRight, Boxes, LineChart } from 'lucide-react';
  * Every figure below is sourced from real work and labelled with its origin.
  */
 const proofPoints = [
-  { value: '10', label: 'Products shipped', detail: 'Live, in production' },
-  { value: '+38%', label: 'Engagement lift', detail: 'World Coverage' },
-  { value: '+17%', label: 'Acquisition lift', detail: 'World Coverage' },
-  { value: 'End-to-end', label: 'Solo build', detail: 'VeriDIA health product' },
+  { value: '15+', label: 'Projects & products', detail: 'Shipped across sectors' },
+  { value: '100+', label: 'Educators trained', detail: 'In AI for teaching' },
+  { value: '~50', label: 'Schools reached', detail: 'Primary to sixth form' },
+  { value: '3,000+', label: 'Young innovators', detail: 'Africa Teen Tech Festival' },
 ];
 
 const disciplines = [
@@ -50,17 +50,17 @@ export function ProductArchitectHero() {
         >
           <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground mb-6">
             <span className="h-px w-8 bg-accent" />
-            Product Architect
+            DigiTech Strategist · Product Architect
           </span>
 
           <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-[1.08] mb-4">
-            I build the product
-            <span className="text-accent"> and </span>
-            the system that grows it.
+            I build the product,
+            <span className="text-accent"> the system that grows it,</span>
+            and the people who run it.
           </h1>
 
           <p className="text-base md:text-lg font-medium text-muted-foreground mb-6">
-            Building Agency. Bridging Gaps. Empowering Growth.
+            Build Agency. Create Value. Drive Growth.
           </p>
 
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">

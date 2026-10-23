@@ -82,7 +82,7 @@ export function AboutPreviewSection() {
             
             <p className="text-muted-foreground mb-8">
               The world doesn't need more consumers. It needs builders. Everything I do 
-              is guided by this core belief — <span className="text-foreground font-medium">Building Agency. Bridging Gaps. Empowering Growth.</span>
+              is guided by this core belief — <span className="text-foreground font-medium">Build Agency. Create Value. Drive Growth.</span>
             </p>
 
             {/* Highlights */}

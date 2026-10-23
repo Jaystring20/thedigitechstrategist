@@ -55,14 +55,16 @@ const About = () => {
                 </span>
               </h1>
               <p className="text-lg text-muted-foreground mb-6">
-                I help professionals and businesses navigate the AI age with clarity, 
-                strategy, and purpose. My mission is simple: empower builders to create 
-                meaningful impact in an increasingly digital world.
+                I'm a DigiTech Strategist and Product Architect. I build the product, the
+                growth engine and the team capability behind a business, with AI embedded
+                in each.
               </p>
               <p className="text-lg text-muted-foreground mb-8">
-                With a background spanning technology, strategy, and education, I bring 
-                a unique perspective to helping others future-proof their careers and 
-                transform their businesses.
+                I started as an engineer, then moved through digital marketing, product
+                management and business development. Each step added to how products are
+                built, sold and scaled. I founded Digital Creatives Hub Ltd, shipped 15+
+                projects and products, closed school partnerships reaching around 50
+                schools, and trained 100+ educators in AI.
               </p>
               <a href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex">
                 Let's Connect
@@ -113,15 +115,15 @@ const About = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {[{
             icon: Lightbulb,
-            title: 'Building Agency',
+            title: 'Build Agency',
             description: 'Empowering individuals to take control of their futures through knowledge, skills, and strategic action.'
           }, {
             icon: Globe,
-            title: 'Bridging Gaps',
+            title: 'Create Value',
             description: 'Connecting the dots between emerging technology and practical application for real-world impact.'
           }, {
             icon: Users,
-            title: 'Empowering Growth',
+            title: 'Drive Growth',
             description: 'Creating resources and frameworks that enable sustainable personal and professional development.'
           }].map((value, index) => <motion.div key={value.title} initial={{
             opacity: 0,

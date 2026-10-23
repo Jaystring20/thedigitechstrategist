@@ -126,7 +126,7 @@ const skillCategories = [
 const Resume = () => {
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = '/downloads/JERRY_CV.pdf';
+    link.href = '/downloads/JEREMIAH_ADEYEMI_CV.pdf';
     link.download = 'Jeremiah_Adeyemi_CV.pdf';
     document.body.appendChild(link);
     link.click();
