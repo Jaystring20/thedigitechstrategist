@@ -23,7 +23,7 @@ export function Hero() {
     <section ref={ref} className="relative overflow-clip bg-background md:h-[100svh] md:min-h-[620px]">
       <motion.div
         style={reduced ? undefined : { opacity: fade }}
-        className="relative h-[104vw] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[50vw]"
+        className="relative h-[104vw] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[46vw]"
       >
         <motion.img
           src={portrait}
