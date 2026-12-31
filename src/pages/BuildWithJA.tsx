@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
 import { BlueprintForm } from '@/components/BlueprintForm';
+import { BuildSequence } from '@/components/buildwithja/BuildSequence';
 import crane from '@/assets/buildwith-crane.webp';
 import block from '@/assets/buildwith-ja.webp';
 import cover from '@/assets/blueprint-cover.webp';
@@ -31,11 +32,9 @@ const BuildWithJA = () => {
             </p>
             <a href="#blueprint" className="key key-accent mt-7">Get the free Blueprint</a>
           </div>
-          {/* The crane sets the JA block down, which is the idea in the logo. */}
           <div role="img" aria-label="BuildWithJA, by The DigiTECH Strategist" className="relative aspect-[1450/832] w-full max-w-[min(38rem,70svh)] md:justify-self-end">
-            <motion.img src={crane} alt="" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="absolute inset-0 h-full w-full" />
-            <motion.img src={block} alt="" initial={reduced ? false : { y: '-34%', opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-              transition={{ y: { duration: 1.5, delay: 0.5, ease }, opacity: { duration: 0.3, delay: 0.5 } }} className="absolute inset-0 h-full w-full" />
+            <img src={crane} alt="" className="absolute inset-0 h-full w-full" />
+            <img src={block} alt="" className="absolute inset-0 h-full w-full" />
           </div>
         </div>
       </section>
@@ -50,6 +49,32 @@ const BuildWithJA = () => {
           <h2 className="display text-[clamp(2.2rem,4.2vw,4.4rem)]">Build yourself</h2>
           <p className="lede mt-5 max-w-[38ch]">For professionals who are good at their job but invisible outside it. Build the skills and the proof to be seen.</p>
           <Link to="/professionals" className="text-link mt-5">For professionals</Link>
+        </div>
+      </section>
+
+      <BuildSequence />
+
+      <section className="shell border-t border-border py-24 md:py-36">
+        <h2 className="display max-w-[14ch] text-[clamp(2.4rem,5vw,5.4rem)]">How you can be part of it.</h2>
+        <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-0">
+          <div className="md:pr-12">
+            <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Start free</p>
+            <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">Get the Blueprint</h3>
+            <p className="lede mt-4 max-w-[30ch] text-base">A free seven-day guide. Each day has one practical step to build with AI, not just read about it.</p>
+            <a href="#blueprint" className="text-link mt-6">Get it free</a>
+          </div>
+          <div className="md:border-l md:border-border md:px-12">
+            <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Follow the build</p>
+            <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">BuildWithJA Insights</h3>
+            <p className="lede mt-4 max-w-[30ch] text-base">The newsletter. Each issue shows one real build, with a toolkit and a workbook you can use the same week.</p>
+            <a href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/" target="_blank" rel="noopener noreferrer" className="text-link mt-6">Follow on LinkedIn</a>
+          </div>
+          <div className="md:border-l md:border-border md:pl-12">
+            <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Build with me</p>
+            <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">Workshops, cohorts, consultations</h3>
+            <p className="lede mt-4 max-w-[30ch] text-base">For people ready to build a growth system for their business or career, step by step, alongside me.</p>
+            <a href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/" target="_blank" rel="noopener noreferrer" className="text-link mt-6">Message me on LinkedIn</a>
+          </div>
         </div>
       </section>
 
