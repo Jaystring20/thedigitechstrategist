@@ -19,25 +19,16 @@ export async function submitBlueprintLead(
   const normalizedEmail = email.trim().toLowerCase();
 
   // 1. Insert lead (ignore duplicate-email error)
-  const { data: lead, error: insertError } = await supabase
+  const { error: insertError } = await supabase
     .from('blueprint_leads')
-    .insert({ name: name.trim(), email: normalizedEmail, source })
-    .select('id')
-    .maybeSingle();
+    .insert({ name: name.trim(), email: normalizedEmail, source });
 
   let alreadySubscribed = false;
-  let leadId: string | undefined = lead?.id;
 
   if (insertError) {
     // 23505 = unique_violation (duplicate email)
     if (insertError.code === '23505') {
       alreadySubscribed = true;
-      const { data: existing } = await supabase
-        .from('blueprint_leads')
-        .select('id')
-        .eq('email', normalizedEmail)
-        .maybeSingle();
-      leadId = existing?.id;
     } else {
       console.error('Failed to save blueprint lead', insertError);
       return { ok: false, alreadySubscribed: false, error: insertError.message };
@@ -45,7 +36,7 @@ export async function submitBlueprintLead(
   }
 
   // 2. Send the delivery email (idempotent per lead)
-  const idempotencyKey = `blueprint-${leadId ?? normalizedEmail}`;
+  const idempotencyKey = `blueprint-${normalizedEmail}`;
 
   const { error: emailError } = await supabase.functions.invoke(
     'send-transactional-email',
