@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 
 /** Every entry comes from the published CV. */
 const stops = [
-  { year: '2015', title: 'Wiring motors and control panels', where: 'CHI Limited, Lagos', text: 'Electrical installations and repairs, then the automated racking that ran a warehouse.' },
+  { year: '2015', title: 'Mechatronics, on the job', where: 'CHI Limited, Lagos', text: 'Industrial training at CHI Limited, the start of a mechatronics background.' },
   { year: '2022', title: 'Finding out what people respond to', where: 'World Coverage Shipment & Cargo', text: 'Digital marketing and growth: search, email and social media.' },
   { year: '2023', title: 'Managing software products', where: 'Opex Consulting', text: 'Market research, product decisions and getting people to use what was built.' },
   { year: '2024', title: 'Teaching teachers to use AI', where: 'Global AI Council', text: 'Led the education programme and designed its AI literacy curriculum.' },
