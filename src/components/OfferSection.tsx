@@ -81,7 +81,7 @@ export function OfferSection() {
   };
 
   return (
-    <section id="offer" className="section-padding bg-[hsl(222,75%,8%)]" ref={ref}>
+    <section id="offer" className="section-padding bg-[hsl(90,7%,8%)]" ref={ref}>
       <div className="container-wide relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -91,7 +91,7 @@ export function OfferSection() {
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
             Start with the{' '}
-            <span className="text-[hsl(40,95%,50%)]">Professional Builder's Blueprint</span>
+            <span className="text-[hsl(39,100%,50%)]">Professional Builder's Blueprint</span>
           </h2>
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
             Before you pivot careers, sign up for a course, or chase the latest AI trend, 
@@ -154,8 +154,8 @@ export function OfferSection() {
             <ul className="space-y-3 mb-8">
               {outcomes.map((outcome, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[hsl(40,95%,50%)] flex items-center justify-center mt-0.5">
-                    <Check className="h-4 w-4 text-[hsl(222,75%,10%)]" />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[hsl(39,100%,50%)] flex items-center justify-center mt-0.5">
+                    <Check className="h-4 w-4 text-[hsl(90,7%,8%)]" />
                   </div>
                   <span className="text-white/90">{outcome}</span>
                 </li>
@@ -168,7 +168,7 @@ export function OfferSection() {
             <ul className="space-y-2">
               {designedFor.map((item, index) => (
                 <li key={index} className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[hsl(40,95%,50%)]" />
+                  <div className="w-2 h-2 rounded-full bg-[hsl(39,100%,50%)]" />
                   <span className="text-white/90">{item}</span>
                 </li>
               ))}

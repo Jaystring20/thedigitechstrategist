@@ -22,15 +22,15 @@ const Educators = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(222,75%,6%)] dark:bg-[hsl(222,75%,4%)]">
+      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(90,7%,8%)] dark:bg-[hsl(90,7%,8%)]">
         {/* Animated Grid Background */}
         <div className="absolute inset-0 hero-grid opacity-40" />
         
         {/* Gradient Mesh */}
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(280,70%,50%)] rounded-full blur-[128px] opacity-25 animate-pulse-slow" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(40,95%,50%)] rounded-full blur-[120px] opacity-20 animate-pulse-slow animation-delay-2000" />
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(200,70%,50%)] rounded-full blur-[100px] opacity-15 animate-pulse-slow animation-delay-4000" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(280,70%,50%)] rounded-full hidden opacity-25 animate-pulse-slow" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(39,100%,50%)] rounded-full hidden opacity-20 animate-pulse-slow animation-delay-2000" />
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(200,70%,50%)] rounded-full hidden opacity-15 animate-pulse-slow animation-delay-4000" />
         </div>
 
         {/* Floating Particles */}
@@ -60,7 +60,7 @@ const Educators = () => {
         <div className="absolute inset-0 scan-lines opacity-[0.02]" />
         
         {/* Bottom Gradient Fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-48 hidden to-transparent" />
 
         <div className="container-wide relative z-10 pt-24 pb-16 md:pt-32 md:pb-24">
           <motion.div
@@ -75,8 +75,8 @@ const Educators = () => {
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
             >
-              <GraduationCap className="w-4 h-4 text-[hsl(40,95%,50%)]" />
-              <span className="text-[hsl(40,95%,50%)] font-medium text-sm tracking-wide">
+              <GraduationCap className="w-4 h-4 text-[hsl(39,100%,50%)]" />
+              <span className="text-[hsl(39,100%,50%)] font-medium text-sm tracking-wide">
                 For Educators & Institutions
               </span>
             </motion.div>
@@ -86,7 +86,7 @@ const Educators = () => {
               <span className="relative">
                 <span className="text-gradient-gold">with AI Literacy</span>
                 <motion.span
-                  className="absolute -inset-1 bg-[hsl(40,95%,50%)]/20 blur-lg rounded-lg"
+                  className="absolute -inset-1 bg-[hsl(39,100%,50%)]/20 hidden rounded-lg"
                   animate={{ opacity: [0.5, 0.8, 0.5] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
@@ -172,7 +172,7 @@ const Educators = () => {
                 </div>
                 
                 {/* Corner glow */}
-                <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/20 rounded-full hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <h3 className="relative z-10 text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">{pain.title}</h3>
                 <p className="relative z-10 text-muted-foreground">{pain.description}</p>
               </motion.div>
@@ -228,7 +228,7 @@ const Educators = () => {
                 className="group relative bg-card border border-border rounded-2xl p-8 overflow-hidden cursor-pointer"
               >
                 {/* Hover gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-[hsl(40,95%,50%)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-[hsl(39,100%,50%)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Shimmer effect */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -236,10 +236,10 @@ const Educators = () => {
                 </div>
                 
                 {/* Outer glow */}
-                <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 to-[hsl(40,95%,50%)]/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 to-[hsl(39,100%,50%)]/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
                 
                 {/* Corner glow */}
-                <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/30 rounded-full hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <motion.div 
                   className="absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-primary-foreground font-bold text-xl z-10"
@@ -323,7 +323,7 @@ const Educators = () => {
                 className="group relative bg-card border border-border rounded-2xl p-8 overflow-hidden cursor-pointer"
               >
                 {/* Hover gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-[hsl(40,95%,50%)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-[hsl(39,100%,50%)]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Shimmer effect */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -331,11 +331,11 @@ const Educators = () => {
                 </div>
                 
                 {/* Outer glow */}
-                <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 to-[hsl(40,95%,50%)]/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 to-[hsl(39,100%,50%)]/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
                 
                 {/* Corner glows */}
-                <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute -bottom-10 -left-10 w-20 h-20 bg-[hsl(40,95%,50%)]/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/30 rounded-full hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute -bottom-10 -left-10 w-20 h-20 bg-[hsl(39,100%,50%)]/20 rounded-full hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Icon with glow */}
                 <motion.div

@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        sans: ['Sofia Sans', 'system-ui', 'sans-serif'],
+        display: ['Sofia Sans Extra Condensed', 'Arial Narrow', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -65,8 +65,11 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "2px",
+        sm: "1px",
+        xl: "3px",
+        "2xl": "3px",
+        "3xl": "4px",
       },
       keyframes: {
         "accordion-down": {

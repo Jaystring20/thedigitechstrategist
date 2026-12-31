@@ -1,4 +1,5 @@
 import { Layout } from '@/components/Layout';
+import { FAQSection } from '@/components/FAQSection';
 import { HeroSection } from '@/components/HeroSection';
 import { PainSection } from '@/components/PainSection';
 import { SolutionSection } from '@/components/SolutionSection';
@@ -16,6 +17,7 @@ const Professionals = () => {
       <OfferSection />
       <ServicesSection />
       <SocialProofSection />
+      <FAQSection />
       <FinalCTASection />
     </Layout>
   );

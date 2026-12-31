@@ -10,7 +10,7 @@ export function FinalCTASection() {
   };
 
   return (
-    <section className="section-padding bg-[hsl(222,75%,8%)] relative overflow-hidden" ref={ref}>
+    <section className="section-padding bg-[hsl(90,7%,8%)] relative overflow-hidden" ref={ref}>
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-hero-pattern opacity-20" />
       
@@ -23,7 +23,7 @@ export function FinalCTASection() {
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
             The Future Won't Wait.{' '}
-            <span className="text-[hsl(40,95%,50%)]">Start Building Your Agency This Week.</span>
+            <span className="text-[hsl(39,100%,50%)]">Start Building Your Agency This Week.</span>
           </h2>
           
           <p className="text-lg text-white/80 max-w-2xl mx-auto mb-8">
@@ -34,7 +34,7 @@ export function FinalCTASection() {
 
           <p className="text-xl font-semibold text-white mb-8">
             You're not just a consumer of careers.{' '}
-            <span className="text-[hsl(40,95%,50%)]">You're a builder of one.</span>
+            <span className="text-[hsl(39,100%,50%)]">You're a builder of one.</span>
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -50,7 +50,7 @@ export function FinalCTASection() {
             Not ready for 1:1 work yet?{' '}
             <button
               onClick={scrollToOffer}
-              className="text-[hsl(40,95%,50%)] hover:text-[hsl(40,95%,60%)] underline inline-flex items-center gap-1"
+              className="text-[hsl(39,100%,50%)] hover:text-[hsl(39,100%,50%)] underline inline-flex items-center gap-1"
             >
               Join BuildWithJA Insights
               <ArrowRight className="h-3 w-3" />

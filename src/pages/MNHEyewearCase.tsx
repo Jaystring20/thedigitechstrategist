@@ -9,7 +9,7 @@ export default function MNHEyewearCase() {
     <Layout>
       {/* Back Link */}
       <div className="border-b border-border bg-background">
-        <div className="container-wide max-w-3xl pt-8 pb-8">
+        <div className="container-wide max-w-3xl pt-24 pb-6">
           <Link
             to="/ventures"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
