@@ -10,7 +10,7 @@ import { Offer } from '@/components/home/Offer';
 
 const shipped = [
   ...cases.filter((c) => c.id === 'innerspace' || c.id === 'the-discovery'),
-  ...more.filter((m) => ['soteria', 'learning-liberation', 'bunmi-flex', 'healing'].includes(m.id)),
+  ...more.filter((m) => m.id === 'soteria'),
 ];
 
 const Home = () => (
