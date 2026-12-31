@@ -4,6 +4,7 @@ import veridia from '@/assets/work/full-veridia.webp';
 import mnh from '@/assets/work/full-mh-eyewear.webp';
 import fitness from '@/assets/work/full-fitness-religion.webp';
 import yali from '@/assets/work/full-yali-summit.webp';
+import maseto from '@/assets/work/full-maseto-agency.webp';
 import redPlanet from '@/assets/work/full-red-planet-global.webp';
 import innerspace from '@/assets/work/full-innerspace-interior-design.webp';
 import discovery from '@/assets/work/full-the-discovery-church.webp';
@@ -91,6 +92,13 @@ export const cases: CaseItem[] = [
     problem: 'One national summit, five kinds of attendee and sponsors to win, with free places for some and tickets for the rest.',
     built: ['Five ways to register', 'Sponsor levels', 'Full-day programme'],
     now: 'Five registration routes, five sponsor levels and 22 sessions on one platform.',
+  },
+  {
+    id: 'maseto-agency', name: 'Maseto Agency', kind: 'Creative agency', needs: ['brand', 'booking'], image: maseto, url: 'https://www.masetoagency.com/',
+    line: 'Gives artists and brands their own way in, then a free call.',
+    problem: 'Artists want their songs heard and brands want the right creators, so one general pitch would miss both.',
+    built: ['Separate artist and brand pages', 'Portfolio', 'Call requests that open in WhatsApp'],
+    now: 'A live site where artists and brands each get their own offer and a direct way to book.',
   },
   {
     id: 'red-planet', name: 'Red Planet Global', kind: 'Trade and consulting', needs: ['brand'], image: redPlanet, url: 'https://redplanetglobal.net/',

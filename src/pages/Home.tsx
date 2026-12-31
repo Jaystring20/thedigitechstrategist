@@ -9,7 +9,7 @@ import { Path } from '@/components/home/Path';
 import { Offer } from '@/components/home/Offer';
 
 const shipped = [
-  ...cases.filter((c) => c.id === 'innerspace' || c.id === 'the-discovery'),
+  ...cases.filter((c) => ['maseto-agency', 'innerspace', 'the-discovery'].includes(c.id)),
   ...more.filter((m) => m.id === 'soteria'),
 ];
 
