@@ -1,241 +1,92 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { ArrowRight, TrendingUp, Zap, Target, Users, BarChart3, Lightbulb, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
-import { BusinessHeroSection } from '@/components/BusinessHeroSection';
+import { RisingTitle } from '@/components/Motion';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { cases } from '@/data/work';
+import { mailto } from '@/lib/contact';
+
+/** Each job points at something already built, so the answer is proof and not a promise. */
+const jobs = [
+  { job: 'Reading customer messages', id: 'sentra', answer: 'AI reads every message, sorts it, and tells you which problem keeps coming back.' },
+  { job: 'Selling online', id: 'mnh-eyewear', answer: 'Shoppers try the frames on their own face, so they are surer before they pay.' },
+  { job: 'Taking bookings', id: 'innerspace', answer: 'Visitors answer a few questions and book a session without a phone call.' },
+  { job: 'Registering people', id: 'yali-summit', answer: 'Every kind of attendee gets the right form, and sponsors have their own way in.' },
+  { job: 'Explaining results', id: 'veridia', answer: 'AI turns technical results into plain English that people can act on.' },
+].map((j) => ({ ...j, build: cases.find((c) => c.id === j.id)! }));
+
+const steps = [
+  { title: 'Find the job worth fixing', text: 'We go through how the work happens today, and pick the one job where AI would save the most time or money.' },
+  { title: 'Build the smallest version that works', text: 'I set up the tools and build a working version around your real process, so you can judge it by using it.' },
+  { title: 'Hand it to your team', text: 'Your people learn to run it. A simple dashboard shows whether it is helping, and what to fix next.' },
+];
+
+type Job = (typeof jobs)[number];
 
 const Business = () => {
-  const painRef = useRef(null);
-  const solutionRef = useRef(null);
-  const servicesRef = useRef(null);
-  
-  const painInView = useInView(painRef, { once: true });
-  const solutionInView = useInView(solutionRef, { once: true });
-  const servicesInView = useInView(servicesRef, { once: true });
+  const [picked, setPicked] = useState(0);
+  const reduced = useReducedMotion();
+  usePageTitle('For business');
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <BusinessHeroSection />
-
-      {/* Pain Section */}
-      <section ref={painRef} id="business-pain" className="py-20 bg-muted/30">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={painInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              The Challenges You're Facing
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              In a rapidly evolving digital landscape, businesses face unprecedented challenges.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Digital Transformation Paralysis',
-                description: 'Overwhelmed by the pace of technological change and unsure where to start.',
-              },
-              {
-                title: 'AI Implementation Gaps',
-                description: 'Struggling to identify and implement AI solutions that deliver real ROI.',
-              },
-              {
-                title: 'Talent & Skills Shortage',
-                description: 'Difficulty finding and retaining talent with the right digital skills.',
-              },
-              {
-                title: 'Operational Inefficiencies',
-                description: 'Manual processes eating into margins and slowing down growth.',
-              },
-              {
-                title: 'Competitive Pressure',
-                description: 'Watching competitors adopt new technologies while you fall behind.',
-              },
-              {
-                title: 'Data Underutilization',
-                description: 'Sitting on valuable data but not leveraging it for strategic decisions.',
-              },
-            ].map((pain, index) => (
-              <motion.div
-                key={pain.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={painInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-xl p-6"
-              >
-                <h3 className="text-lg font-semibold text-foreground mb-2">{pain.title}</h3>
-                <p className="text-muted-foreground">{pain.description}</p>
-              </motion.div>
+      <section className="shell grid gap-x-[5vw] pb-20 pt-28 lg:min-h-[100svh] lg:grid-cols-[1fr_1.05fr] lg:items-center lg:pt-24">
+        <div>
+          <RisingTitle className="text-[11vw] lg:text-[min(5.3vw,11svh)]" lines={['Which job', 'slows you down?']} />
+          <p className="lede mt-5 max-w-[44ch]">Pick one, and I'll show you something I've already built for it.</p>
+          <ul className="mt-9 border-b border-border">
+            {jobs.map((j, i) => (
+              <li key={j.id} className="border-t border-border">
+                <button type="button" aria-pressed={i === picked} onClick={() => setPicked(i)}
+                  className="focus-ring flex min-h-14 w-full items-center py-2.5 text-left text-[clamp(1.35rem,1.9vw,2rem)] font-semibold tracking-[-0.03em] text-foreground/55 transition-[color,transform] duration-300 hover:text-foreground aria-pressed:text-accent lg:aria-pressed:translate-x-3">
+                  {j.job}
+                </button>
+                {i === picked && <div className="pb-8 lg:hidden"><Answer job={j} /></div>}
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+        <div className="hidden lg:block" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={picked} initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+              <Answer job={jobs[picked]} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
-      {/* Solution Section */}
-      <section ref={solutionRef} className="py-20">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={solutionInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              The Business Transformation Framework
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              A proven approach to modernizing your business for sustainable growth.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Target,
-                title: 'Assess & Strategize',
-                description: 'Deep dive into your current operations, identify opportunities, and create a roadmap for AI integration.',
-                points: ['Business process audit', 'AI readiness assessment', 'Strategic roadmap'],
-              },
-              {
-                icon: Zap,
-                title: 'Implement & Optimize',
-                description: 'Deploy tailored AI solutions and optimize workflows for maximum efficiency and impact.',
-                points: ['Tool selection & setup', 'Team training', 'Process automation'],
-              },
-              {
-                icon: TrendingUp,
-                title: 'Scale & Grow',
-                description: 'Leverage data-driven insights to scale operations and unlock new growth opportunities.',
-                points: ['Performance analytics', 'Continuous improvement', 'Growth acceleration'],
-              },
-            ].map((step, index) => (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={solutionInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                className="relative bg-card border border-border rounded-2xl p-8"
-              >
-                <div className="absolute -top-4 -left-4 w-12 h-12 bg-accent rounded-xl flex items-center justify-center text-accent-foreground font-bold text-xl">
-                  {index + 1}
-                </div>
-                <step.icon className="h-10 w-10 text-accent mb-4 mt-4" />
-                <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
-                <p className="text-muted-foreground mb-4">{step.description}</p>
-                <ul className="space-y-2">
-                  {step.points.map((point) => (
-                    <li key={point} className="flex items-center text-sm text-muted-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
+      {/* Each step slides over the last one, so the order is felt as well as read. */}
+      <section aria-labelledby="how">
+        <h2 id="how" className="shell display border-t border-border py-20 text-[clamp(2.4rem,5vw,5.4rem)] md:py-28">How we'd work</h2>
+        {steps.map((s) => (
+          <div key={s.title} className="sticky top-16 flex min-h-[62svh] items-center border-t border-foreground/30 bg-background md:min-h-[72svh]">
+            <div className="shell grid gap-6 py-16 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+              <h3 className="display max-w-[11em] text-[clamp(2.5rem,6.4vw,7.2rem)]">{s.title}</h3>
+              <p className="lede max-w-[40ch] md:text-xl">{s.text}</p>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section ref={servicesRef} id="business-services" className="py-20 bg-muted/30">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={servicesInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Business Services
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Comprehensive solutions to transform and scale your business.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                icon: Lightbulb,
-                title: 'AI Strategy Consulting',
-                description: 'Develop a comprehensive AI strategy aligned with your business goals and market position.',
-                features: ['AI opportunity assessment', 'Implementation roadmap', 'ROI projections'],
-              },
-              {
-                icon: Zap,
-                title: 'Process Automation',
-                description: 'Streamline operations with intelligent automation that saves time and reduces costs.',
-                features: ['Workflow analysis', 'Tool implementation', 'Team training'],
-              },
-              {
-                icon: BarChart3,
-                title: 'Data Analytics & Insights',
-                description: 'Transform your data into actionable insights for smarter business decisions.',
-                features: ['Dashboard setup', 'KPI tracking', 'Predictive analytics'],
-              },
-              {
-                icon: Users,
-                title: 'Digital Transformation',
-                description: 'End-to-end digital transformation to modernize your entire business operation.',
-                features: ['Change management', 'Technology stack', 'Culture alignment'],
-              },
-            ].map((service, index) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={servicesInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-8 hover:border-accent/50 transition-colors"
-              >
-                <service.icon className="h-12 w-12 text-accent mb-4" />
-                <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                <p className="text-muted-foreground mb-4">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center text-sm text-muted-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-accent mr-2 flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section id="business-cta" className="py-20">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent/80 p-12 md:p-16 text-center"
-          >
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtOS45NDEgMC0xOCA4LjA1OS0xOCAxOHM4LjA1OSAxOCAxOCAxOGM5Ljk0MSAwIDE4LTguMDU5IDE4LTE4cy04LjA1OS0xOC0xOC0xOHptMCAzMmMtNy43MzIgMC0xNC02LjI2OC0xNC0xNHM2LjI2OC0xNCAxNC0xNHMxNCA2LjI2OCAxNCAxNC02LjI2OCAxNC0xNCAxNHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjA1Ii8+PC9nPjwvc3ZnPg==')] opacity-20" />
-            <h2 className="text-3xl md:text-4xl font-bold text-accent-foreground mb-4">
-              Ready to Transform Your Business?
-            </h2>
-            <p className="text-lg text-accent-foreground/90 mb-8 max-w-2xl mx-auto">
-              Let's discuss how AI-powered strategies can help you scale operations, 
-              boost efficiency, and stay ahead of the competition.
-            </p>
-            <button className="inline-flex items-center px-8 py-4 bg-background text-foreground font-semibold rounded-xl hover:bg-background/90 transition-colors">
-              Book a Free Strategy Call
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </button>
-          </motion.div>
-        </div>
+        ))}
       </section>
     </Layout>
   );
 };
+
+function Answer({ job }: { job: Job }) {
+  const { build } = job;
+  return (
+    <div>
+      <div className="aspect-[4/3] overflow-hidden border border-foreground/20 bg-card">
+        <img src={build.image} alt={`${build.name} screen`} className="h-full w-full object-cover object-left-top" />
+      </div>
+      <p className="mt-5 max-w-[46ch] text-xl font-medium leading-snug">{job.answer}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+        <a href={mailto(`${job.job}: can you help?`)} className="key key-bone">Email me about this</a>
+        <Link to={build.caseStudy ?? `/portfolio#${build.id}`} className="text-link">See {build.name}</Link>
+      </div>
+    </div>
+  );
+}
 
 export default Business;

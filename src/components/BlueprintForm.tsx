@@ -7,7 +7,7 @@ const schema = z.object({
   email: z.string().trim().email('Enter a full email address, like you@example.com').max(255, 'That email is too long'),
 });
 
-export function BlueprintForm() {
+export function BlueprintForm({ source = 'home-offer-form' }: { source?: string }) {
   const [form, setForm] = useState({ name: '', email: '' });
   const [errors, setErrors] = useState<{ name?: string; email?: string; form?: string }>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
@@ -23,7 +23,7 @@ export function BlueprintForm() {
     setErrors({});
     setState('sending');
     try {
-      const result = await submitBlueprintLead(parsed.data.name ?? '', parsed.data.email ?? '', 'home-offer-form');
+      const result = await submitBlueprintLead(parsed.data.name ?? '', parsed.data.email ?? '', source);
       if (!result.ok) throw new Error(result.error);
       setState('sent');
     } catch {

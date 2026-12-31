@@ -56,7 +56,7 @@ export default function SentraCase() {
     <Layout>
       {/* Back Link */}
       <div className="border-b border-border bg-background">
-        <div className="container-wide max-w-3xl pt-28 pb-6">
+        <div className="container-wide max-w-5xl pt-28 pb-6">
           <Link
             to="/portfolio"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -69,16 +69,16 @@ export default function SentraCase() {
 
       {/* Hero */}
       <section className="relative border-b border-border bg-background pt-12 pb-16 md:pt-16 md:pb-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <p className="text-sm uppercase tracking-widest text-muted-foreground">Case Study</p>
+              <p className="text-sm text-muted-foreground">Case Study</p>
               <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
                 Capstone Project · Working Prototype
               </span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-light leading-[1.1] text-foreground mb-8">Sentra</h1>
-            <p className="text-xl text-muted-foreground font-light mb-4">
+            <h1 className="display text-[clamp(3rem,8vw,8.5rem)] mb-8">Sentra</h1>
+            <p className="text-xl text-muted-foreground font-semibold tracking-[-0.03em] mb-4">
               Turning customer emails into decisions: what customers keep complaining about, and the emails that prove
               it.
             </p>
@@ -96,16 +96,16 @@ export default function SentraCase() {
 
       {/* Problem */}
       <section className="relative border-b border-border bg-muted/20 py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div {...reveal}>
-            <h2 className="text-3xl font-light text-foreground mb-8">The Problem: Nobody Is Counting</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">The Problem: Nobody Is Counting</h2>
             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
               <p>
                 Customer feedback usually arrives one email at a time. Someone reads it, replies and moves on. One late
                 reply looks like a one-off. Thirty of them in a month is a serious problem, but nobody sees the thirty
                 because nobody is counting.
               </p>
-              <p className="border-l-2 border-accent pl-6 text-foreground font-light italic">
+              <p className="border-l-2 border-accent pl-6 text-foreground font-semibold tracking-[-0.03em] italic">
                 Could a small business get that wider view from tools it already uses, starting with its inbox?
               </p>
             </div>
@@ -115,13 +115,13 @@ export default function SentraCase() {
 
       {/* System */}
       <section className="relative border-b border-border bg-background py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div {...reveal}>
-            <h2 className="text-3xl font-light text-foreground mb-8">The System I Designed</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">The System I Designed</h2>
             <ol className="space-y-6">
               {steps.map((item, index) => (
                 <li key={item.title} className="border-t border-border pt-6 flex gap-6">
-                  <span className="text-2xl font-light text-accent flex-shrink-0 w-8">{index + 1}</span>
+                  <span className="text-2xl font-semibold tracking-[-0.03em] text-accent flex-shrink-0 w-8">{index + 1}</span>
                   <div>
                     <h3 className="text-lg font-medium text-foreground mb-2">{item.title}</h3>
                     <p className="text-muted-foreground">{item.description}</p>
@@ -135,9 +135,9 @@ export default function SentraCase() {
 
       {/* Decisions */}
       <section className="relative border-b border-border bg-muted/20 py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div {...reveal}>
-            <h2 className="text-3xl font-light text-foreground mb-8">The Decisions That Mattered</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">The Decisions That Mattered</h2>
             <div className="space-y-8">
               {decisions.map((item) => (
                 <div key={item.title} className="border-t border-border pt-6">
@@ -152,9 +152,9 @@ export default function SentraCase() {
 
       {/* Example */}
       <section className="relative border-b border-border bg-background py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div {...reveal}>
-            <h2 className="text-3xl font-light text-foreground mb-8">Seeing It Work</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">Seeing It Work</h2>
             <p className="text-lg leading-relaxed text-muted-foreground mb-10">
               I tested the idea with sample data for a fictional store. Reports of slow support replies climb from 3 to
               30 between one 30-day period and the next. Sentra flags the trend, raises an alert and links to all 30
@@ -178,9 +178,9 @@ export default function SentraCase() {
 
       {/* Next */}
       <section className="relative bg-background py-16 md:py-24">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div {...reveal} className="bg-muted/30 border border-border rounded-lg p-8 md:p-12">
-            <h2 className="text-2xl font-light text-foreground mb-6">What I Would Do Next</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-foreground mb-6">What I Would Do Next</h2>
             <p className="text-lg leading-relaxed text-muted-foreground">
               Before using it with real customer data, I would add user logins and private data access. I would also
               check Gemini's labels against a set of emails labelled by people, to measure how accurate it is.
