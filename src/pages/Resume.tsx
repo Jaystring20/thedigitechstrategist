@@ -87,10 +87,10 @@ const Resume = () => {
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
             <p className="max-w-[34ch] text-2xl font-semibold leading-snug tracking-[-0.02em] md:text-3xl">
-              AI product builder. Before that: marketing, software products, teaching and industrial electrics.
+              AI product builder. Before that: mechatronics, marketing, software products and teaching.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a href="/downloads/JERRY_CV.pdf" download="Jeremiah_Adeyemi_CV.pdf" className="key key-accent">Download CV</a>
+              <a href="/downloads/JEREMIAH_ADEYEMI_CV.pdf" download="Jeremiah_Adeyemi_CV.pdf" className="key key-accent">Download CV</a>
               <a href="/downloads/JEREMIAH_ADEYEMI_PLG_CASE.pdf" download="Jeremiah_Adeyemi_PLG_Case.pdf" className="text-link">Product growth case (PDF)</a>
             </div>
           </div>
