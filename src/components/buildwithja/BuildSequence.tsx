@@ -25,9 +25,9 @@ export function BuildSequence() {
     setActive(Math.min(steps.length - 1, Math.floor(p * steps.length)));
   });
 
-  const craneRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-5, 3, -1]);
-  const craneX = useTransform(scrollYProgress, [0, 1], ['2%', '-4%']);
-  const blockY = useTransform(scrollYProgress, [0, 1], ['-38%', '0%']);
+  const craneRotate = useTransform(scrollYProgress, [0, 0.35, 0.7, 1], [-14, 9, -10, 4]);
+  const craneX = useTransform(scrollYProgress, [0, 0.5, 1], ['4%', '-10%', '2%']);
+  const blockY = useTransform(scrollYProgress, [0, 0.6, 1], ['-70%', '-22%', '0%']);
 
   const visual = (
     <div className="relative aspect-[1450/832] w-full max-w-[min(34rem,62svh)] md:justify-self-start">
