@@ -28,18 +28,19 @@ export function ClientIndex() {
   const y = useSpring(rawY, { stiffness: 260, damping: 30 });
 
   return (
-    <section className="bg-background pb-24 pt-8 md:pb-32">
+    <section className="border-t border-border bg-background py-24 md:py-36">
       <div className="shell">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
-          <h2 className="display text-[clamp(2.8rem,6vw,6rem)]">Websites I've shipped</h2>
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-12">
+          <h2 className="display text-[clamp(2.4rem,5vw,5.4rem)]">Websites I've shipped</h2>
           <Link to="/portfolio" className="key key-line">Full portfolio</Link>
         </div>
         <ul
+          className="group/list"
           onPointerMove={(e) => { rawX.set(e.clientX + 28); rawY.set(e.clientY - 120); }}
           onPointerLeave={() => setActive(null)}
         >
           {sites.map((s, i) => (
-            <li key={s.name} className="border-t-2 border-foreground last:border-b-2">
+            <li key={s.name} className="border-t border-border last:border-b">
               <a
                 href={s.url} target="_blank" rel="noopener noreferrer"
                 onPointerEnter={(e) => {
@@ -50,10 +51,10 @@ export function ClientIndex() {
                   if (active === null) { x.jump(e.clientX + 28); y.jump(e.clientY - 120); }
                   setActive(i);
                 }}
-                className="focus-ring group flex flex-wrap items-baseline justify-between gap-x-6 px-1 py-3 transition-[background-color,padding] duration-200 hover:bg-gold hover:pl-5 hover:text-[hsl(90_7%_8%)]"
+                className="focus-ring flex flex-wrap items-baseline justify-between gap-x-6 py-4 transition-opacity duration-200 hover:!opacity-100 group-hover/list:opacity-35 focus-visible:!opacity-100"
               >
-                <span className="display text-[clamp(2.2rem,5vw,4.6rem)] !leading-[0.95]">{s.name}</span>
-                <span className="text-lg">{s.kind}<span className="sr-only"> (opens in a new tab)</span></span>
+                <span className="display text-[clamp(1.5rem,3.3vw,3.4rem)] !font-semibold">{s.name}</span>
+                <span className="text-muted-foreground">{s.kind}<span className="sr-only"> (opens in a new tab)</span></span>
               </a>
             </li>
           ))}
@@ -65,7 +66,7 @@ export function ClientIndex() {
           style={{ x, y }}
           animate={{ opacity: active === null ? 0 : 1, scale: active === null ? 0.9 : 1 }}
           transition={{ duration: 0.18 }}
-          className="pointer-events-none fixed left-0 top-0 z-30 hidden w-[24rem] border-2 border-[hsl(90_7%_8%)] lg:block"
+          className="pointer-events-none fixed left-0 top-0 z-30 hidden w-[24rem] border border-foreground/25 lg:block"
         >
           <div className="relative aspect-[2.2/1] overflow-hidden bg-foreground">
             {sites.map((s, i) => (

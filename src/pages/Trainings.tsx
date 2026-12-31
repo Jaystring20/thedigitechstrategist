@@ -19,14 +19,14 @@ const Trainings = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(90,7%,8%)] dark:bg-[hsl(90,7%,8%)]">
+      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(var(--background))] dark:bg-[hsl(var(--background))]">
         {/* Animated Grid Background */}
         <div className="absolute inset-0 hero-grid opacity-40" />
         
         {/* Gradient Mesh */}
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(160,70%,45%)] rounded-full hidden opacity-25 animate-pulse-slow" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(39,100%,50%)] rounded-full hidden opacity-20 animate-pulse-slow animation-delay-2000" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(var(--accent))] rounded-full hidden opacity-20 animate-pulse-slow animation-delay-2000" />
           <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(222,70%,50%)] rounded-full hidden opacity-15 animate-pulse-slow animation-delay-4000" />
         </div>
 
@@ -72,8 +72,8 @@ const Trainings = () => {
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
             >
-              <Award className="w-4 h-4 text-[hsl(39,100%,50%)]" />
-              <span className="text-[hsl(39,100%,50%)] font-medium text-sm tracking-wide">
+              <Award className="w-4 h-4 text-[hsl(var(--accent))]" />
+              <span className="text-[hsl(var(--accent))] font-medium text-sm tracking-wide">
                 Professional Training Programs
               </span>
             </motion.div>
@@ -83,7 +83,7 @@ const Trainings = () => {
               <span className="relative">
                 <span className="text-gradient-gold">That Matter</span>
                 <motion.span
-                  className="absolute -inset-1 bg-[hsl(39,100%,50%)]/20 hidden rounded-lg"
+                  className="absolute -inset-1 bg-[hsl(var(--accent))]/20 hidden rounded-lg"
                   animate={{ opacity: [0.5, 0.8, 0.5] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />

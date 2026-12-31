@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Sofia Sans', 'system-ui', 'sans-serif'],
-        display: ['Sofia Sans Extra Condensed', 'Arial Narrow', 'sans-serif'],
+        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        display: ['Poppins', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -65,11 +65,11 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "2px",
-        sm: "1px",
-        xl: "3px",
-        "2xl": "3px",
-        "3xl": "4px",
+        md: "0px",
+        sm: "0px",
+        xl: "0px",
+        "2xl": "0px",
+        "3xl": "0px",
       },
       keyframes: {
         "accordion-down": {

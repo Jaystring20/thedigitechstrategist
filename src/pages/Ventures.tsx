@@ -122,7 +122,7 @@ export default function Ventures() {
               >
                 <Link
                   to={venture.href}
-                  className="group flex flex-col-reverse gap-6 border-t border-border py-12 hover:bg-muted/50 transition-colors duration-300 -mx-6 px-6 sm:flex-row sm:items-center"
+                  className="group flex flex-col-reverse gap-6 border-t border-border py-12 hover:bg-muted/50 transition-colors duration-300 sm:-mx-6 sm:px-6 sm:flex-row sm:items-center"
                 >
                   <div className="flex-1">
                     <h3 className="text-2xl md:text-3xl font-light text-foreground mb-2 group-hover:text-accent transition-colors">

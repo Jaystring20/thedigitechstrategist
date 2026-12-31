@@ -15,8 +15,7 @@ const About = () => {
   }, []);
   return <Layout>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
+      <section className="relative overflow-x-clip pt-32 pb-20">
         
         <div className="container-wide relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">

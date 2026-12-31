@@ -63,19 +63,19 @@ export function LiveSystem() {
   const evidence = done ? reports.filter((r) => r.theme === current.theme && r.mood === 'Unhappy').slice(-3) : [];
 
   return (
-    <section id="system" className="on-ink relative overflow-clip scroll-mt-16 py-20 md:py-28">
+    <section id="system" className="relative overflow-clip scroll-mt-16 border-t border-border bg-background py-24 md:py-36">
       <div className="shell">
-        <div className="grid gap-6 md:grid-cols-[1.5fr_1fr] md:items-end">
-          <h2 className="display text-[clamp(3.6rem,10.5vw,10.5rem)]">Send it a complaint.</h2>
-          <p className="max-w-[42ch] text-lg leading-snug md:pb-3 md:text-xl">
+        <div>
+          <h2 className="display text-[clamp(2.7rem,6.4vw,7rem)]">Now you try it.</h2>
+          <p className="lede mt-5 max-w-[48ch] md:text-xl">
             This is a pocket version of Sentra, my customer feedback system. Two customers have
             already complained about late delivery. Send the third and see what it does.
           </p>
         </div>
 
-        <div className="mt-12 grid border-2 border-[hsl(90_4%_34%)] lg:grid-cols-[1fr_1.35fr]">
+        <div className="mt-12 grid border border-[hsl(var(--border))] lg:grid-cols-[1fr_1.35fr]">
           <form onSubmit={send} className="flex flex-col p-5 md:p-8">
-            <label htmlFor="complaint" className="text-lg font-bold">Your message</label>
+            <label htmlFor="complaint" className="text-lg font-semibold">Your message</label>
             <textarea
               id="complaint"
               value={text}
@@ -83,7 +83,7 @@ export function LiveSystem() {
               rows={4}
               onChange={(e) => setText(e.target.value)}
               placeholder="Write like an annoyed customer"
-              className="mt-3 w-full resize-none rounded-[2px] border-2 border-[hsl(90_4%_45%)] bg-transparent p-4 text-xl leading-snug placeholder:text-[hsl(100_5%_64%)] focus:border-accent focus:outline-none"
+              className="mt-3 w-full resize-none border border-[hsl(var(--input))] bg-transparent p-4 text-xl leading-snug placeholder:text-[hsl(var(--muted-foreground))] focus:border-accent focus:outline-none"
             />
             <div className="mt-4 flex flex-col items-start gap-1">
               {samples.map((s) => (
@@ -92,39 +92,39 @@ export function LiveSystem() {
                   type="button"
                   disabled={running}
                   onClick={() => setText(s)}
-                  className="focus-ring min-h-11 text-left text-base text-[hsl(100_5%_72%)] underline decoration-1 underline-offset-4 hover:text-gold"
+                  className="focus-ring min-h-11 text-left text-base text-[hsl(var(--muted-foreground))] underline decoration-1 underline-offset-4 hover:text-foreground"
                 >
                   {s}
                 </button>
               ))}
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-6">
-              <button type="submit" disabled={running || !text.trim()} className="key key-amber disabled:opacity-50">
+              <button type="submit" disabled={running || !text.trim()} className="key key-accent disabled:opacity-50">
                 {running ? 'Working' : 'Send it'}
               </button>
               {reports.length > seed.length && !running && (
-                <button type="button" onClick={reset} className="focus-ring min-h-11 px-3 font-bold underline underline-offset-4">
+                <button type="button" onClick={reset} className="focus-ring min-h-11 px-3 font-semibold underline underline-offset-4">
                   Start again
                 </button>
               )}
             </div>
           </form>
 
-          <div className="border-t-2 border-[hsl(90_4%_34%)] p-5 md:p-8 lg:border-l-2 lg:border-t-0">
+          <div className="border-t border-[hsl(var(--border))] p-5 md:p-8 lg:border-l lg:border-t-0">
             {/* The wire: a message travels it one station at a time. */}
             <ol className="relative grid grid-cols-4" aria-label="Steps">
-              <span aria-hidden className="absolute left-[6px] right-1/4 top-[5px] h-[3px] bg-[hsl(90_4%_34%)]" />
+              <span aria-hidden className="absolute left-[6px] right-1/4 top-[5.5px] h-px bg-[hsl(var(--border))]" />
               <motion.span
                 aria-hidden
-                className="absolute left-[6px] right-1/4 top-[5px] h-[3px] origin-left bg-gold"
+                className="absolute left-[6px] right-1/4 top-[5.5px] h-px origin-left bg-gold"
                 initial={false}
                 animate={{ scaleX: Math.max(0, Math.min(stage, 3)) / 3 }}
                 transition={{ duration: reduced ? 0 : stage <= 0 ? 0 : STEP_MS / 1000, ease: 'linear' }}
               />
               {stations.map((name, i) => (
                 <li key={name} className="relative">
-                  <span className={`lamp block bg-[hsl(90_7%_8%)] ${stage >= i ? 'lamp-on' : ''}`} />
-                  <span className={`mt-3 block text-sm font-bold sm:text-base ${stage >= i ? '' : 'text-[hsl(100_5%_64%)]'}`}>{name}</span>
+                  <span className={`block h-3 w-3 border transition-colors ${stage >= i ? 'border-accent bg-accent' : 'border-[hsl(var(--input))] bg-background'}`} />
+                  <span className={`mt-3 block text-sm font-semibold sm:text-base ${stage >= i ? '' : 'text-[hsl(var(--muted-foreground))]'}`}>{name}</span>
                 </li>
               ))}
             </ol>
@@ -134,10 +134,10 @@ export function LiveSystem() {
                 <Meter key={theme} theme={theme} reports={reports} hot={!!alert && current?.theme === theme} />
               ))}
             </div>
-            <p className="mt-3 text-base text-[hsl(100_5%_72%)]">Three unhappy reports on one topic raise an alert.</p>
+            <p className="mt-3 text-base text-[hsl(var(--muted-foreground))]">Three unhappy reports on one topic raise an alert.</p>
           </div>
 
-          <div ref={verdict} aria-live="polite" className="min-h-[15rem] scroll-mb-6 border-t-2 border-[hsl(90_4%_34%)] lg:col-span-2">
+          <div ref={verdict} aria-live="polite" className="min-h-[15rem] scroll-mb-6 border-t border-[hsl(var(--border))] lg:col-span-2">
             <AnimatePresence mode="wait">
               {alert ? (
                 <motion.div
@@ -145,27 +145,27 @@ export function LiveSystem() {
                   initial={reduced ? false : { clipPath: 'inset(0% 100% 0% 0%)' }}
                   animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="on-amber grid min-h-[15rem] gap-6 p-5 md:grid-cols-2 md:p-8"
+                  className="grid min-h-[15rem] bg-accent text-accent-foreground gap-6 p-5 md:grid-cols-2 md:p-8"
                 >
                   <div>
-                    <p className="display text-[clamp(3.2rem,7.5vw,7rem)]">{current.theme} needs attention.</p>
-                    <p className="mt-4 text-lg font-bold">{total} reports. Raised now, not at month end.</p>
+                    <p className="display text-[clamp(2.3rem,4.6vw,4.8rem)]">{current.theme} needs attention.</p>
+                    <p className="mt-4 text-lg font-semibold">{total} reports. Raised now, not at month end.</p>
                   </div>
                   <div>
-                    <p className="font-bold">The messages behind it</p>
+                    <p className="font-semibold">The messages behind it</p>
                     <ul className="mt-2">
                       {evidence.map((r) => (
-                        <li key={r.id} className="break-words border-t-2 border-current py-3 text-lg leading-snug">{r.text}</li>
+                        <li key={r.id} className="break-words border-t border-current py-3 text-lg leading-snug">{r.text}</li>
                       ))}
                     </ul>
                   </div>
                 </motion.div>
               ) : (
                 <motion.div key={done ? `ok-${current.id}` : 'idle'} initial={false} className="p-5 md:p-8">
-                  <p className="display text-[clamp(2.4rem,5vw,4.5rem)] text-[hsl(100_8%_92%)]">
+                  <p className="display text-[clamp(1.9rem,3vw,3rem)] text-[hsl(var(--foreground))]">
                     {done ? resultTitle(current, total) : running ? 'Reading it.' : 'No alert yet.'}
                   </p>
-                  <p className="mt-3 max-w-[60ch] text-lg text-[hsl(100_5%_76%)]">
+                  <p className="mt-3 max-w-[60ch] text-lg text-[hsl(var(--muted-foreground))]">
                     {done ? resultText(current, total) : running ? 'Finding the topic and the mood.' : 'Delivery is one report away. Send a message to change that.'}
                   </p>
                 </motion.div>
@@ -174,12 +174,12 @@ export function LiveSystem() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-4 text-base text-[hsl(100_5%_76%)] md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-4 text-base text-[hsl(var(--muted-foreground))] md:flex-row md:items-center">
           <p className="max-w-[68ch]">
             This demo matches words in your browser. Nothing you type is sent or saved. The full
             prototype reads real emails with Google Gemini.
           </p>
-          <Link to="/portfolio/sentra" className="focus-ring inline-flex min-h-11 flex-none items-center text-lg font-bold text-gold underline underline-offset-4">
+          <Link to="/portfolio/sentra" className="focus-ring inline-flex min-h-11 flex-none items-center text-link">
             How I built Sentra
           </Link>
         </div>
@@ -192,18 +192,18 @@ function Meter({ theme, reports, hot }: { theme: Theme; reports: Report[]; hot: 
   const n = theme === 'Unclassified' ? reports.filter((r) => r.theme === theme).length : problemCount(reports, theme);
   return (
     <div className="grid grid-cols-[7.5rem_1fr_1.5rem] items-center gap-3 text-lg">
-      <span className={hot ? 'font-bold text-gold' : ''}>{theme}</span>
+      <span className={hot ? 'font-semibold text-gold' : ''}>{theme}</span>
       <span className="grid grid-cols-3 gap-1.5" aria-hidden>
         {Array.from({ length: ALERT_AT }, (_, i) => (
-          <span key={i} className="h-5 overflow-hidden bg-[hsl(90_4%_24%)]">
+          <span key={i} className="h-5 overflow-hidden bg-[hsl(0_0%_13%)]">
             <span
-              className={`block h-full origin-left transition-transform duration-500 ${hot ? 'bg-gold' : 'bg-[hsl(100_8%_84%)]'}`}
+              className={`block h-full origin-left transition-transform duration-500 ${hot ? 'bg-gold' : 'bg-[hsl(var(--foreground))]'}`}
               style={{ transform: `scaleX(${n > i ? 1 : 0})` }}
             />
           </span>
         ))}
       </span>
-      <span className="text-right font-bold tabular-nums">{n}</span>
+      <span className="text-right font-semibold tabular-nums">{n}</span>
     </div>
   );
 }

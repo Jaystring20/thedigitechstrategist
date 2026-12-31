@@ -21,13 +21,13 @@ export function Path() {
 
   if (reduced) {
     return (
-      <section className="on-amber shell py-20">
-        <h2 className="display text-[clamp(3.4rem,9vw,8rem)]">Eleven years of connecting things</h2>
+      <section className="shell border-t border-border py-24">
+        <h2 className="display text-[clamp(2.4rem,5vw,5.4rem)]">Eleven years of connecting things</h2>
         <ol className="mt-10">
           {stops.map((s) => (
-            <li key={s.year} className="grid gap-2 border-t-2 border-current py-6 md:grid-cols-[1fr_3fr]">
+            <li key={s.year} className="grid gap-2 border-t border-border py-6 md:grid-cols-[1fr_3fr]">
               <span className="display text-6xl">{s.year}</span>
-              <div><h3 className="text-2xl font-bold">{s.title}</h3><p className="font-bold">{s.where}</p><p className="mt-1 text-lg">{s.text}</p></div>
+              <div><h3 className="text-2xl font-semibold">{s.title}</h3><p className="font-semibold">{s.where}</p><p className="mt-1 text-lg">{s.text}</p></div>
             </li>
           ))}
         </ol>
@@ -37,7 +37,7 @@ export function Path() {
 
   const stop = stops[i];
   return (
-    <section ref={ref} className="on-amber relative" style={{ height: `${stops.length * 62 + 40}svh` }}>
+    <section ref={ref} className="relative border-t border-border bg-background" style={{ height: `${stops.length * 62 + 40}svh` }}>
       <h2 className="sr-only">Eleven years of connecting things</h2>
       {/* The full list for screen readers; the panel below is its visual form. */}
       <ol className="sr-only">
@@ -53,25 +53,25 @@ export function Path() {
                 initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               >
-                <p className="display text-[clamp(2.7rem,5vw,5rem)]">{stop.title}</p>
-                <p className="mt-4 text-xl font-bold">{stop.where}</p>
-                <p className="mt-1 max-w-[38ch] text-xl leading-snug">{stop.text}</p>
+                <p className="display text-[clamp(2rem,3.5vw,3.8rem)]">{stop.title}</p>
+                <p className="mt-5 text-lg font-semibold">{stop.where}</p>
+                <p className="lede mt-1 max-w-[38ch]">{stop.text}</p>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
-        <div aria-hidden className="display flex justify-center text-[min(56vw,54svh)] !leading-[0.8] !tracking-[-0.03em] md:justify-start md:pl-[2vw] md:text-[min(38vw,74svh)]">
+        <div aria-hidden className="display flex justify-center text-[min(34vw,54svh)] !leading-[0.8] md:justify-start md:pl-[1.4vw] md:text-[min(25vw,66svh)]">
           {stop.year.split('').map((d, k) => <Digit key={k} value={Number(d)} delay={k * 0.03} />)}
         </div>
         <div className="shell flex items-center gap-5">
           <div aria-hidden className="grid flex-1 grid-cols-6 gap-1.5">
             {stops.map((s, k) => (
-              <span key={s.year} className="h-2 bg-[hsl(90_7%_8%/0.25)]">
-                <span className="block h-full origin-left bg-[hsl(90_7%_8%)] transition-transform duration-300" style={{ transform: `scaleX(${k <= i ? 1 : 0})` }} />
+              <span key={s.year} className="h-px bg-border">
+                <span className="block h-full origin-left bg-accent transition-transform duration-300" style={{ transform: `scaleX(${k <= i ? 1 : 0})` }} />
               </span>
             ))}
           </div>
-          <Link to="/resume" className="focus-ring inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">Full resume</Link>
+          <Link to="/resume" className="focus-ring text-link">Full resume</Link>
         </div>
       </div>
     </section>
@@ -81,7 +81,7 @@ export function Path() {
 /** One wheel of the counter: a column of 0-9 that rolls to its value. */
 function Digit({ value, delay }: { value: number; delay: number }) {
   return (
-    <span className="relative inline-block h-[0.8em] w-[0.4em] overflow-hidden">
+    <span className="relative inline-block h-[0.8em] w-[0.625em] overflow-hidden">
       <motion.span
         className="absolute inset-x-0 top-0 flex flex-col items-center"
         initial={false}

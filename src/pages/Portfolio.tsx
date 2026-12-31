@@ -106,8 +106,8 @@ const projects: Project[] = [
 const Portfolio = () => (
   <Layout>
     <section className="shell pb-12 pt-28 md:pb-20 md:pt-36">
-      <h1 className="display text-[clamp(5rem,20vw,22rem)]">Work</h1>
-      <p className="mt-6 max-w-[44ch] text-xl leading-snug md:text-2xl">
+      <h1 className="display text-[clamp(4rem,15vw,16rem)]">Work</h1>
+      <p className="lede mt-6 max-w-[44ch] md:text-xl">
         {projects.length} products and websites, from AI systems to online stores. Open one to
         see how it works.
       </p>
@@ -117,10 +117,10 @@ const Portfolio = () => (
       {projects.map((p, i) => (
         <article
           key={p.title}
-          className="group border-t-2 border-foreground transition-colors duration-300 focus-within:bg-gold focus-within:text-[hsl(90_7%_8%)] hover:bg-gold hover:text-[hsl(90_7%_8%)]"
+          className="group border-t border-border"
         >
           <div className="shell grid gap-6 py-8 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12 md:py-10">
-            <div className="overflow-hidden border-2 border-current bg-foreground">
+            <div className="overflow-hidden border border-foreground/20 bg-card">
               <img
                 src={p.image}
                 alt={`${p.title} screenshot`}
@@ -129,17 +129,17 @@ const Portfolio = () => (
               />
             </div>
             <div>
-              <p className="text-lg font-bold">{p.category}</p>
-              <h2 className="display mt-3 text-[clamp(2.8rem,5.2vw,5.6rem)]">{p.title}</h2>
-              <p className="mt-4 max-w-[54ch] text-lg leading-snug">{p.description}</p>
+              <p className="text-muted-foreground">{p.category}</p>
+              <h2 className="display mt-3 text-[clamp(1.8rem,3.2vw,3.4rem)]">{p.title}</h2>
+              <p className="lede mt-4 max-w-[56ch] !text-base">{p.description}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {p.caseStudy && (
-                  <Link to={p.caseStudy} className="key key-ink hover:!bg-[hsl(100_8%_92%)]" aria-label={`Read the ${p.title} case study`}>
+                  <Link to={p.caseStudy} className="key key-bone" aria-label={`Read the ${p.title} case study`}>
                     Read the case study
                   </Link>
                 )}
                 {p.url && (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="key hover:bg-[hsl(90_7%_8%)] hover:text-[hsl(100_8%_92%)]">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="key key-line">
                     Visit site<span className="sr-only">: {p.title} (opens in a new tab)</span>
                   </a>
                 )}

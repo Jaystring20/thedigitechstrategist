@@ -14,14 +14,14 @@ export function BusinessHeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(90,7%,8%)] dark:bg-[hsl(90,7%,8%)]">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(var(--background))] dark:bg-[hsl(var(--background))]">
       {/* Animated Grid Background */}
       <div className="absolute inset-0 hero-grid opacity-40" />
       
       {/* Gradient Mesh */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(35,95%,45%)] rounded-full hidden opacity-30 animate-pulse-slow" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(90,7%,8%)] rounded-full hidden opacity-25 animate-pulse-slow animation-delay-2000" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(var(--background))] rounded-full hidden opacity-25 animate-pulse-slow animation-delay-2000" />
         <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(160,70%,40%)] rounded-full hidden opacity-15 animate-pulse-slow animation-delay-4000" />
       </div>
 
@@ -68,8 +68,8 @@ export function BusinessHeroSection() {
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
             >
-              <Building2 className="w-4 h-4 text-[hsl(39,100%,50%)]" />
-              <span className="text-[hsl(39,100%,50%)] font-medium text-sm tracking-wide">
+              <Building2 className="w-4 h-4 text-[hsl(var(--accent))]" />
+              <span className="text-[hsl(var(--accent))] font-medium text-sm tracking-wide">
                 For Business Owners Ready to Scale
               </span>
             </motion.div>
@@ -84,7 +84,7 @@ export function BusinessHeroSection() {
               <span className="relative">
                 <span className="text-gradient-gold">for the AI Age</span>
                 <motion.span
-                  className="absolute -inset-1 bg-[hsl(39,100%,50%)]/20 hidden rounded-lg"
+                  className="absolute -inset-1 bg-[hsl(var(--accent))]/20 hidden rounded-lg"
                   animate={{ opacity: [0.5, 0.8, 0.5] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
@@ -98,7 +98,7 @@ export function BusinessHeroSection() {
               className="text-xl md:text-2xl text-white/90 font-medium mb-4"
             >
               Don't Let Your Competitors Outpace You—
-              <span className="text-[hsl(39,100%,50%)]">Lead the Market.</span>
+              <span className="text-[hsl(var(--accent))]">Lead the Market.</span>
             </motion.p>
 
             <motion.p
@@ -122,7 +122,7 @@ export function BusinessHeroSection() {
                 className="group relative overflow-hidden btn-primary text-lg"
               >
                 <span className="relative z-10">Book a Free Strategy Call</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-[hsl(39,100%,50%)] to-[hsl(35,95%,45%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(35,95%,45%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
               <a 
                 href="#business-services" 
@@ -151,7 +151,7 @@ export function BusinessHeroSection() {
             >
               {trustPoints.map((point, index) => (
                 <span key={index} className="flex items-center gap-2 backdrop-blur-sm">
-                  <Check className="h-4 w-4 text-[hsl(39,100%,50%)]" />
+                  <Check className="h-4 w-4 text-[hsl(var(--accent))]" />
                   {point}
                 </span>
               ))}
@@ -168,11 +168,11 @@ export function BusinessHeroSection() {
             <div className="relative">
               {/* Outer Tech Ring */}
               <motion.div 
-                className="absolute -inset-8 rounded-full border border-[hsl(39,100%,50%)]/20"
+                className="absolute -inset-8 rounded-full border border-[hsl(var(--accent))]/20"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               >
-                <div className="absolute top-0 left-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 bg-[hsl(39,100%,50%)] rounded-full shadow-lg shadow-[hsl(39,100%,50%)]/50" />
+                <div className="absolute top-0 left-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 bg-[hsl(var(--accent))] rounded-full shadow-lg shadow-[hsl(var(--accent))]/50" />
               </motion.div>
 
               {/* Inner Tech Ring */}
@@ -185,11 +185,11 @@ export function BusinessHeroSection() {
               </motion.div>
 
               {/* Glow Effect */}
-              <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-[hsl(39,100%,50%)]/30 via-transparent to-[hsl(160,70%,50%)]/20 hidden" />
+              <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-[hsl(var(--accent))]/30 via-transparent to-[hsl(160,70%,50%)]/20 hidden" />
               
               {/* Image Container */}
               <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-white/20 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(90,7%,8%)]/50 to-transparent z-10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--background))]/50 to-transparent z-10" />
                 <img
                   src={profileImage}
                   alt="Jeremiah Adeyemi - Business Transformation Strategist"
@@ -204,8 +204,8 @@ export function BusinessHeroSection() {
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               >
                 <div className="relative">
-                  <div className="absolute inset-0 bg-[hsl(39,100%,50%)] blur-md opacity-50" />
-                  <div className="relative bg-gradient-to-r from-[hsl(39,100%,50%)] to-[hsl(35,95%,55%)] text-[hsl(90,7%,8%)] px-5 py-2.5 rounded-full font-semibold text-sm shadow-lg flex items-center gap-2">
+                  <div className="absolute inset-0 bg-[hsl(var(--accent))] blur-md opacity-50" />
+                  <div className="relative bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(35,95%,55%)] text-[hsl(var(--background))] px-5 py-2.5 rounded-full font-semibold text-sm shadow-lg flex items-center gap-2">
                     <Rocket className="w-4 h-4" />
                     Business Strategist
                   </div>
@@ -232,7 +232,7 @@ export function BusinessHeroSection() {
                 transition={{ delay: 1 }}
               >
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-[hsl(39,100%,50%)] rounded-full" />
+                  <span className="w-2 h-2 bg-[hsl(var(--accent))] rounded-full" />
                   100+ Businesses
                 </div>
               </motion.div>

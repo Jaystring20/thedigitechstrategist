@@ -1,124 +1,78 @@
 @font-face {
-  font-family: 'Sofia Sans';
-  font-weight: 400 800;
+  font-family: 'Poppins';
+  font-weight: 400;
   font-display: swap;
-  src: url('./assets/fonts/sofia-sans.woff2') format('woff2');
+  src: url('./assets/fonts/poppins-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Sofia Sans Extra Condensed';
-  font-weight: 700 900;
+  font-family: 'Poppins';
+  font-weight: 500;
   font-display: swap;
-  src: url('./assets/fonts/sofia-sans-xcond.woff2') format('woff2');
+  src: url('./assets/fonts/poppins-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/poppins-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/poppins-800.woff2') format('woff2');
 }
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* The control-panel system.
-   Grey  = machine cabinet. Ink = lettering and dark panels.
-   Amber = the indicator lamp from the logo. Use it only for things that are live,
-   active or clickable, or to flood a whole section. */
+/* One dark system for the whole site.
+   Ink #0b0b0b is a pure neutral black, bone #f5f4f2 is the lettering.
+   Orange #ff9d03 marks the one thing to act on. Purple #330065 is a quiet marker
+   behind a key phrase and nothing else. Corners are square, rules are hairlines. */
 
 @layer base {
   :root {
-    /* Light Mode - Open and Inviting */
-    --background: 105 6% 85%;
-    --foreground: 90 7% 8%;
-
-    --card: 100 8% 90%;
-    --card-foreground: 90 7% 8%;
-
-    --popover: 100 8% 92%;
-    --popover-foreground: 90 7% 8%;
-
-    /* Deep Navy Blue - Trust, Strategy */
-    --primary: 90 7% 8%;
-    --primary-foreground: 100 8% 92%;
-
-    /* Light navy for secondary */
-    --secondary: 105 6% 79%;
-    --secondary-foreground: 90 7% 8%;
-
-    --muted: 105 6% 80%;
-    --muted-foreground: 90 5% 28%;
-
-    /* Gold Accent - Energy, Agency */
-    --accent: 39 100% 50%;
-    --accent-foreground: 90 7% 8%;
-
-    --destructive: 0 84% 60%;
+    --background: 0 0% 4.3%;
+    --foreground: 40 13% 95.5%;
+    --card: 0 0% 7%;
+    --card-foreground: 40 13% 95.5%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 13% 95.5%;
+    --primary: 40 13% 95.5%;
+    --primary-foreground: 0 0% 4.3%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 13% 95.5%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 40 4% 64%;
+    --accent: 37 100% 50.6%;
+    --accent-foreground: 0 0% 4.3%;
+    --destructive: 0 75% 62%;
     --destructive-foreground: 0 0% 100%;
+    --border: 40 4% 17%;
+    --input: 40 3% 42%;
+    --ring: 37 100% 50.6%;
+    --radius: 0px;
 
-    --border: 100 5% 68%;
-    --input: 100 5% 55%;
-    --ring: 90 7% 8%;
-
-    --radius: 2px;
-
-    /* Custom brand tokens */
-    --navy: 90 7% 8%;
-    --navy-light: 90 6% 14%;
-    --navy-lighter: 90 5% 22%;
-    --gold: 39 100% 50%;
-    --gold-light: 39 100% 58%;
-    --gold-dark: 34 100% 28%;
+    --navy: 0 0% 4.3%;
+    --navy-light: 0 0% 7%;
+    --navy-lighter: 0 0% 11%;
+    --gold: 37 100% 50.6%;
+    --gold-light: 37 100% 58%;
+    --gold-dark: 37 100% 45%;
     --charcoal: 0 0% 7%;
     --gray-medium: 0 0% 33%;
-    --gray-light: 220 20% 96%;
+    --gray-light: 40 13% 95.5%;
+    --marker: 270 100% 19.8%;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(hsl(90 7% 8%), hsl(90 7% 8%));
-    --gradient-gold: linear-gradient(hsl(39 100% 50%), hsl(39 100% 50%));
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 98%) 100%);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(222 75% 10% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(222 75% 10% / 0.1), 0 2px 4px -1px hsl(222 75% 10% / 0.06);
-    --shadow-lg: 0 10px 15px -3px hsl(222 75% 10% / 0.1), 0 4px 6px -2px hsl(222 75% 10% / 0.05);
-    --shadow-xl: 0 20px 25px -5px hsl(222 75% 10% / 0.1), 0 10px 10px -5px hsl(222 75% 10% / 0.04);
-    --shadow-gold: none;
-  }
-
-  .dark {
-    /* Dark Mode - Premium and Focused */
-    --background: 90 5% 13%;
-    --foreground: 100 8% 92%;
-
-    --card: 90 5% 17%;
-    --card-foreground: 100 8% 92%;
-
-    --popover: 90 5% 17%;
-    --popover-foreground: 100 8% 92%;
-
-    --primary: 39 100% 50%;
-    --primary-foreground: 90 7% 8%;
-
-    --secondary: 90 5% 20%;
-    --secondary-foreground: 100 8% 92%;
-
-    --muted: 90 5% 19%;
-    --muted-foreground: 100 5% 70%;
-
-    --accent: 39 100% 50%;
-    --accent-foreground: 90 7% 8%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 90 4% 28%;
-    --input: 90 4% 38%;
-    --ring: 39 100% 50%;
-
-    /* Dark mode gradients */
-    --gradient-hero: linear-gradient(hsl(90 7% 8%), hsl(90 7% 8%));
-    --gradient-card: linear-gradient(180deg, hsl(222 60% 10%) 0%, hsl(222 60% 8%) 100%);
-
-    /* Dark mode shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.3);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -2px hsl(0 0% 0% / 0.3);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.4), 0 10px 10px -5px hsl(0 0% 0% / 0.3);
+    --gradient-hero: linear-gradient(hsl(0 0% 4.3%), hsl(0 0% 4.3%));
+    --gradient-gold: linear-gradient(hsl(37 100% 50.6%), hsl(37 100% 50.6%));
+    --gradient-card: linear-gradient(hsl(0 0% 7%), hsl(0 0% 7%));
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
     --shadow-gold: none;
   }
 }
@@ -134,16 +88,18 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Sofia Sans', system-ui, sans-serif;
+    font-family: 'Poppins', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Sofia Sans', system-ui, sans-serif;
+    font-family: 'Poppins', system-ui, sans-serif;
     @apply font-bold tracking-tight;
   }
 
   .font-display {
-    font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
   }
 }
 
@@ -247,34 +203,8 @@
     text-wrap: balance;
   }
 
-  /* Tech Grid Background - Dark */
-  .hero-grid {
-    background-image: 
-      linear-gradient(to right, hsl(40 95% 50% / 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(40 95% 50% / 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-  }
-
-  /* Tech Grid Background - Light Mode */
-  .hero-grid-light {
-    background-image: 
-      linear-gradient(to right, hsl(222 75% 20% / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(222 75% 20% / 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
-  }
-
-  /* Scan Lines Effect */
-  .scan-lines {
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      hsl(0 0% 100% / 0.03) 2px,
-      hsl(0 0% 100% / 0.03) 4px
-    );
-  }
+  /* Kept as no-ops: older sections still name these decorations. */
+  .hero-grid, .hero-grid-light, .scan-lines { background: none; }
 
   /* Gold Text Gradient */
   .text-gradient-gold {
@@ -308,43 +238,34 @@
   }
 }
 
-@layer utilities {
-  /* Amber lettering fails contrast on light grey, so small accent text darkens there. */
-  :root:not(.dark) .text-accent,
-  :root:not(.dark) .text-gold { color: hsl(var(--gold-dark)); }
-  :root .on-ink .text-gold, :root .on-ink .text-accent { color: hsl(39 100% 50%); }
-}
-
-/* ---------- Control-panel components (homepage, header, footer) ---------- */
+/* ---------- Shared pieces ---------- */
 @layer components {
-  .shell { width: 100%; padding-inline: clamp(1.25rem, 3.4vw, 3.5rem); }
+  .shell { width: 100%; padding-inline: clamp(1.25rem, 2.8vw, 3rem); }
   .display {
-    font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
-    font-weight: 900;
-    line-height: 0.84;
-    letter-spacing: -0.012em;
-    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
     text-wrap: balance;
   }
-  .on-ink { background: hsl(90 7% 8%); color: hsl(100 8% 92%); }
-  .on-amber { background: hsl(39 100% 50%); color: hsl(90 7% 8%); }
+  .lede { color: hsl(var(--muted-foreground)); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
+  /* Sized to one line of heading type so it never covers the line above or below. */
+  .marker { background: linear-gradient(hsl(var(--marker)), hsl(var(--marker))) no-repeat 0 0.3em / 100% 0.98em; padding-inline: 0.12em; margin-inline: -0.04em; white-space: nowrap; }
   .key {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-    min-height: 3.25rem; padding: 0.75rem 1.5rem;
-    font-weight: 700; font-size: 1.0625rem; line-height: 1.1;
-    border: 2px solid currentColor; border-radius: 2px;
-    transition: background-color 160ms, color 160ms, transform 120ms;
+    min-height: 3.25rem; padding: 0.75rem 1.6rem;
+    font-weight: 600; font-size: 1rem; line-height: 1.1;
+    border: 1px solid currentColor;
+    transition: background-color 180ms, color 180ms, border-color 180ms, transform 120ms;
   }
-  .key:active { transform: translateY(2px); }
-  .key-ink { background: hsl(90 7% 8%); color: hsl(100 8% 92%); border-color: hsl(90 7% 8%); }
-  .key-ink:hover { background: hsl(39 100% 50%); color: hsl(90 7% 8%); }
-  .dark .bg-background .key-ink:not(:hover) { background: hsl(100 8% 92%); color: hsl(90 7% 8%); border-color: hsl(100 8% 92%); }
-  .key-amber { background: hsl(39 100% 50%); color: hsl(90 7% 8%); border-color: hsl(39 100% 50%); }
-  .key-amber:hover { background: hsl(100 8% 92%); border-color: hsl(100 8% 92%); }
-  .key-line:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
-  .lamp { width: 0.8rem; height: 0.8rem; border-radius: 999px; border: 2px solid currentColor; flex: none; }
-  .lamp-on { background: hsl(39 100% 50%); border-color: hsl(39 100% 50%); box-shadow: 0 0 0 4px hsl(39 100% 50% / 0.25); }
-  .focus-ring:focus-visible, .key:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .key:active { transform: translateY(1px); }
+  .key-bone { background: hsl(var(--foreground)); color: hsl(var(--background)); border-color: hsl(var(--foreground)); }
+  .key-bone:hover, .key-line:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-color: hsl(var(--accent)); }
+  .key-line { border-color: hsl(var(--input)); }
+  .key-accent { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-color: hsl(var(--accent)); }
+  .key-accent:hover { background: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
+  .text-link { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; text-decoration-color: hsl(var(--input)); transition: text-decoration-color 180ms; }
+  .text-link:hover { text-decoration-color: hsl(var(--accent)); }
+  .focus-ring:focus-visible, .key:focus-visible, .text-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

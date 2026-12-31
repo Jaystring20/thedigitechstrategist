@@ -18,11 +18,11 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <a href="#main" className="sr-only z-[70] bg-gold p-4 font-bold text-[hsl(90_7%_8%)] focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
+      <a href="#main" className="sr-only z-[70] bg-gold p-4 font-semibold text-background focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
         Skip to content
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" className="overflow-x-clip">{children}</main>
       <Footer />
     </div>
   );
