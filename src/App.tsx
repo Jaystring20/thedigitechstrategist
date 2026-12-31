@@ -18,6 +18,7 @@ import VeriDIACase from "./pages/VeriDIACase";
 import MNHEyewearCase from "./pages/MNHEyewearCase";
 import CrediTradeCase from "./pages/CrediTradeCase";
 import CrediTradeDemo from "./pages/CrediTradeDemo";
+import SentraCase from "./pages/SentraCase";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
 
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/educators" element={<Educators />} />
           <Route path="/trainings" element={<Trainings />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/sentra" element={<SentraCase />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/plg-case" element={<PLGCase />} />
           <Route path="/about" element={<About />} />

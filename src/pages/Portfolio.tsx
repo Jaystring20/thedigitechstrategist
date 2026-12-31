@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ExternalLink, ArrowRight, Bot, Brain, Workflow, GraduationCap, Briefcase, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
@@ -11,6 +12,7 @@ import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
 import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
 import soteriaEyeClinic from '@/assets/portfolio/soteria-eye-clinic.png';
 import theDiscoveryChurch from '@/assets/portfolio/the-discovery-church.png';
+import sentraOverview from '@/assets/portfolio/sentra-overview.webp';
 import naijaHealthBuddy from '@/assets/portfolio/naija-health-buddy.png';
 
 const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
@@ -24,6 +26,14 @@ const PlaceholderImage = ({ icon: Icon, title }: { icon: React.ElementType; titl
 );
 
 const projects = [
+  {
+    title: 'Sentra: Feedback Intelligence',
+    category: 'AI Workflow',
+    description: 'An AI feedback pipeline and dashboard that turns customer emails into trends, recurring problems and alerts, with the original messages behind every insight. A capstone project and working prototype, shown with sample data.',
+    tags: ['AI Automation', 'n8n', 'Gemini', 'Dashboard', 'Customer Feedback', 'Capstone'],
+    image: sentraOverview,
+    caseStudy: '/portfolio/sentra',
+  },
   {
     title: 'Naija Health Buddy — VeriDIA',
     category: 'Health & Wellness',
@@ -267,6 +277,15 @@ const Portfolio = () => {
                       </span>
                     ))}
                   </div>
+                  {project.caseStudy && (
+                    <Link
+                      to={project.caseStudy}
+                      className="mt-5 inline-flex items-center text-sm font-medium text-primary hover:underline"
+                    >
+                      Read the {project.title.split(':')[0]} case study
+                      <ArrowRight className="ml-1.5 h-4 w-4" />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             ))}
