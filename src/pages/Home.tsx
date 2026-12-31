@@ -10,6 +10,7 @@ import { HomeOfferSection } from '@/components/HomeOfferSection';
 import { HomeSocialProofSection } from '@/components/HomeSocialProofSection';
 import { FAQSection } from '@/components/FAQSection';
 import { HomeCTASection } from '@/components/HomeCTASection';
+import { SentraCaseTeaser } from '@/components/SentraCaseTeaser';
 
 const Home = () => {
   return (
@@ -95,7 +96,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 4. Proof: shipped work first, then the applied-AI case */}
+      {/* 4. Proof: applied-AI case, then shipped work */}
+      <SentraCaseTeaser />
       <PortfolioPreviewSection />
 
       {/* 5. Background and credentials, after the evidence */}
