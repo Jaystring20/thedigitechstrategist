@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Boxes, LineChart } from 'lucide-react';
 
 /**
- * Homepage hero: Product Architect growing into AI engineering. The label states
- * a direction, not a title already held; keep it that way until it is.
+ * Homepage hero: AI Product Builder.
  *
  * Deliberately restrained compared to the rest of the marketing site — no
  * particle field, no blur orbs, no shimmer sweeps. The claim is that this
@@ -51,7 +50,7 @@ export function ProductArchitectHero() {
         >
           <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground mb-6">
             <span className="h-px w-8 bg-accent" />
-            Product Architect · Growing into AI Engineering
+            AI Product Builder
           </span>
 
           <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-[1.08] mb-4">
@@ -63,8 +62,8 @@ export function ProductArchitectHero() {
           </p>
 
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
-            I bring product strategy and growth experience to every build, from AI
-            workflows to working products. Now I'm deepening the engineering behind them.
+            I combine product strategy, growth and hands-on AI development to take ideas
+            from problem to working product.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
