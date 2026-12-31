@@ -165,7 +165,7 @@ const Resume = () => {
               #1 DigiTech Strategist for Future-Proof Careers & Businesses
             </p>
             <p className="text-lg text-muted-foreground mb-8">
-              AI Generalist | Product Strategist | Community Builder
+              Product Architect | Growth Strategist | Building toward AI Engineering
             </p>
 
             {/* Contact Info */}
@@ -232,7 +232,7 @@ const Resume = () => {
             </div>
             <div className="bg-card border border-border rounded-2xl p-6 md:p-8">
               <p className="text-muted-foreground leading-relaxed text-lg">
-                I help Multi-Domain Professionals and Organizations <span className="text-gold font-semibold">BUILD AGENCY</span>, <span className="text-gold font-semibold">CREATE VALUE</span>, and <span className="text-gold font-semibold">DRIVE GROWTH</span> in the evolving digital landscape. As a DigiTech Strategist and AI Generalist, I don't just follow trends; I help you future-proof your career and business against them.
+                I help Multi-Domain Professionals and Organizations <span className="text-gold font-semibold">BUILD AGENCY</span>, <span className="text-gold font-semibold">CREATE VALUE</span>, and <span className="text-gold font-semibold">DRIVE GROWTH</span> in the evolving digital landscape. As a DigiTech Strategist and Product Architect building toward AI Engineering, I don't just follow trends; I help you future-proof your career and business against them.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
                 My journey from Digital Marketing to Growth Product Strategy mirrors the rapid evolution of the tech landscape itself. Today, I sit at the intersection of Innovation, Strategy, and Community, solving complex business challenges by blending technological foresight with human-centric engagement.

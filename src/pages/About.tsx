@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Award, BookOpen, Briefcase, Globe, Lightbulb, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import jeremiahProfile from '@/assets/jeremiah-profile.png';
-const titles = ["The DigiTech Strategist", "AI Generalist", "The Career Architect", "The Solutions Architect"];
+const titles = ["The DigiTech Strategist", "Product Architect", "Building toward AI Engineering"];
 const About = () => {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   useEffect(() => {
