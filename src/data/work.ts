@@ -9,8 +9,6 @@ import innerspace from '@/assets/work/full-innerspace-interior-design.webp';
 import discovery from '@/assets/work/full-the-discovery-church.webp';
 import soteria from '@/assets/work/full-soteria.webp';
 import creditrade from '@/assets/ventures/creditrade-preview.webp';
-import ecopath from '@/assets/work/ecopath-circular-economy.webp';
-import household from '@/assets/work/everything-household.webp';
 import fitnessFilm from '@/assets/work/film/fitness-religion.mp4';
 import fitnessPoster from '@/assets/work/film/fitness-religion.webp';
 import vieraFilm from '@/assets/work/film/viera-amber.mp4';
@@ -120,8 +118,6 @@ export const cases: CaseItem[] = [
 /** Smaller builds and concepts, shown as a list. */
 export const more: WorkItem[] = [
   { id: 'soteria', name: 'Soteria Eye Clinic', kind: 'Healthcare', needs: ['booking'], image: soteria, url: 'https://soteriaeyeclinic.lovable.app/' },
-  { id: 'household', name: 'Everything Household', kind: 'Online store', needs: ['commerce'], image: household, url: 'https://everythinghousehold.lovable.app' },
-  { id: 'ecopath', name: 'Ecopath', kind: 'Recycling platform', needs: [], image: ecopath, url: 'https://ecopath.lovable.app' },
   { id: 'creditrade', name: 'CrediTrade', kind: 'Concept, not built yet', needs: [], image: creditrade, caseStudy: '/ventures/creditrade' },
 ];
 
