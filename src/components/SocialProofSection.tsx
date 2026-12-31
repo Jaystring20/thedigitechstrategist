@@ -16,7 +16,7 @@ const credibilityPoints = [
   },
   {
     icon: Award,
-    title: 'Empowered 500+ Individuals',
+    title: 'Empowered 50+ Individuals',
     description: 'Through workshops, mentorship, and community programs across Africa and beyond.',
   },
   {

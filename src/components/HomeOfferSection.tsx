@@ -189,7 +189,7 @@ export function HomeOfferSection() {
                   Get Your Free Blueprint
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Join 500+ professionals who are building agency in the AI age.
+                  Join 50+ professionals who are building agency in the AI age.
                 </p>
               </div>
 

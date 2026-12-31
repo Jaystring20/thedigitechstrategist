@@ -15,7 +15,7 @@ const highlights = [
   },
   {
     icon: Award,
-    label: '500+ Professionals Guided',
+    label: '50+ Professionals Guided',
   },
 ];
 

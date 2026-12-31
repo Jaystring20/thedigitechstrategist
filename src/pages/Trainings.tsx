@@ -339,7 +339,7 @@ const Trainings = () => {
             >
               <div className="grid grid-cols-2 gap-6">
                 {[
-                  { value: '500+', label: 'Professionals Trained' },
+                  { value: '50+', label: 'Professionals Trained' },
                   { value: '50+', label: 'Corporate Clients' },
                   { value: '95%', label: 'Satisfaction Rate' },
                   { value: '4.9', label: 'Average Rating' },
