@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Boxes, LineChart } from 'lucide-react';
 
 /**
- * Repositioning hero: Product Architect (Product Development × Product Growth).
+ * Homepage hero: AI Product Builder.
  *
  * Deliberately restrained compared to the rest of the marketing site — no
  * particle field, no blur orbs, no shimmer sweeps. The claim is that this
@@ -50,13 +50,11 @@ export function ProductArchitectHero() {
         >
           <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground mb-6">
             <span className="h-px w-8 bg-accent" />
-            Product Architect
+            AI Product Builder
           </span>
 
           <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-[1.08] mb-4">
-            I build the product
-            <span className="text-accent"> and </span>
-            the system that grows it.
+            I build <span className="text-accent">AI systems</span> that solve real business problems.
           </h1>
 
           <p className="text-base md:text-lg font-medium text-muted-foreground mb-6">
@@ -64,8 +62,8 @@ export function ProductArchitectHero() {
           </p>
 
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
-            Most people do one or the other. I architect products end-to-end — then
-            build the acquisition and activation loops that make them compound.
+            I combine product strategy, growth and hands-on AI development to take ideas
+            from problem to working product.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
