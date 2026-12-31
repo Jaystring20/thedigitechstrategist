@@ -1,18 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import veridia from '@/assets/ventures/veridia-preview.webp';
-import mnh from '@/assets/ventures/mnh-eyewear-preview.webp';
-import creditrade from '@/assets/ventures/creditrade-preview.webp';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { SitePreview } from '@/components/SitePreview';
+import { cases, type CaseItem } from '@/data/work';
 
-const projects = [
-  { name: 'VeriDIA', status: 'Live product', to: '/ventures/veridia', image: veridia, alt: 'VeriDIA homepage: Turn lab results into life-saving action',
-    text: 'Turns lab results into plain English, with Nigerian food plans people can actually follow.' },
-  { name: 'M&H Eyewear', status: 'Live store', to: '/ventures/mnh-eyewear', image: mnh, alt: 'M&H Eyewear homepage with a virtual try-on button',
-    text: 'Lets shoppers see the frames on their own face before they buy.' },
-  { name: 'CrediTrade', status: 'Concept, not built yet', to: '/ventures/creditrade', image: creditrade, alt: 'CrediTrade concept page: Make capital impossible to lose track of',
-    text: 'A trade finance model where lenders can see where their money is at every step.' },
-];
+const order = ['viera-amber', 'mnh-eyewear', 'fitness-religion', 'veridia', 'yali-summit', 'red-planet'];
+const projects = order.map((id) => cases.find((c) => c.id === id)).filter((c): c is CaseItem => Boolean(c));
 
 /** Desktop: the row moves sideways as you scroll. Phones and reduced motion: a plain stack. */
 export function Work() {
@@ -31,7 +24,7 @@ export function Work() {
         <section className="shell py-20">
           <Title />
           <div className="mt-10 space-y-16">
-            {projects.map((p) => <Project key={p.name} project={p} />)}
+            {projects.map((p) => <Project key={p.id} project={p} />)}
           </div>
         </section>
       )}
@@ -72,7 +65,7 @@ function Rail() {
         <motion.div ref={track} style={{ x }} onFocus={reveal} className="flex w-max items-center gap-[7vw] px-[3.4vw]">
           <div className="w-[52vw] flex-none"><Title /></div>
           {projects.map((p) => (
-            <div key={p.name} data-card className="w-[84vw] flex-none"><Project project={p} rail /></div>
+            <RailCard key={p.id} project={p} x={x} />
           ))}
         </motion.div>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-border">
@@ -83,19 +76,39 @@ function Rail() {
   );
 }
 
-function Project({ project: p, rail = false }: { project: (typeof projects)[number]; rail?: boolean }) {
+/** Turns the row's sideways travel into this card's own 0 to 1 journey across the screen. */
+function RailCard({ project, x }: { project: CaseItem; x: MotionValue<number> }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const progress = useTransform(x, (v) => {
+    const el = ref.current;
+    if (!el) return 0;
+    const span = window.innerWidth + el.offsetWidth;
+    return Math.min(1, Math.max(0, (window.innerWidth - (el.offsetLeft + v)) / span));
+  });
   return (
-    <article className={rail ? 'group grid grid-cols-[27vw_minmax(0,1fr)] items-end gap-[2.5vw]' : 'group'}>
-      <div className={rail ? 'relative z-10 pb-2' : ''}>
-        <p className="text-muted-foreground">{p.status}</p>
-        <h3 className={`display mt-3 ${rail ? 'text-[min(3.9vw,8svh)]' : 'text-[clamp(2.4rem,11vw,5rem)]'}`}>{p.name}</h3>
-        <p className="lede mt-4 max-w-[32ch]">{p.text}</p>
-        <Link to={p.to} className="key key-bone mt-7" aria-label={`Read the ${p.name} case study`}>Read the case study</Link>
+    <div ref={ref} data-card className="w-[76vw] flex-none">
+      <Project project={project} progress={progress} />
+    </div>
+  );
+}
+
+function Project({ project: p, progress }: { project: CaseItem; progress?: MotionValue<number> }) {
+  const rail = Boolean(progress);
+  return (
+    <article className={rail ? 'grid grid-cols-[23vw_minmax(0,1fr)] items-end gap-[2.5vw]' : ''}>
+      <div className={rail ? 'pb-2' : ''}>
+        <p className="text-muted-foreground">{p.kind}</p>
+        <h3 className={`display mt-3 ${rail ? 'text-[min(3.4vw,7.4svh)]' : 'text-[clamp(2.2rem,9.5vw,4.6rem)]'}`}>{p.name}</h3>
+        <p className="lede mt-4 max-w-[30ch]">{p.line}</p>
+        {p.caseStudy ? (
+          <Link to={p.caseStudy} className="key key-bone mt-7" aria-label={`Read the ${p.name} case study`}>Read the case study</Link>
+        ) : (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className="key key-bone mt-7">
+            Visit site<span className="sr-only">: {p.name} (opens in a new tab)</span>
+          </a>
+        )}
       </div>
-      <Link to={p.to} tabIndex={-1} aria-hidden className={`block overflow-hidden border border-foreground/20 bg-card ${rail ? 'aspect-[16/10] max-h-[70vh]' : 'mt-6'}`}>
-        <img src={p.image} alt={p.alt} width={1600} height={1000} loading="lazy"
-          className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-      </Link>
+      <SitePreview src={p.image} name={p.name} progress={progress} className={rail ? 'aspect-[16/11] max-h-[72vh] w-full' : 'mt-7 aspect-[4/3]'} />
     </article>
   );
 }

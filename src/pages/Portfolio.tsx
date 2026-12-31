@@ -1,155 +1,121 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
-import ddoLearningLiberation from '@/assets/portfolio/ddo-learning-liberation.png';
-import innerspaceInteriorDesign from '@/assets/portfolio/innerspace-interior-design.png';
-import ecopathCircularEconomy from '@/assets/portfolio/ecopath-circular-economy.png';
-import everythingHousehold from '@/assets/portfolio/everything-household.png';
-import bunmiflexYoga from '@/assets/portfolio/bunmiflex-yoga.png';
-import digitechStrategist from '@/assets/portfolio/digitech-strategist.png';
-import healingBrokenHearted from '@/assets/portfolio/healing-broken-hearted.png';
-import soteriaEyeClinic from '@/assets/portfolio/soteria-eye-clinic.png';
-import theDiscoveryChurch from '@/assets/portfolio/the-discovery-church.png';
-import sentraOverview from '@/assets/portfolio/sentra-overview.webp';
-import naijaHealthBuddy from '@/assets/portfolio/naija-health-buddy.png';
+import { SitePreview } from '@/components/SitePreview';
+import { ClientIndex } from '@/components/home/ClientIndex';
+import { cases, forNeed, more, NEEDS, type CaseItem, type Need } from '@/data/work';
 
-interface Project {
-  title: string;
-  category: string;
-  description: string;
-  image: string;
-  url?: string;
-  caseStudy?: string;
-}
+const ease = [0.16, 1, 0.3, 1] as const;
 
-const projects: Project[] = [
-  {
-    title: 'Sentra: Feedback Intelligence',
-    category: 'AI Workflow',
-    description: 'An AI feedback pipeline and dashboard that turns customer emails into trends, recurring problems and alerts, with the original messages behind every insight. A capstone project and working prototype, shown with sample data.',
-    image: sentraOverview,
-    caseStudy: '/portfolio/sentra',
-  },
-  {
-    title: 'VeriDIA',
-    category: 'Health & Wellness',
-    description: 'An AI-powered health companion built for Nigerians: translating clinical lab results into plain English and culturally-grounded Nigerian dietary plans. Every interpretation is cross-checked against authoritative sources including WHO, CDC, FMOH Nigeria, Mayo Clinic, NIH MedlinePlus, USDA, and Africa CDC. Conceptualized, designed, and shipped end-to-end as a solo product build leveraging AI.',
-    image: naijaHealthBuddy,
-    url: 'https://www.getveridia.app',
-    caseStudy: '/ventures/veridia',
-  },
-  {
-    title: 'DDO - The Learning Liberation Specialist',
-    category: 'Education',
-    description: 'A specialized educational platform helping children who struggle with reading, math, and learning challenges using neuroscience-backed, evidence-based methods including structured literacy techniques and Montessori-informed practices.',
-    image: ddoLearningLiberation,
-    url: 'https://thelearningliberationspecialist.lovable.app/',
-  },
-  {
-    title: 'Innerspace - Nigerian Interior Design Studio',
-    category: 'Interior Design',
-    description: 'A Nigerian interior design studio offering a guided, tech-enabled design journey for homes, offices, salons, and gyms. Features style assessments, virtual consultations, and curated design directions tailored to lifestyle and budget.',
-    image: innerspaceInteriorDesign,
-    url: 'https://innerspace-innovations.lovable.app/',
-  },
-  {
-    title: 'Ecopath - Circular Economy Platform',
-    category: 'Sustainability',
-    description: 'A pioneering circular economy platform connecting Nigerian universities with sustainable cartridge remanufacturing. Features token-based incentives, university portals, mobile field tools with GPS tracking, Paystack integration, and real-time environmental impact dashboards.',
-    image: ecopathCircularEconomy,
-    url: 'https://ecopath.lovable.app',
-  },
-  {
-    title: 'Everything Household',
-    category: 'E-commerce',
-    description: 'An online platform offering premium Turkish and international household essentials. Features curated product showcases, elegant design inspiration, and a seamless shopping experience for quality home goods.',
-    image: everythingHousehold,
-    url: 'https://everythinghousehold.lovable.app',
-  },
-  {
-    title: 'Bunmi Flex | Yoga for Movement, Healing & Alignment',
-    category: 'Health & Wellness',
-    description: 'A yoga platform offering accessible, intentional yoga classes designed to help individuals reconnect with their bodies through movement, breath, and mindfulness. Features group Vinyasa, Yin yoga, restorative sessions, private one-on-one sessions, and wellness consultations.',
-    image: bunmiflexYoga,
-    url: 'https://bunmiflex.lovable.app',
-  },
-  {
-    title: 'The DigiTech Strategist',
-    category: 'Career Strategy',
-    description: 'A strategic platform focused on building career agency in the AI age. Offers guidance, resources, and consulting to help individuals navigate and succeed amidst the evolving landscape shaped by artificial intelligence and digital transformation.',
-    image: digitechStrategist,
-    url: 'https://thedigitechstrategist.lovable.app/',
-  },
-  {
-    title: 'Healing The Broken Hearted Foundation',
-    category: 'Non-Profit',
-    description: 'A foundation dedicated to empowering widows and widowers across Nigeria through compassionate support, community connection, and programs that rebuild hope and resilience.',
-    image: healingBrokenHearted,
-    url: 'https://healingthebrokenhearted.lovable.app',
-  },
-  {
-    title: 'Soteria Eye Clinic | M & H Eyewear',
-    category: 'Web Development',
-    description: 'A unified experience combining premium eye care services with designer eyewear. The platform provides comprehensive eye exams, specialist care, contact lens fittings, and a curated collection of luxury designer frames with advanced AI-powered try-on technology. Multi-location clinic across Lagos, Delta, and Uyo.',
-    image: soteriaEyeClinic,
-    url: 'https://soteriaeyeclinic.lovable.app/',
-    caseStudy: '/ventures/mnh-eyewear',
-  },
-  {
-    title: 'The Discovery Church',
-    category: 'Web Development',
-    description: 'A global movement website for young people to grow spiritually, experience the supernatural, and become bold followers of Christ. Features dynamic community pages, event listings, sermon archives, and an engaging feed platform. Designed with a modern dark theme and inspiring visual identity.',
-    image: theDiscoveryChurch,
-    url: 'https://www.thediscoverylagos.org',
-  },
-];
+const Portfolio = () => {
+  const [params, setParams] = useSearchParams();
+  const reduced = useReducedMotion();
+  const results = useRef<HTMLDivElement>(null);
+  const asked = params.get('need');
+  const need: Need | 'all' = NEEDS.find((n) => n.id === asked)?.id ?? 'all';
+  const shown = forNeed(cases, need);
+  const rest = forNeed(more, need);
 
-const Portfolio = () => (
-  <Layout>
-    <section className="shell pb-12 pt-28 md:pb-20 md:pt-36">
-      <h1 className="display text-[clamp(4rem,15vw,16rem)]">Work</h1>
-      <p className="lede mt-6 max-w-[44ch] md:text-xl">
-        {projects.length} products and websites, from AI systems to online stores. Open one to
-        see how it works.
+  const choose = (next: Need | 'all') => {
+    setParams(next === 'all' ? {} : { need: next }, { replace: true, preventScrollReset: true });
+    // Picking from halfway down the page should show the best match, not the middle of the new list.
+    const top = results.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) results.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+
+  return (
+    <Layout>
+      <section className="shell pb-12 pt-28 md:pb-16 md:pt-32">
+        <h1 className="display text-[clamp(4rem,15vw,16rem)]">Work</h1>
+        <p className="lede mt-5 max-w-[46ch] md:text-xl">
+          Products I've built myself, and client work from my company, Digital Creatives Hub.
+        </p>
+      </section>
+
+      <div className="sticky top-16 z-30 border-y border-border bg-background/90 backdrop-blur-md">
+        <div role="group" aria-label="What do you need?" className="shell flex items-center gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
+          <span aria-hidden className="mr-3 hidden flex-none text-muted-foreground lg:block">What do you need?</span>
+          {[{ id: 'all' as const, label: 'All work' }, ...NEEDS].map((n) => (
+            <button key={n.id} type="button" aria-pressed={need === n.id} onClick={() => choose(n.id)}
+              className="focus-ring min-h-11 flex-none whitespace-nowrap border border-border px-4 text-[15px] text-foreground/75 transition-colors hover:border-foreground hover:text-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background">
+              {n.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="sr-only" role="status">
+        {need === 'all' ? 'Showing all work' : `Showing work for: ${NEEDS.find((n) => n.id === need)?.label}`}
       </p>
-    </section>
 
-    <div>
-      {projects.map((p, i) => (
-        <article
-          key={p.title}
-          className="group border-t border-border"
-        >
-          <div className="shell grid gap-6 py-8 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12 md:py-10">
-            <div className="overflow-hidden border border-foreground/20 bg-card">
-              <img
-                src={p.image}
-                alt={`${p.title} screenshot`}
-                loading={i < 2 ? 'eager' : 'lazy'}
-                className="aspect-[2/1] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
+      <motion.div ref={results} key={need} initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease }} className="scroll-mt-32">
+        {shown.map((c, i) => <Case key={c.id} item={c} first={i === 0} />)}
+        {rest.length > 0 && <ClientIndex title={need === 'all' ? 'More builds' : 'Also relevant'} items={rest} />}
+      </motion.div>
+    </Layout>
+  );
+};
+
+/** The same three answers in the same order every time, so projects are easy to compare. */
+function Case({ item: c, first }: { item: CaseItem; first: boolean }) {
+  return (
+    <article id={c.id} aria-labelledby={`${c.id}-name`} className="scroll-mt-32 border-b border-border">
+      <div className="shell grid gap-8 py-14 lg:grid-cols-[1.5fr_1fr] lg:gap-[4vw] lg:py-24">
+        <div>
+          <SitePreview src={c.image} name={c.name} eager={first} className="aspect-[4/3] lg:aspect-[16/11]" />
+          {c.film && <Film film={c.film} />}
+        </div>
+        <div className="lg:sticky lg:top-40 lg:self-start">
+          <p className="text-muted-foreground">{c.kind}</p>
+          <h2 id={`${c.id}-name`} className="display mt-2 text-[clamp(2.2rem,3.9vw,4.4rem)]">{c.name}</h2>
+          <dl className="mt-8 space-y-6 text-lg leading-snug">
+            <div>
+              <dt className="text-base text-muted-foreground">The problem</dt>
+              <dd className="mt-1.5 max-w-[44ch] text-pretty">{c.problem}</dd>
             </div>
             <div>
-              <p className="text-muted-foreground">{p.category}</p>
-              <h2 className="display mt-3 text-[clamp(1.8rem,3.2vw,3.4rem)]">{p.title}</h2>
-              <p className="lede mt-4 max-w-[56ch] !text-base">{p.description}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {p.caseStudy && (
-                  <Link to={p.caseStudy} className="key key-bone" aria-label={`Read the ${p.title} case study`}>
-                    Read the case study
-                  </Link>
-                )}
-                {p.url && (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="key key-line">
-                    Visit site<span className="sr-only">: {p.title} (opens in a new tab)</span>
-                  </a>
-                )}
-              </div>
+              <dt className="text-base text-muted-foreground">The build</dt>
+              <dd className="mt-1.5"><ul>{c.built.map((b) => <li key={b}>{b}</li>)}</ul></dd>
             </div>
+            <div>
+              <dt className="text-base text-muted-foreground">What exists now</dt>
+              <dd className="mt-1.5 max-w-[44ch] text-pretty">{c.now}</dd>
+            </div>
+          </dl>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {c.caseStudy && <Link to={c.caseStudy} className="key key-bone" aria-label={`Read the ${c.name} case study`}>Read the case study</Link>}
+            {c.url && (
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className={c.caseStudy ? 'text-link' : 'key key-bone'}>
+                Visit site<span className="sr-only">: {c.name} (opens in a new tab)</span>
+              </a>
+            )}
           </div>
-        </article>
-      ))}
-    </div>
-  </Layout>
-);
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** A short silent clip. It loads when it gets close and only plays while it is on screen. */
+function Film({ film }: { film: NonNullable<CaseItem['film']> }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+  const near = useInView(ref, { margin: '400px 0px', once: true });
+  const visible = useInView(ref, { amount: 0.3 });
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduced || !near) return;
+    if (visible) v.play().catch(() => { /* the poster stays when a browser blocks autoplay */ });
+    else v.pause();
+  }, [near, visible, reduced]);
+  return (
+    <figure className="mt-6">
+      <video ref={ref} src={near ? film.src : undefined} poster={film.poster} muted loop playsInline controls={Boolean(reduced)} preload="none"
+        aria-label={film.caption} style={{ aspectRatio: film.ratio }} className="w-full border border-foreground/20 bg-card object-cover" />
+      <figcaption className="mt-3 text-muted-foreground">{film.caption}</figcaption>
+    </figure>
+  );
+}
 
 export default Portfolio;
