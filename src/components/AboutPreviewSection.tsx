@@ -23,7 +23,7 @@ export function AboutPreviewSection() {
   const { ref, isInView } = useSectionInView();
 
   return (
-    <section className="section-padding bg-background" ref={ref}>
+    <section className="overflow-hidden section-padding bg-background" ref={ref}>
       <div className="container-wide">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Image */}
@@ -47,7 +47,7 @@ export function AboutPreviewSection() {
               
               {/* Floating badge */}
               <motion.div
-                className="absolute -bottom-4 -right-4 z-20"
+                className="absolute -bottom-4 right-2 z-20 md:-right-4"
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               >
