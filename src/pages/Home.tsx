@@ -2,6 +2,7 @@ import { Layout } from '@/components/Layout';
 import { Hero } from '@/components/home/Hero';
 import { Signal } from '@/components/home/Signal';
 import { LiveSystem } from '@/components/home/LiveSystem';
+import { Layers } from '@/components/home/Layers';
 import { Work } from '@/components/home/Work';
 import { ClientIndex } from '@/components/home/ClientIndex';
 import { cases, more } from '@/data/work';
@@ -18,6 +19,7 @@ const Home = () => (
     <Hero />
     <Signal />
     <LiveSystem />
+    <Layers />
     <Work />
     <ClientIndex title="More I've shipped" items={shipped} all />
     <Path />

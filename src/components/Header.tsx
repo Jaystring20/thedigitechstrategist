@@ -29,6 +29,7 @@ export function Header() {
       <div className="shell flex h-16 items-center justify-between gap-4">
         <Link to="/" className="focus-ring text-lg font-semibold tracking-[-0.03em]">
           Jeremiah Adeyemi
+          <span className="block text-sm font-normal text-muted-foreground sm:inline sm:text-lg"> <span className="hidden sm:inline">| </span>The DigiTech Strategist</span>
         </Link>
         <div className="flex items-center gap-8">
           <nav aria-label="Main" className="hidden gap-8 lg:flex">

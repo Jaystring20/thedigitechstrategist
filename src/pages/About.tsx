@@ -7,9 +7,10 @@ import portrait from '@/assets/jeremiah-suit.webp';
 import buildwith from '@/assets/buildwith-logo.webp';
 
 const story = [
-  'In 2015 I was wiring motors and control panels at CHI Limited in Lagos. The job was to connect the parts, find the fault and keep it running.',
-  'Then came marketing, software products and teaching. Marketing showed me what people respond to. Product work showed me how to choose what to build. Teaching showed me where people get stuck.',
-  'Now I build AI systems. Sentra reads customer complaints and finds the problem behind them. VeriDIA explains lab results in plain English. The tools changed. The job did not.',
+  'I started with hardware. A mechatronics diploma taught me that mechanical, electronic and control parts only work when they\'re integrated, and that faults usually show up where parts meet. At CHI Limited I trained, then worked in maintenance.',
+  'Marketing showed me what people respond to. Product work taught me how to choose what to build. Teaching showed me where people get stuck. Each step was the same skill: connecting parts that were built separately.',
+  'Now I build applied AI into products. My case study Sentra turns customer email into themes, issues and severity, so a team can see the pattern behind the complaints. VeriDIA turns lab results into plain English, checked against health sources.',
+  'The tools evolved across industries and use cases. The work did not.',
 ];
 
 const About = () => {
@@ -28,7 +29,7 @@ const About = () => {
         <div className="shell relative -mt-[16vw] lg:mt-0 lg:pl-[4vw]">
           <div className="flex flex-col justify-end lg:min-h-[100svh] lg:pb-14 lg:pt-28">
             <RisingTitle className="text-[13vw] lg:text-[min(7.4vw,15svh)]" lines={['I connect', 'the parts.']} />
-            <p className="lede mt-6 max-w-[36ch] md:text-xl">I'm Jeremiah Adeyemi, The DigiTech Strategist. I build AI products in Lagos, and I teach other people to build.</p>
+            <p className="lede mt-6 max-w-[36ch] md:text-xl">I'm Jeremiah Adeyemi, a Product Architect and DigiTech Strategist. I build products, the growth systems behind them and the teams who run them, and I'm building toward AI engineering.</p>
           </div>
           <div className="space-y-24 py-24 md:space-y-40 md:py-40">
             {story.map((p) => (
