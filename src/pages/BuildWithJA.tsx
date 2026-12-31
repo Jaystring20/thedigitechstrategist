@@ -67,7 +67,7 @@ const BuildWithJA = () => {
             <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Follow the build</p>
             <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">BuildWithJA Insights</h3>
             <p className="lede mt-4 max-w-[30ch] text-base">The newsletter. Each issue shows one real build, with a toolkit and a workbook you can use the same week.</p>
-            <a href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/" target="_blank" rel="noopener noreferrer" className="text-link mt-6">Follow on LinkedIn</a>
+            <a href="https://www.linkedin.com/newsletters/buildwithja-insights-7350485377041760257/" target="_blank" rel="noopener noreferrer" className="text-link mt-6">Read the newsletter on LinkedIn</a>
           </div>
           <div className="md:border-l md:border-border md:pl-12">
             <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Build with me</p>
