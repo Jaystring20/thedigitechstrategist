@@ -1,5 +1,5 @@
 ﻿import { motion } from 'framer-motion';
-import { Boxes, Zap, LineChart, Workflow } from 'lucide-react';
+import { Boxes, Zap, LineChart, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { ProductArchitectHero } from '@/components/ProductArchitectHero';
 import { AudiencePaths } from '@/components/AudiencePaths';
@@ -14,14 +14,14 @@ import { HomeCTASection } from '@/components/HomeCTASection';
 const Home = () => {
   return (
     <Layout>
+      {/* 1. Who I am and what I promise */}
       <ProductArchitectHero />
 
+      {/* 2. Who this is for, and the problem they face */}
       <AudiencePaths />
-
-      {/* Pain Section */}
       <HomePainSection />
 
-      {/* Capabilities */}
+      {/* 3. How I work: the three layers from the headline, in build order */}
       <section className="section-padding border-b border-border bg-muted/20">
         <div className="container-wide">
           <motion.div
@@ -36,33 +36,37 @@ const Home = () => {
               How I work
             </span>
             <h2 className="mb-4 text-3xl md:text-4xl font-bold text-foreground">
-              Architecture and growth, not one or the other
+              Three layers, built in order
             </h2>
             <p className="text-lg text-muted-foreground">
-              A product that ships but never activates is a demo. A growth push on a
-              product that cannot hold users is churn. I work across both.
+              A product that ships but never activates is a demo. A growth loop nobody
+              can run is a one-off. I build all three layers so the business keeps
+              compounding after I step away.
             </p>
           </motion.div>
 
           <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
             {[
               {
+                step: '01',
                 icon: Boxes,
-                title: 'Product Development',
+                title: 'Build the product',
                 description:
-                  'Problem definition, scoping, and architecture through to a product running in production — including the unglamorous parts: queues, retries, idempotency, failure states.',
+                  'Problem definition, scoping and architecture through to a product running in production, including the unglamorous parts: queues, retries, idempotency and failure states. AI goes in here where it earns its place.',
               },
               {
+                step: '02',
                 icon: LineChart,
-                title: 'Product Growth',
+                title: 'Build the system that grows it',
                 description:
-                  'Onboarding and activation paths, self-serve conversion, and the retention loops that decide whether adoption compounds or decays after launch.',
+                  'Onboarding and activation paths, self-serve conversion and the retention loops that decide whether adoption compounds or decays after launch.',
               },
               {
-                icon: Workflow,
-                title: 'AI Systems',
+                step: '03',
+                icon: Users,
+                title: 'Build the people who run it',
                 description:
-                  'Applied AI where it earns its place in the product — agents, automated workflows, and interfaces that reduce time-to-value rather than adding novelty.',
+                  'Training the team that owns the product and its growth loops after launch: AI literacy, workflows and playbooks, so the system keeps running without me in the room.',
               },
             ].map((capability, index) => (
               <motion.div
@@ -73,7 +77,12 @@ const Home = () => {
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 className="bg-card p-8"
               >
-                <capability.icon className="mb-5 h-6 w-6 text-accent" />
+                <div className="mb-5 flex items-center gap-3">
+                  <capability.icon className="h-6 w-6 text-accent" />
+                  <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                    Step {capability.step}
+                  </span>
+                </div>
                 <h3 className="mb-3 text-lg font-semibold text-foreground">
                   {capability.title}
                 </h3>
@@ -85,22 +94,17 @@ const Home = () => {
           </div>
         </div>
       </section>
-      {/* About Preview Section */}
-      <AboutPreviewSection />
 
-      {/* Portfolio Preview Section */}
+      {/* 4. Proof: shipped work first, then the applied-AI case */}
       <PortfolioPreviewSection />
 
-      {/* Lead Magnet/Offer Section */}
+      {/* 5. Background and credentials, after the evidence */}
+      <AboutPreviewSection />
+
+      {/* 6. Conversion, once trust is established */}
       <HomeOfferSection />
-
-      {/* Social Proof Section */}
       <HomeSocialProofSection />
-
-      {/* FAQ Section */}
       <FAQSection />
-
-      {/* Final CTA Section */}
       <HomeCTASection />
     </Layout>
   );
