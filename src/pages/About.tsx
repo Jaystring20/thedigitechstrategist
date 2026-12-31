@@ -7,7 +7,7 @@ import portrait from '@/assets/jeremiah-suit.webp';
 import buildwith from '@/assets/buildwith-logo.webp';
 
 const story = [
-  'I started with hardware. A mechatronics diploma taught me that mechanical, electronic and control parts only work when they\'re integrated, and that faults usually show up where parts meet. At CHI Limited I did that work every day: find the fault, fix it, keep it running.',
+  'I started with hardware. A mechatronics diploma taught me that mechanical, electronic and control parts only work when they\'re integrated, and that faults usually show up where parts meet. At CHI Limited I trained, then worked in maintenance.',
   'Marketing showed me what people respond to. Product work taught me how to choose what to build. Teaching showed me where people get stuck. Each step was the same skill: connecting parts that were built separately.',
   'Now I build applied AI into products. My case study Sentra turns customer email into themes, issues and severity, so a team can see the pattern behind the complaints. VeriDIA turns lab results into plain English, checked against health sources.',
   'The tools evolved across industries and use cases. The work did not.',
