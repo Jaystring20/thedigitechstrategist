@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ExternalLink, ArrowRight, Bot, Brain, Workflow, GraduationCap, Briefcase, Users } from 'lucide-react';
 import { Layout } from '@/components/Layout';
@@ -16,14 +17,24 @@ import naijaHealthBuddy from '@/assets/portfolio/naija-health-buddy.png';
 const categories = ['All', 'Web Development', 'Education', 'Interior Design', 'Sustainability', 'E-commerce', 'Health & Wellness', 'Career Strategy', 'Non-Profit', 'AI Consulting', 'Agent Building', 'AI Workflow', 'Training', 'Business Consulting'];
 
 // Placeholder icon component for service projects without images
-const PlaceholderImage = ({ icon: Icon, title }: { icon: React.ElementType; title: string }) => (
+const PlaceholderImage = ({ icon: Icon, label = 'Coming Soon' }: { icon: React.ElementType; label?: string }) => (
   <div className="w-full h-full bg-gradient-to-br from-primary/20 via-accent/10 to-gold/20 flex flex-col items-center justify-center gap-3">
     <Icon className="h-16 w-16 text-primary/60" />
-    <span className="text-sm font-medium text-muted-foreground">Coming Soon</span>
+    <span className="text-sm font-medium text-muted-foreground">{label}</span>
   </div>
 );
 
 const projects = [
+  {
+    title: 'Sentra — Feedback Intelligence Engine',
+    category: 'AI Workflow',
+    description: 'Applied-AI capstone: an AI model reads every customer email and returns themes, issues and severity, and a dashboard traces each pattern back to the original messages. Designed and built end-to-end.',
+    tags: ['Applied AI', 'Gemini', 'n8n', 'Google Sheets', 'React', 'Analytics'],
+    placeholderIcon: Brain,
+    placeholderLabel: 'Case study',
+    isPlaceholder: true,
+    caseStudyUrl: '/ventures/sentra',
+  },
   {
     title: 'Naija Health Buddy — VeriDIA',
     category: 'Health & Wellness',
@@ -222,7 +233,7 @@ const Portfolio = () => {
               >
                 <div className="aspect-video bg-muted relative overflow-hidden">
                   {project.isPlaceholder && project.placeholderIcon ? (
-                    <PlaceholderImage icon={project.placeholderIcon} title={project.title} />
+                    <PlaceholderImage icon={project.placeholderIcon} label={project.placeholderLabel} />
                   ) : (
                     <img 
                       src={project.image} 
@@ -257,6 +268,15 @@ const Portfolio = () => {
                   <p className="text-muted-foreground text-sm mb-4">
                     {project.description}
                   </p>
+                  {project.caseStudyUrl && (
+                    <Link
+                      to={project.caseStudyUrl}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent mb-4 hover:underline"
+                    >
+                      Read the case study
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )}
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span 

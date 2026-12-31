@@ -93,6 +93,13 @@ export default function Ventures() {
           <div className="space-y-6">
             {[
               {
+                title: 'Sentra',
+                subtitle: 'Applied AI · Capstone',
+                description: 'When customer email becomes decisions',
+                href: '/ventures/sentra',
+                image: undefined,
+              },
+              {
                 title: 'VeriDIA',
                 subtitle: 'B2B2C Motion',
                 description: 'When product differentiation becomes patient clarity becomes referral',
@@ -139,12 +146,18 @@ export default function Ventures() {
                   </div>
                   <div className="w-full sm:w-56 flex-shrink-0">
                     <div className="overflow-hidden rounded-lg border border-border">
-                      <img
-                        src={venture.image}
-                        alt={`${venture.title} product preview`}
-                        className="w-full transition-opacity group-hover:opacity-90"
-                        loading="lazy"
-                      />
+                      {venture.image ? (
+                        <img
+                          src={venture.image}
+                          alt={`${venture.title} product preview`}
+                          className="w-full transition-opacity group-hover:opacity-90"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-primary/20 via-accent/10 to-gold/20 text-sm font-medium text-muted-foreground">
+                          Case study
+                        </div>
+                      )}
                     </div>
                   </div>
                 </Link>
