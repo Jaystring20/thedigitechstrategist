@@ -1,115 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/poppins-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/poppins-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/poppins-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/poppins-800.woff2') format('woff2');
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* The DigiTech Strategist Design System
-   Primary: Deep Navy Blue
-   Accent: Warm Gold/Amber
-   Professional, Modern, Empowering
-*/
+/* One dark system for the whole site.
+   Ink #0b0b0b is a pure neutral black, bone #f5f4f2 is the lettering.
+   Orange #ff9d03 marks the one thing to act on. Purple #330065 is a quiet marker
+   behind a key phrase and nothing else. Corners are square, rules are hairlines. */
 
 @layer base {
   :root {
-    /* Light Mode - Open and Inviting */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    /* Deep Navy Blue - Trust, Strategy */
-    --primary: 222 75% 20%;
-    --primary-foreground: 0 0% 100%;
-
-    /* Light navy for secondary */
-    --secondary: 220 30% 96%;
-    --secondary-foreground: 222 47% 11%;
-
-    --muted: 220 20% 95%;
-    --muted-foreground: 220 15% 45%;
-
-    /* Gold Accent - Energy, Agency */
-    --accent: 40 95% 50%;
-    --accent-foreground: 222 75% 15%;
-
-    --destructive: 0 84% 60%;
+    --background: 0 0% 4.3%;
+    --foreground: 40 13% 95.5%;
+    --card: 0 0% 7%;
+    --card-foreground: 40 13% 95.5%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 13% 95.5%;
+    --primary: 40 13% 95.5%;
+    --primary-foreground: 0 0% 4.3%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 13% 95.5%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 40 4% 64%;
+    --accent: 37 100% 50.6%;
+    --accent-foreground: 0 0% 4.3%;
+    --destructive: 0 75% 62%;
     --destructive-foreground: 0 0% 100%;
+    --border: 40 4% 17%;
+    --input: 40 3% 42%;
+    --ring: 37 100% 50.6%;
+    --radius: 0px;
 
-    --border: 220 20% 90%;
-    --input: 220 20% 90%;
-    --ring: 222 75% 20%;
-
-    --radius: 0.625rem;
-
-    /* Custom brand tokens */
-    --navy: 222 75% 10%;
-    --navy-light: 222 60% 20%;
-    --navy-lighter: 222 50% 30%;
-    --gold: 40 95% 50%;
-    --gold-light: 40 95% 60%;
-    --gold-dark: 40 90% 40%;
+    --navy: 0 0% 4.3%;
+    --navy-light: 0 0% 7%;
+    --navy-lighter: 0 0% 11%;
+    --gold: 37 100% 50.6%;
+    --gold-light: 37 100% 58%;
+    --gold-dark: 37 100% 45%;
     --charcoal: 0 0% 7%;
     --gray-medium: 0 0% 33%;
-    --gray-light: 220 20% 96%;
+    --gray-light: 40 13% 95.5%;
+    --marker: 270 100% 19.8%;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(222 75% 10%) 0%, hsl(222 60% 18%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(40 95% 50%) 0%, hsl(35 95% 55%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 98%) 100%);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(222 75% 10% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(222 75% 10% / 0.1), 0 2px 4px -1px hsl(222 75% 10% / 0.06);
-    --shadow-lg: 0 10px 15px -3px hsl(222 75% 10% / 0.1), 0 4px 6px -2px hsl(222 75% 10% / 0.05);
-    --shadow-xl: 0 20px 25px -5px hsl(222 75% 10% / 0.1), 0 10px 10px -5px hsl(222 75% 10% / 0.04);
-    --shadow-gold: 0 10px 40px -10px hsl(40 95% 50% / 0.3);
-  }
-
-  .dark {
-    /* Dark Mode - Premium and Focused */
-    --background: 222 75% 6%;
-    --foreground: 210 20% 95%;
-
-    --card: 222 60% 10%;
-    --card-foreground: 210 20% 95%;
-
-    --popover: 222 60% 10%;
-    --popover-foreground: 210 20% 95%;
-
-    --primary: 40 95% 50%;
-    --primary-foreground: 222 75% 10%;
-
-    --secondary: 222 50% 15%;
-    --secondary-foreground: 210 20% 95%;
-
-    --muted: 222 40% 15%;
-    --muted-foreground: 220 15% 60%;
-
-    --accent: 40 95% 50%;
-    --accent-foreground: 222 75% 10%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 222 40% 18%;
-    --input: 222 40% 18%;
-    --ring: 40 95% 50%;
-
-    /* Dark mode gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(222 75% 6%) 0%, hsl(222 60% 10%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(222 60% 10%) 0%, hsl(222 60% 8%) 100%);
-
-    /* Dark mode shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.3);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -2px hsl(0 0% 0% / 0.3);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.4), 0 10px 10px -5px hsl(0 0% 0% / 0.3);
-    --shadow-gold: 0 10px 40px -10px hsl(40 95% 50% / 0.4);
+    --gradient-hero: linear-gradient(hsl(0 0% 4.3%), hsl(0 0% 4.3%));
+    --gradient-gold: linear-gradient(hsl(37 100% 50.6%), hsl(37 100% 50.6%));
+    --gradient-card: linear-gradient(hsl(0 0% 7%), hsl(0 0% 7%));
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+    --shadow-gold: none;
   }
 }
 
@@ -124,16 +88,18 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', system-ui, sans-serif;
     @apply font-bold tracking-tight;
   }
 
   .font-display {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
   }
 }
 
@@ -144,8 +110,7 @@
   }
 
   .btn-primary:hover {
-    @apply scale-105;
-    box-shadow: 0 15px 50px -10px hsl(40 95% 50% / 0.5);
+    @apply bg-foreground text-background;
   }
 
   .btn-secondary {
@@ -238,39 +203,13 @@
     text-wrap: balance;
   }
 
-  /* Tech Grid Background - Dark */
-  .hero-grid {
-    background-image: 
-      linear-gradient(to right, hsl(40 95% 50% / 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(40 95% 50% / 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-  }
-
-  /* Tech Grid Background - Light Mode */
-  .hero-grid-light {
-    background-image: 
-      linear-gradient(to right, hsl(222 75% 20% / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(222 75% 20% / 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
-  }
-
-  /* Scan Lines Effect */
-  .scan-lines {
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      hsl(0 0% 100% / 0.03) 2px,
-      hsl(0 0% 100% / 0.03) 4px
-    );
-  }
+  /* Kept as no-ops: older sections still name these decorations. */
+  .hero-grid, .hero-grid-light, .scan-lines { background: none; }
 
   /* Gold Text Gradient */
   .text-gradient-gold {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(40 95% 60%) 0%, hsl(40 95% 50%) 50%, hsl(35 95% 55%) 100%);
+    background-image: linear-gradient(hsl(39 100% 50%), hsl(39 100% 50%));
   }
 
   /* Pulse Animation Variants */
@@ -297,4 +236,39 @@
   .animation-delay-4000 {
     animation-delay: 4s;
   }
+}
+
+/* ---------- Shared pieces ---------- */
+@layer components {
+  .shell { width: 100%; padding-inline: clamp(1.25rem, 2.8vw, 3rem); }
+  .display {
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .lede { color: hsl(var(--muted-foreground)); font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
+  /* Sized to one line of heading type so it never covers the line above or below. */
+  .marker { background: linear-gradient(hsl(var(--marker)), hsl(var(--marker))) no-repeat 0 0.3em / 100% 0.98em; padding-inline: 0.12em; margin-inline: -0.04em; white-space: nowrap; }
+  .key {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; padding: 0.75rem 1.6rem;
+    font-weight: 600; font-size: 1rem; line-height: 1.1;
+    border: 1px solid currentColor;
+    transition: background-color 180ms, color 180ms, border-color 180ms, transform 120ms;
+  }
+  .key:active { transform: translateY(1px); }
+  .key-bone { background: hsl(var(--foreground)); color: hsl(var(--background)); border-color: hsl(var(--foreground)); }
+  .key-bone:hover, .key-line:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-color: hsl(var(--accent)); }
+  .key-line { border-color: hsl(var(--input)); }
+  .key-accent { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-color: hsl(var(--accent)); }
+  .key-accent:hover { background: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
+  .text-link { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; text-decoration-color: hsl(var(--input)); transition: text-decoration-color 180ms; }
+  .text-link:hover { text-decoration-color: hsl(var(--accent)); }
+  .focus-ring:focus-visible, .key:focus-visible, .text-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

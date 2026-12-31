@@ -5,7 +5,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import creditradePreview from '@/assets/ventures/creditrade-preview.webp';
 
 /**
- * CrediTrade is an ideated system design, not a shipped product — unlike
+ * CrediTrade is an ideated system design, not a shipped product, unlike
  * VeriDIA and M&H Eyewear, which are live. The metrics below are the
  * design's target/modeled outcomes, not measured results, and the page
  * says so explicitly rather than implying it shipped.
@@ -15,7 +15,7 @@ export default function CrediTradeCase() {
     <Layout>
       {/* Back Link */}
       <div className="border-b border-border bg-background">
-        <div className="container-wide max-w-3xl pt-8 pb-8">
+        <div className="container-wide max-w-5xl pt-24 pb-6">
           <Link
             to="/ventures"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -28,23 +28,23 @@ export default function CrediTradeCase() {
 
       {/* Hero */}
       <section className="relative border-b border-border bg-background pt-24 pb-16 md:pt-32 md:pb-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <p className="text-sm uppercase tracking-widest text-muted-foreground">Case Study</p>
+              <p className="text-sm text-muted-foreground">Case Study</p>
               <span className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
                 Concept · Not Yet Implemented
               </span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-light leading-[1.1] text-foreground mb-8">
+            <h1 className="display text-[clamp(3rem,8vw,8.5rem)] mb-8">
               CrediTrade
             </h1>
-            <p className="text-xl text-muted-foreground font-light">
+            <p className="text-xl text-muted-foreground font-semibold tracking-[-0.03em]">
               Dual-Engine Economics: When Capital Visibility Becomes System Trust
             </p>
             <p className="mt-6 mb-8 text-sm text-muted-foreground max-w-xl">
               This is a system I designed, not one I've shipped. It's included because the
-              architecture — and the reasoning behind it — is real, even though the product
+              architecture, and the reasoning behind it, is real, even though the product
               isn't built yet.
             </p>
 
@@ -56,7 +56,7 @@ export default function CrediTradeCase() {
             >
               <img
                 src={creditradePreview}
-                alt="CrediTrade concept demo — Make capital impossible to lose track of"
+                alt="CrediTrade concept demo: Make capital impossible to lose track of"
                 className="w-full transition-opacity group-hover:opacity-90"
                 loading="lazy"
               />
@@ -76,15 +76,15 @@ export default function CrediTradeCase() {
 
       {/* Constraint */}
       <section className="relative border-b border-border bg-muted/20 py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
-            <h2 className="text-3xl font-light text-foreground mb-8">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">
               The Constraint: Capital Invisibility in a System That Needs Visibility
             </h2>
 
             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
               <div>
-                <h3 className="text-foreground font-medium text-base uppercase tracking-wide mb-4">
+                <h3 className="text-foreground font-medium text-base mb-4">
                   What I Observed
                 </h3>
                 <p>Three separate problems:</p>
@@ -126,9 +126,9 @@ export default function CrediTradeCase() {
 
       {/* Insight */}
       <section className="relative border-b border-border bg-background py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}>
-            <h2 className="text-3xl font-light text-foreground mb-8">The Insight</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">The Insight</h2>
 
             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
               <p>
@@ -142,7 +142,7 @@ export default function CrediTradeCase() {
                 sales into repayment?
               </p>
 
-              <p className="border-l-2 border-accent pl-6 text-foreground font-light italic">
+              <p className="border-l-2 border-accent pl-6 text-foreground font-semibold tracking-[-0.03em] italic">
                 Then trust changes. Risk drops. Everything gets cheaper and stronger
                 simultaneously.
               </p>
@@ -153,9 +153,9 @@ export default function CrediTradeCase() {
 
       {/* System Design */}
       <section className="relative border-b border-border bg-muted/20 py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-            <h2 className="text-3xl font-light text-foreground mb-8">The System I Designed</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">The System I Designed</h2>
 
             <p className="text-lg text-muted-foreground mb-8">
               CrediTrade: a closed-loop where capital stays visible as inventory throughout the
@@ -179,7 +179,7 @@ export default function CrediTradeCase() {
                   transition={{ duration: 0.5, delay: 0.25 + index * 0.05 }}
                   className="border-t border-border pt-6 flex gap-6"
                 >
-                  <span className="text-2xl font-light text-accent flex-shrink-0 w-8">
+                  <span className="text-2xl font-semibold tracking-[-0.03em] text-accent flex-shrink-0 w-8">
                     {item.step}
                   </span>
                   <div>
@@ -195,9 +195,9 @@ export default function CrediTradeCase() {
 
       {/* Why This Works */}
       <section className="relative border-b border-border bg-background py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
-            <h2 className="text-3xl font-light text-foreground mb-8">Why This Works</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-8">Why This Works</h2>
 
             <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
               <p>
@@ -213,11 +213,11 @@ export default function CrediTradeCase() {
 
       {/* Projected Impact */}
       <section className="relative border-b border-border bg-muted/20 py-16 md:py-20">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }}>
-            <h2 className="text-3xl font-light text-foreground mb-3">Projected Impact</h2>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-3">Projected Impact</h2>
             <p className="text-sm text-muted-foreground mb-8">
-              Modeled outcomes from the system design — not measured results from a live
+              Modeled outcomes from the system design, not measured results from a live
               product.
             </p>
 
@@ -236,7 +236,7 @@ export default function CrediTradeCase() {
                 {
                   label: 'Ecosystem health',
                   value: '15-20% (projected)',
-                  detail: 'Retail prices projected to drop 15-20%. Better pricing drives more buying, faster importer repayment — the system gets cheaper and stronger at the same time.',
+                  detail: 'Retail prices projected to drop 15-20%. Better pricing drives more buying, faster importer repayment. The system gets cheaper and stronger at the same time.',
                 },
               ].map((metric, index) => (
                 <motion.div
@@ -246,10 +246,10 @@ export default function CrediTradeCase() {
                   transition={{ duration: 0.5, delay: 0.4 + index * 0.05 }}
                   className="border-t border-border pt-6"
                 >
-                  <p className="text-sm uppercase tracking-widest text-muted-foreground mb-2">
+                  <p className="text-sm text-muted-foreground mb-2">
                     {metric.label}
                   </p>
-                  <p className="text-2xl font-light text-accent mb-3">{metric.value}</p>
+                  <p className="text-2xl font-semibold tracking-[-0.03em] text-accent mb-3">{metric.value}</p>
                   <p className="text-muted-foreground">{metric.detail}</p>
                 </motion.div>
               ))}
@@ -260,18 +260,18 @@ export default function CrediTradeCase() {
 
       {/* Proof */}
       <section className="relative bg-background py-16 md:py-24">
-        <div className="container-wide max-w-3xl">
+        <div className="container-wide max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
             className="bg-muted/30 border border-border rounded-lg p-8 md:p-12"
           >
-            <h3 className="text-2xl font-light text-foreground mb-6">What This Demonstrates</h3>
+            <h3 className="text-2xl font-semibold tracking-[-0.03em] text-foreground mb-6">What This Demonstrates</h3>
             <p className="text-lg leading-relaxed text-muted-foreground">
               The best growth designs make the invisible visible. They connect separate actors
               into one system instead of extracting value from each in isolation. CrediTrade is
-              that thinking applied to a real, unsolved constraint — even before a line of code
+              that thinking applied to a real, unsolved constraint, even before a line of code
               ships.
             </p>
           </motion.div>

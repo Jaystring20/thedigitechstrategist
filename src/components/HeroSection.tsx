@@ -14,15 +14,15 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(222,75%,6%)] dark:bg-[hsl(222,75%,4%)]">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(var(--background))] dark:bg-[hsl(var(--background))]">
       {/* Animated Grid Background */}
       <div className="absolute inset-0 hero-grid opacity-40" />
       
       {/* Gradient Mesh */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(222,75%,25%)] rounded-full blur-[128px] opacity-40 animate-pulse-slow" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(40,95%,50%)] rounded-full blur-[120px] opacity-20 animate-pulse-slow animation-delay-2000" />
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(280,70%,40%)] rounded-full blur-[100px] opacity-15 animate-pulse-slow animation-delay-4000" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[hsl(var(--background))] rounded-full hidden opacity-40 animate-pulse-slow" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[hsl(var(--accent))] rounded-full hidden opacity-20 animate-pulse-slow animation-delay-2000" />
+        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[hsl(280,70%,40%)] rounded-full hidden opacity-15 animate-pulse-slow animation-delay-4000" />
       </div>
 
       {/* Floating Particles */}
@@ -55,7 +55,7 @@ export function HeroSection() {
       <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-background/20 to-transparent" />
       
       {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-48 hidden to-transparent" />
 
       <div className="container-wide relative z-10 pt-24 pb-16 md:pt-32 md:pb-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -68,8 +68,8 @@ export function HeroSection() {
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
             >
-              <Sparkles className="w-4 h-4 text-[hsl(40,95%,50%)]" />
-              <span className="text-[hsl(40,95%,50%)] font-medium text-sm tracking-wide">
+              <Sparkles className="w-4 h-4 text-[hsl(var(--accent))]" />
+              <span className="text-[hsl(var(--accent))] font-medium text-sm tracking-wide">
                 For Multi-Domain Professionals Navigating the AI Economy
               </span>
             </motion.div>
@@ -84,7 +84,7 @@ export function HeroSection() {
               <span className="relative">
                 <span className="text-gradient-gold">Displaced by AI?</span>
                 <motion.span
-                  className="absolute -inset-1 bg-[hsl(40,95%,50%)]/20 blur-lg rounded-lg"
+                  className="absolute -inset-1 bg-[hsl(var(--accent))]/20 hidden rounded-lg"
                   animate={{ opacity: [0.5, 0.8, 0.5] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
@@ -98,7 +98,7 @@ export function HeroSection() {
               className="text-xl md:text-2xl text-white/90 font-medium mb-4"
             >
               Don't Just Survive the Future of Work—
-              <span className="text-[hsl(40,95%,50%)]">Define It.</span>
+              <span className="text-[hsl(var(--accent))]">Define It.</span>
             </motion.p>
 
             <motion.p
@@ -122,7 +122,7 @@ export function HeroSection() {
                 className="group relative overflow-hidden btn-primary text-lg"
               >
                 <span className="relative z-10">Get the Professional Builder's Blueprint (Free)</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-[hsl(40,95%,55%)] to-[hsl(35,95%,45%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(35,95%,45%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
             </motion.div>
 
@@ -145,7 +145,7 @@ export function HeroSection() {
             >
               {trustPoints.map((point, index) => (
                 <span key={index} className="flex items-center gap-2 backdrop-blur-sm">
-                  <Check className="h-4 w-4 text-[hsl(40,95%,50%)]" />
+                  <Check className="h-4 w-4 text-[hsl(var(--accent))]" />
                   {point}
                 </span>
               ))}
@@ -162,11 +162,11 @@ export function HeroSection() {
             <div className="relative">
               {/* Outer Tech Ring */}
               <motion.div 
-                className="absolute -inset-8 rounded-full border border-[hsl(40,95%,50%)]/20"
+                className="absolute -inset-8 rounded-full border border-[hsl(var(--accent))]/20"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               >
-                <div className="absolute top-0 left-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 bg-[hsl(40,95%,50%)] rounded-full shadow-lg shadow-[hsl(40,95%,50%)]/50" />
+                <div className="absolute top-0 left-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 bg-[hsl(var(--accent))] rounded-full shadow-lg shadow-[hsl(var(--accent))]/50" />
               </motion.div>
 
               {/* Inner Tech Ring */}
@@ -179,11 +179,11 @@ export function HeroSection() {
               </motion.div>
 
               {/* Glow Effect */}
-              <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-[hsl(40,95%,50%)]/30 via-transparent to-[hsl(280,70%,50%)]/20 blur-2xl" />
+              <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-[hsl(var(--accent))]/30 via-transparent to-[hsl(280,70%,50%)]/20 hidden" />
               
               {/* Image Container */}
               <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-2 border-white/20 shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(222,75%,6%)]/50 to-transparent z-10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--background))]/50 to-transparent z-10" />
                 <img
                   src={profileImage}
                   alt="Jeremiah Adeyemi - The DigiTech Strategist"
@@ -198,8 +198,8 @@ export function HeroSection() {
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               >
                 <div className="relative">
-                  <div className="absolute inset-0 bg-[hsl(40,95%,50%)] blur-md opacity-50" />
-                  <div className="relative bg-gradient-to-r from-[hsl(40,95%,50%)] to-[hsl(35,95%,55%)] text-[hsl(222,75%,8%)] px-5 py-2.5 rounded-full font-semibold text-sm shadow-lg flex items-center gap-2">
+                  <div className="absolute inset-0 bg-[hsl(var(--accent))] blur-md opacity-50" />
+                  <div className="relative bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(35,95%,55%)] text-[hsl(var(--background))] px-5 py-2.5 rounded-full font-semibold text-sm shadow-lg flex items-center gap-2">
                     <Sparkles className="w-4 h-4" />
                     #1 DigiTech Strategist
                   </div>
@@ -226,7 +226,7 @@ export function HeroSection() {
                 transition={{ delay: 1 }}
               >
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-[hsl(40,95%,50%)] rounded-full" />
+                  <span className="w-2 h-2 bg-[hsl(var(--accent))] rounded-full" />
                   500+ Guided
                 </div>
               </motion.div>

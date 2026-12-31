@@ -26,13 +26,13 @@ import {
  */
 
 const steps = [
-  { n: '01', title: 'Importer picks inventory', body: 'From US wholesale suppliers on the platform — shoes, phones, whatever sells.' },
+  { n: '01', title: 'Importer picks inventory', body: 'From US wholesale suppliers on the platform: shoes, phones, whatever sells.' },
   { n: '02', title: 'Platform buys on their behalf', body: 'Using available credit, instead of the importer buying directly and carrying the risk alone.' },
   { n: '03', title: 'Inventory ships to Lagos', body: 'Into a bonded warehouse. The importer can see it, track it, and pre-sell it.' },
   { n: '04', title: 'Retail customers buy via BNPL', body: 'Payment flows back to the platform immediately, before the importer has paid anything back.' },
-  { n: '05', title: 'Platform settles automatically', body: 'Warehouse, supplier, and importer debt — paid in real time, no manual reconciliation.' },
+  { n: '05', title: 'Platform settles automatically', body: 'Warehouse, supplier, and importer debt are paid in real time, no manual reconciliation.' },
   { n: '06', title: 'Credit line reopens immediately', body: 'Because debt was paid fast, the importer can reorder right away. The cycle repeats, faster each time.' },
-  { n: '07', title: 'The lender sees every step', body: 'Capital is visible as inventory the whole way through — not handed over and hoped for.' },
+  { n: '07', title: 'The lender sees every step', body: 'Capital is visible as inventory the whole way through, not handed over and hoped for.' },
 ];
 
 const stakeholders = [
@@ -40,26 +40,26 @@ const stakeholders = [
     icon: Landmark,
     title: 'For Lenders',
     pain: 'Cash dispersal is invisible. You fund it and hope.',
-    gain: 'Watch capital become inventory, inventory become sales, sales become repayment — in real time.',
+    gain: 'Watch capital become inventory, inventory become sales, sales become repayment, in real time.',
   },
   {
     icon: Ship,
     title: 'For Importers',
     pain: 'No collateral means no bank loan. Loan apps want 36% on a timeline too short to work with.',
-    gain: 'Credit tied to visible, trackable inventory — and a line that reopens the moment you repay.',
+    gain: 'Credit tied to visible, trackable inventory, and a line that reopens the moment you repay.',
   },
   {
     icon: ShoppingBag,
     title: 'For Retail Customers',
     pain: 'Premium goods, no way to spread the cost.',
-    gain: 'Buy now, pay later — funded by a system that already trusts the supply chain behind it.',
+    gain: 'Buy now, pay later, funded by a system that already trusts the supply chain behind it.',
   },
 ];
 
 const metrics = [
   { icon: TrendingDown, value: '~40% → near-zero', label: 'Lender default risk', note: '(modeled)' },
   { icon: RefreshCw, value: '3x', label: 'Importer reorder frequency', note: '(targeted)' },
-  { icon: Eye, value: '15–20%', label: 'Retail price reduction', note: '(projected)' },
+  { icon: Eye, value: '15-20%', label: 'Retail price reduction', note: '(projected)' },
 ];
 
 export default function CrediTradeDemo() {
@@ -68,9 +68,9 @@ export default function CrediTradeDemo() {
       {/* Concept notice */}
       <div className="border-b border-[#1E293B] bg-[#0B1120] px-6 py-2.5 text-center">
         <p className="text-xs text-[#8B95A8]">
-          This is a concept preview. CrediTrade has not been built yet —{' '}
+          This is a concept preview. CrediTrade has not been built yet.{' '}
           <Link to="/ventures/creditrade" className="text-[#38BDF8] hover:underline">
-            read the full case study
+            Read the full case study
           </Link>
           .
         </p>
@@ -112,7 +112,7 @@ export default function CrediTradeDemo() {
               Make capital <span className="text-[#38BDF8]">impossible to lose track of.</span>
             </h1>
             <p className="mx-auto max-w-xl text-lg text-[#8B95A8]">
-              CrediTrade turns importer financing into a closed loop — capital becomes inventory,
+              CrediTrade turns importer financing into a closed loop: capital becomes inventory,
               inventory becomes sales, sales become repayment. Every step visible, to everyone who
               needs to see it.
             </p>
@@ -130,7 +130,7 @@ export default function CrediTradeDemo() {
               A lender who can't see where money goes charges 36% to protect against the risk.
               An importer with no collateral can't get a loan at any reasonable rate. A retail
               customer wants goods they can't afford upfront. Traditional finance solves none of
-              these together — so all three stay expensive, slow, and disconnected.
+              these together, so all three stay expensive, slow, and disconnected.
             </p>
           </motion.div>
         </div>
@@ -205,7 +205,7 @@ export default function CrediTradeDemo() {
             <p className="mb-3 text-sm font-medium uppercase tracking-widest text-[#38BDF8]">Projected Impact</p>
             <h2 className="mb-3 text-3xl font-bold md:text-4xl">What the model predicts.</h2>
             <p className="mb-12 text-sm text-[#8B95A8]">
-              Modeled outcomes from the system design — not measured results from a live product.
+              Modeled outcomes from the system design, not measured results from a live product.
             </p>
           </motion.div>
 
@@ -236,7 +236,7 @@ export default function CrediTradeDemo() {
             <Warehouse className="mx-auto mb-6 h-8 w-8 text-[#38BDF8]" />
             <h2 className="mb-4 text-3xl font-bold md:text-4xl">This is the architecture, not a pitch.</h2>
             <p className="mb-8 text-[#8B95A8]">
-              CrediTrade is a system I designed to solve a real, unsolved constraint — even
+              CrediTrade is a system I designed to solve a real, unsolved constraint, even
               before a line of code ships. If you want to see the reasoning behind it in full:
             </p>
             <Link

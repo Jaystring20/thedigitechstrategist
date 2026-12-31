@@ -1,241 +1,78 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BookOpen, Briefcase, Globe, Lightbulb, Users } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
-import jeremiahProfile from '@/assets/jeremiah-profile.png';
-const titles = ["The DigiTech Strategist", "AI Generalist", "The Career Architect", "The Solutions Architect"];
+import { ReadOn, RisingTitle } from '@/components/Motion';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import portrait from '@/assets/jeremiah-suit.webp';
+import buildwith from '@/assets/buildwith-logo.webp';
+
+const story = [
+  'In 2015 I was wiring motors and control panels at CHI Limited in Lagos. The job was to connect the parts, find the fault and keep it running.',
+  'Then came marketing, software products and teaching. Marketing showed me what people respond to. Product work showed me how to choose what to build. Teaching showed me where people get stuck.',
+  'Now I build AI systems. Sentra reads customer complaints and finds the problem behind them. VeriDIA explains lab results in plain English. The tools changed. The job did not.',
+];
+
 const About = () => {
-  const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTitleIndex(prev => (prev + 1) % titles.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-  return <Layout>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
-        
-        <div className="container-wide relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div initial={{
-            opacity: 0,
-            x: -20
-          }} animate={{
-            opacity: 1,
-            x: 0
-          }} transition={{
-            duration: 0.6
-          }}>
-              <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                About Me
-              </span>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">Hi, I am Jeremiah    
-              <br />
-                <span className="text-primary h-[1.2em] inline-block overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span key={currentTitleIndex} initial={{
-                    y: 40,
-                    opacity: 0
-                  }} animate={{
-                    y: 0,
-                    opacity: 1
-                  }} exit={{
-                    y: -40,
-                    opacity: 0
-                  }} transition={{
-                    duration: 0.4,
-                    ease: "easeInOut"
-                  }} className="inline-block">
-                      {titles[currentTitleIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-              </h1>
-              <p className="text-lg text-muted-foreground mb-6">
-                I help professionals and businesses navigate the AI age with clarity, 
-                strategy, and purpose. My mission is simple: empower builders to create 
-                meaningful impact in an increasingly digital world.
-              </p>
-              <p className="text-lg text-muted-foreground mb-8">
-                With a background spanning technology, strategy, and education, I bring 
-                a unique perspective to helping others future-proof their careers and 
-                transform their businesses.
-              </p>
-              <a href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex">
-                Let's Connect
-                <ArrowRight className="ml-2 h-5 w-5" />
+  const reduced = useReducedMotion();
+  usePageTitle('About');
+  return (
+    <Layout>
+      <section className="relative lg:grid lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="relative h-[104vw] overflow-hidden sm:h-[80vw] lg:sticky lg:top-0 lg:h-[100svh]">
+          <motion.img src={portrait} alt="Jeremiah Adeyemi in a tan suit, patterned tie and tinted round glasses" width={756} height={1208}
+            initial={reduced ? false : { scale: 1.1 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full w-full object-cover object-top" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/0 via-40% to-background/40 lg:bg-gradient-to-l lg:via-background/10 lg:via-45% lg:to-transparent" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-1/3 bg-gradient-to-t from-background to-transparent lg:block" />
+        </div>
+        <div className="shell relative -mt-[16vw] lg:mt-0 lg:pl-[4vw]">
+          <div className="flex flex-col justify-end lg:min-h-[100svh] lg:pb-14 lg:pt-28">
+            <RisingTitle className="text-[13vw] lg:text-[min(7.4vw,15svh)]" lines={['I connect', 'the parts.']} />
+            <p className="lede mt-6 max-w-[36ch] md:text-xl">I'm Jeremiah Adeyemi, The DigiTech Strategist. I build AI products in Lagos, and I teach other people to build.</p>
+          </div>
+          <div className="space-y-24 py-24 md:space-y-40 md:py-40">
+            {story.map((p) => (
+              <ReadOn key={p} className="max-w-[24em] text-[clamp(1.5rem,2.5vw,2.6rem)] font-semibold leading-[1.28] tracking-[-0.03em]">{p}</ReadOn>
+            ))}
+            <Link to="/resume" className="key key-line">See the full timeline</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* A family tree: one person, two places the work happens. */}
+      <section className="shell border-t border-border py-24 md:py-36">
+        <h2 className="display text-[clamp(2.4rem,5vw,5.4rem)]">How it all fits together</h2>
+        <div className="mt-14 md:mt-20">
+          <div className="border border-foreground/30 p-7 md:p-10">
+            <h3 className="display text-[clamp(1.9rem,3.6vw,4rem)]">The DigiTech Strategist</h3>
+            <p className="lede mt-4 max-w-[48ch]">That's me. I take an idea from problem to working product, and this site is where I show it.</p>
+            <Link to="/portfolio" className="text-link mt-3">See the work</Link>
+          </div>
+          <div aria-hidden className="mx-auto hidden h-14 w-px bg-foreground/30 md:block" />
+          <div aria-hidden className="mx-auto hidden h-8 w-1/2 border-x border-t border-foreground/30 md:block" />
+          <div className="grid md:grid-cols-2 md:gap-10">
+            <div className="flex flex-col border border-t-0 border-foreground/30 p-7 md:border-t md:p-10">
+              <h3 className="text-3xl font-semibold tracking-[-0.03em]">Digital Creatives Hub</h3>
+              <p className="lede mt-4 max-w-[40ch]">My company. We design and build websites, stores and platforms for clients.</p>
+              <a href="https://www.digitalcreativeshubltd.com" target="_blank" rel="noopener noreferrer" className="text-link mt-3 self-start">
+                Visit the company<span className="sr-only"> (opens in a new tab)</span>
               </a>
-            </motion.div>
-
-            <motion.div initial={{
-            opacity: 0,
-            x: 20
-          }} animate={{
-            opacity: 1,
-            x: 0
-          }} transition={{
-            duration: 0.6,
-            delay: 0.2
-          }} className="relative">
-              <div className="relative aspect-square max-w-md mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl transform rotate-6" />
-                <img src={jeremiahProfile} alt="Jeremiah - The DigiTech Strategist" className="relative z-10 w-full h-full object-cover rounded-3xl" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Values */}
-      <section className="py-20 bg-muted/30">
-        <div className="container-wide">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} viewport={{
-          once: true
-        }} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Mission & Values
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              The world doesn't need more consumers. It needs builders. 
-              Everything I do is guided by this core belief.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[{
-            icon: Lightbulb,
-            title: 'Building Agency',
-            description: 'Empowering individuals to take control of their futures through knowledge, skills, and strategic action.'
-          }, {
-            icon: Globe,
-            title: 'Bridging Gaps',
-            description: 'Connecting the dots between emerging technology and practical application for real-world impact.'
-          }, {
-            icon: Users,
-            title: 'Empowering Growth',
-            description: 'Creating resources and frameworks that enable sustainable personal and professional development.'
-          }].map((value, index) => <motion.div key={value.title} initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: index * 0.1
-          }} className="bg-card border border-border rounded-xl p-8 text-center">
-                <value.icon className="h-12 w-12 text-primary mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-foreground mb-3">{value.title}</h3>
-                <p className="text-muted-foreground">{value.description}</p>
-              </motion.div>)}
-          </div>
-        </div>
-      </section>
-
-      {/* Background & Experience */}
-      <section className="py-20">
-        <div className="container-wide">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} viewport={{
-          once: true
-        }} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Background & Expertise
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              A multi-domain professional with experience across technology, strategy, and education.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[{
-            icon: Briefcase,
-            title: 'Professional Experience',
-            items: ['Digital Strategy Consulting', 'AI Implementation & Training', 'Business Process Optimization', 'Career Development Coaching']
-          }, {
-            icon: Award,
-            title: 'Areas of Expertise',
-            items: ['AI Tools & Frameworks', 'Digital Transformation', 'Personal Branding', 'Content Strategy']
-          }, {
-            icon: BookOpen,
-            title: 'Education & Learning',
-            items: ['Continuous AI/ML Learning', 'Business Strategy', 'Leadership Development', 'Technical Certifications']
-          }, {
-            icon: Globe,
-            title: 'Global Perspective',
-            items: ['Emerging Market Focus', 'Cross-Cultural Communication', 'Remote Collaboration', 'International Consulting']
-          }].map((section, index) => <motion.div key={section.title} initial={{
-            opacity: 0,
-            y: 20
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: index * 0.1
-          }} className="bg-card border border-border rounded-xl p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <section.icon className="h-8 w-8 text-primary" />
-                  <h3 className="text-xl font-semibold text-foreground">{section.title}</h3>
-                </div>
-                <ul className="space-y-3">
-                  {section.items.map(item => <li key={item} className="flex items-center text-muted-foreground">
-                      <span className="w-2 h-2 bg-primary rounded-full mr-3" />
-                      {item}
-                    </li>)}
-                </ul>
-              </motion.div>)}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container-wide">
-          <motion.div initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} viewport={{
-          once: true
-        }} className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary/80 p-12 md:p-16 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
-              Let's Build Together
-            </h2>
-            <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-              Whether you're looking to future-proof your career or transform your business, 
-              I'm here to help you navigate the journey.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="inline-flex items-center px-8 py-4 bg-background text-foreground font-semibold rounded-xl hover:bg-background/90 transition-colors">
-                Book a Call
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </button>
-              <Link to="/portfolio" className="inline-flex items-center px-8 py-4 bg-transparent border-2 border-primary-foreground text-primary-foreground font-semibold rounded-xl hover:bg-primary-foreground/10 transition-colors">
-                View Portfolio
-              </Link>
             </div>
-          </motion.div>
+            <div className="flex flex-col border border-t-0 border-foreground/30 p-7 md:border-t md:p-10">
+              <h3 className="sr-only">BuildWithJA</h3>
+              <img src={buildwith} alt="" width={1450} height={832} loading="lazy" className="w-44 self-start" />
+              <p className="lede mt-6 max-w-[40ch]">Where I teach. I help founders and professionals build with AI, one step at a time.</p>
+              <Link to="/buildwithja" className="text-link mt-3 self-start">Go to BuildWithJA</Link>
+            </div>
+          </div>
         </div>
       </section>
-    </Layout>;
+
+      <section className="shell border-t border-border py-32 md:py-52">
+        <ReadOn className="display pb-[0.12em] text-[clamp(2.6rem,7.6vw,8.6rem)]">The world doesn't need more consumers. It needs builders.</ReadOn>
+      </section>
+    </Layout>
+  );
 };
+
 export default About;

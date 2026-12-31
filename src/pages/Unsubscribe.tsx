@@ -15,7 +15,7 @@ export default function Unsubscribe() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Unsubscribe — BuildWithJA';
+    document.title = 'Unsubscribe | BuildWithJA';
 
     if (!token) {
       setStatus('invalid');
@@ -91,7 +91,7 @@ export default function Unsubscribe() {
               Unsubscribe from BuildWithJA?
             </h1>
             <p className="text-muted-foreground mb-6">
-              You won't receive further emails from BuildWithJA — including the
+              You won't receive further emails from BuildWithJA, including the
               Builder's Blueprint and BuildWithJA Insights newsletter.
             </p>
             <button
@@ -134,7 +134,7 @@ export default function Unsubscribe() {
               Already unsubscribed
             </h1>
             <p className="text-muted-foreground mb-6">
-              This email address is already off our list — no further action
+              This email address is already off our list. No further action
               needed.
             </p>
             <Link to="/" className="btn-primary inline-block px-6 py-3">

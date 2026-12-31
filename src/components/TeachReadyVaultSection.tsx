@@ -92,8 +92,8 @@ export function TeachReadyVaultSection() {
           className="relative overflow-hidden rounded-3xl border-2 border-accent/30 bg-gradient-to-br from-card via-card to-accent/5"
         >
           {/* Decorative elements */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 rounded-full hidden -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary/10 rounded-full hidden translate-y-1/2 -translate-x-1/2" />
           
           <div className="relative z-10 p-8 md:p-12 lg:p-16">
             {/* Header */}

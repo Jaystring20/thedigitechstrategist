@@ -1,230 +1,75 @@
-import { motion } from 'framer-motion';
-import { Calendar, Clock, MapPin, ArrowRight, Video, Users, Mic } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Layout } from '@/components/Layout';
+import { RisingTitle } from '@/components/Motion';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { mailto } from '@/lib/contact';
+import portrait from '@/assets/jeremiah-suit.webp';
 
-const upcomingEvents = [
-  {
-    title: 'AI for Career Professionals: Navigating the New Landscape',
-    type: 'Webinar',
-    date: 'January 15, 2025',
-    time: '2:00 PM EST',
-    location: 'Online (Zoom)',
-    description: 'Learn practical AI tools and strategies to future-proof your career in the evolving job market.',
-    icon: Video,
-  },
-  {
-    title: 'Digital Transformation Workshop for SMBs',
-    type: 'Workshop',
-    date: 'January 28, 2025',
-    time: '10:00 AM EST',
-    location: 'Online (Zoom)',
-    description: 'A hands-on workshop for small and medium business owners looking to modernize their operations.',
-    icon: Users,
-  },
-  {
-    title: 'BuildWithJA Community Meetup',
-    type: 'Meetup',
-    date: 'February 5, 2025',
-    time: '6:00 PM EST',
-    location: 'Virtual',
-    description: 'Connect with fellow builders, share progress, and get feedback on your projects.',
-    icon: Users,
-  },
-];
+interface EventItem { title: string; date: string; where: string; link: string }
 
-const pastEvents = [
-  {
-    title: 'The Future of Work: AI Edition',
-    type: 'Speaking',
-    date: 'December 2024',
-    location: 'Tech Conference 2024',
-    description: 'Keynote presentation on how AI is reshaping careers and what professionals need to know.',
-    icon: Mic,
-  },
-  {
-    title: 'Personal Branding in the AI Age',
-    type: 'Webinar',
-    date: 'November 2024',
-    location: 'Online',
-    description: 'Strategies for building a standout personal brand using AI-powered tools.',
-    icon: Video,
-  },
+/** Add an event here and it shows on the page. `date` is YYYY-MM-DD; past dates hide themselves. */
+const events: EventItem[] = [];
+
+const topics = [
+  { title: 'AI and the future of work', text: 'What is changing, and what professionals should do about it.' },
+  { title: 'Personal branding with AI', text: 'Being known for something, without sounding like everyone else.' },
+  { title: 'AI for small businesses', text: 'Where to start when time and money are tight.' },
+  { title: 'AI in the classroom', text: 'Helping students think harder, not less.' },
 ];
 
 const Events = () => {
+  const reduced = useReducedMotion();
+  usePageTitle('Events and speaking');
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
-        
-        <div className="container-wide relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-              Events & Speaking
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Join me at upcoming webinars, workshops, and speaking engagements. 
-              Learn, connect, and grow with the BuildWithJA community.
-            </p>
-          </motion.div>
+      <section className="relative overflow-clip lg:min-h-[100svh]">
+        <div className="relative h-[96vw] overflow-hidden lg:absolute lg:inset-y-0 lg:right-[8vw] lg:h-auto lg:w-[36vw]">
+          <motion.img src={portrait} alt="Jeremiah Adeyemi" width={756} height={1208} initial={reduced ? false : { scale: 1.1 }} animate={{ scale: 1 }}
+            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }} className="h-full w-full object-cover object-top" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/0 via-50% to-background/30" />
+          <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-background via-transparent via-40% to-background lg:block" />
+        </div>
+        <div className="shell relative -mt-[14vw] flex flex-col justify-end pb-16 lg:mt-0 lg:min-h-[100svh] lg:pt-28">
+          <RisingTitle className="text-[14vw] lg:text-[min(9.6vw,21svh)]" lines={['Book me', 'to speak.']} />
+          <p className="lede mt-7 max-w-[36ch] !text-foreground/80 md:text-xl">Talks and workshops on AI, work and building things people use.</p>
+          <a href={mailto('Speaking at our event')} className="key key-accent mt-7 self-start">Invite me</a>
         </div>
       </section>
 
-      {/* Upcoming Events */}
-      <section className="py-20">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Upcoming Events
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Don't miss these opportunities to learn and connect.
-            </p>
-          </motion.div>
+      <section aria-labelledby="topics" className="shell border-t border-border py-24 md:py-36">
+        <h2 id="topics" className="display text-[clamp(2.4rem,5vw,5.4rem)]">What I talk about</h2>
+        <ul className="group/list mt-12">
+          {topics.map((t) => (
+            <li key={t.title} className="border-t border-border last:border-b">
+              <a href={mailto(`Talk: ${t.title}`)} className="focus-ring block py-7 transition-opacity duration-200 hover:!opacity-100 focus-visible:!opacity-100 group-hover/list:opacity-35">
+                <span className="block text-[clamp(1.7rem,4.6vw,5rem)] font-semibold leading-[1.05] tracking-[-0.045em]">{t.title}</span>
+                <span className="mt-3 block text-lg text-muted-foreground">{t.text}<span className="sr-only"> Opens an email to invite me.</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <div className="space-y-6">
-            {upcomingEvents.map((event, index) => (
-              <motion.div
-                key={event.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 transition-colors"
-              >
-                <div className="flex flex-col lg:flex-row lg:items-center gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center">
-                      <event.icon className="h-8 w-8 text-primary" />
-                    </div>
-                  </div>
-                  
-                  <div className="flex-1">
-                    <span className="text-xs font-medium text-primary uppercase tracking-wide">
-                      {event.type}
-                    </span>
-                    <h3 className="text-xl font-semibold text-foreground mt-1 mb-2">
-                      {event.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-4">
-                      {event.description}
-                    </p>
-                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                      <span className="flex items-center">
-                        <Calendar className="h-4 w-4 mr-2" />
-                        {event.date}
-                      </span>
-                      <span className="flex items-center">
-                        <Clock className="h-4 w-4 mr-2" />
-                        {event.time}
-                      </span>
-                      <span className="flex items-center">
-                        <MapPin className="h-4 w-4 mr-2" />
-                        {event.location}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex-shrink-0">
-                    <button className="btn-primary w-full lg:w-auto">
-                      Register Now
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
+      <section aria-labelledby="next" className="shell border-t border-border py-24 md:py-36">
+        <h2 id="next" className="display text-[clamp(2.4rem,5vw,5.4rem)]">Coming up</h2>
+        {upcoming.length === 0 ? (
+          <p className="lede mt-5 max-w-[44ch] md:text-xl">No public dates right now.</p>
+        ) : (
+          <ul className="mt-10 space-y-8">
+            {upcoming.map((e) => (
+              <li key={e.title} className="grid gap-2 md:grid-cols-[14rem_1fr_auto] md:items-baseline">
+                <time dateTime={e.date} className="text-lg text-muted-foreground">
+                  {new Date(`${e.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                </time>
+                <div><h3 className="text-2xl font-semibold tracking-[-0.02em]">{e.title}</h3><p className="text-muted-foreground">{e.where}</p></div>
+                <a href={e.link} target="_blank" rel="noopener noreferrer" className="text-link">Register<span className="sr-only"> for {e.title} (opens in a new tab)</span></a>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Past Events */}
-      <section className="py-20 bg-muted/30">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Past Events
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Catch up on previous sessions and presentations.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {pastEvents.map((event, index) => (
-              <motion.div
-                key={event.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-card border border-border rounded-xl p-6"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
-                    <event.icon className="h-6 w-6 text-muted-foreground" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      {event.type}
-                    </span>
-                    <h3 className="text-lg font-semibold text-foreground mt-1 mb-2">
-                      {event.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      {event.description}
-                    </p>
-                    <div className="flex gap-4 text-xs text-muted-foreground">
-                      <span>{event.date}</span>
-                      <span>{event.location}</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Speaking CTA */}
-      <section className="py-20">
-        <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent/80 p-12 md:p-16 text-center"
-          >
-            <Mic className="h-16 w-16 text-accent-foreground/20 mx-auto mb-6" />
-            <h2 className="text-3xl md:text-4xl font-bold text-accent-foreground mb-4">
-              Book Me to Speak
-            </h2>
-            <p className="text-lg text-accent-foreground/90 mb-8 max-w-2xl mx-auto">
-              Looking for a speaker on AI, digital transformation, or career development? 
-              I'd love to share insights with your audience.
-            </p>
-            <button className="inline-flex items-center px-8 py-4 bg-background text-foreground font-semibold rounded-xl hover:bg-background/90 transition-colors">
-              Inquire About Speaking
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </button>
-          </motion.div>
-        </div>
+          </ul>
+        )}
       </section>
     </Layout>
   );

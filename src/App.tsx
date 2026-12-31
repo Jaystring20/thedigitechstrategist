@@ -18,6 +18,7 @@ import VeriDIACase from "./pages/VeriDIACase";
 import MNHEyewearCase from "./pages/MNHEyewearCase";
 import CrediTradeCase from "./pages/CrediTradeCase";
 import CrediTradeDemo from "./pages/CrediTradeDemo";
+import BuildWithJA from "./pages/BuildWithJA";
 import SentraCase from "./pages/SentraCase";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/ventures/mnh-eyewear" element={<MNHEyewearCase />} />
           <Route path="/ventures/creditrade" element={<CrediTradeCase />} />
           <Route path="/creditrade" element={<CrediTradeDemo />} />
+          <Route path="/buildwithja" element={<BuildWithJA />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
