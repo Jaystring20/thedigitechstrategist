@@ -54,17 +54,33 @@ const About = () => {
                   </AnimatePresence>
                 </span>
               </h1>
+              <p className="text-xl font-semibold text-foreground mb-6">
+                I connect the parts.
+              </p>
               <p className="text-lg text-muted-foreground mb-6">
-                I'm a DigiTech Strategist and Product Architect. I build the product, the
-                growth engine and the team capability behind a business, with AI embedded
-                in each.
+                I'm Jeremiah Adeyemi, a Product Architect and DigiTech Strategist. I build
+                products, the growth systems behind them and the teams who run them, and I'm
+                building toward AI engineering.
+              </p>
+              <p className="text-lg text-muted-foreground mb-6">
+                I started with hardware. A mechatronics diploma taught me that mechanical,
+                electronic and control parts only work when they're integrated, and that faults
+                usually show up where parts meet. At CHI Limited I did that work every day: find
+                the fault, fix it, keep it running.
+              </p>
+              <p className="text-lg text-muted-foreground mb-6">
+                Marketing showed me what people respond to. Product work taught me how to choose
+                what to build. Teaching showed me where people get stuck. Each step was the same
+                skill: connecting parts that were built separately.
+              </p>
+              <p className="text-lg text-muted-foreground mb-6">
+                Now I build applied AI into products. My case study Sentra turns customer email
+                into themes, issues and severity, so a team can see the pattern behind the
+                complaints. VeriDIA turns lab results into plain English, checked against health
+                sources.
               </p>
               <p className="text-lg text-muted-foreground mb-8">
-                I started as an engineer, then moved through digital marketing, product
-                management and business development. Each step added to how products are
-                built, sold and scaled. I founded Digital Creatives Hub Ltd, shipped 15+
-                projects and products, closed school partnerships reaching around 50
-                schools, and trained 100+ educators in AI.
+                The tools evolved across industries and use cases. The work did not.
               </p>
               <a href="https://www.linkedin.com/in/jeremiah-adeyemi-b623b1100/" target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex">
                 Let's Connect
