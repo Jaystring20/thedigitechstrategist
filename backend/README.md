@@ -14,7 +14,7 @@ Replaces the Lovable database and email sender. **Not in use yet**: the site sti
 | `RESEND_WEBHOOK_SECRET` | From the Resend webhook, starts with `whsec_` |
 | `EMAIL_FROM` | `Jeremiah Adeyemi <blueprint@thedigitechstrategist.com>` |
 | `EMAIL_REPLY_TO` | The address that should receive replies |
-| `SITE_URL` | `https://thedigitechstrategist.com`, with no slash at the end |
+| `SITE_URL` | `https://www.thedigitechstrategist.com`, with no slash at the end |
 
 ## Going live, in order
 
