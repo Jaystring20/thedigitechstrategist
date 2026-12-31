@@ -55,7 +55,7 @@ export function ProductArchitectHero() {
 
           <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-[1.08] mb-4">
             I build the product,
-            <span className="text-accent"> the system that grows it,</span>
+            <span className="text-accent"> the system that grows it, </span>
             and the people who run it.
           </h1>
 
