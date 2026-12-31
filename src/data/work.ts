@@ -58,10 +58,10 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'viera-amber', name: 'Viera Amber', kind: 'Creative company', needs: ['brand', 'commerce'], image: vieraAmber, url: 'https://vieraamber.com',
-    line: 'Five businesses on one platform, with one identity and one shop.',
-    problem: 'Five businesses that would normally need five websites, and would drift apart soon after launch.',
-    built: ['One shared identity', 'Links between all five brands', 'One shop system'],
-    now: 'Five brands running on one platform instead of five.',
+    line: 'Four businesses on one platform, with one identity and one shop.',
+    problem: 'Four businesses that would normally need four websites, and would drift apart soon after launch.',
+    built: ['One shared identity', 'Links between all four brands', 'One shop system'],
+    now: 'Four brands running on one platform instead of four.',
     film: { src: vieraFilm, poster: vieraPoster, ratio: '4 / 3', caption: "A clip from Time Will Tell, Viera Amber's own film, which the site showcases." },
   },
   {
