@@ -1,0 +1,11 @@
+project_id = "thedigitechstrategist"
+
+# All three are called without a login: by the public form, by mail apps and by Resend.
+[functions.blueprint-signup]
+verify_jwt = false
+
+[functions.unsubscribe]
+verify_jwt = false
+
+[functions.resend-events]
+verify_jwt = false

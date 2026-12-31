@@ -19,7 +19,7 @@ const shifts = [
 ];
 
 const faqs = [
-  { q: 'What is in the Blueprint?', a: 'Seven short emails over seven days. Each one has a practical step: where your career is stuck, which AI tools are worth your time, how to describe what you do, and how to keep going.' },
+  { q: 'What is in the Blueprint?', a: 'A short PDF guide, sent to your email. You work through it over seven days: where your career is stuck, which AI tools are worth your time, how to describe what you do, and how to keep going.' },
   { q: 'Do I need to be technical?', a: 'No. You need an idea, the will to start and the patience to keep going.' },
   { q: 'Can I work with you one to one?', a: 'Yes. I help professionals choose a direction, tell their story clearly and plan the next move. Email me with where you are now and where you want to be.' },
   { q: 'How is BuildWithJA connected to The DigiTech Strategist?', a: "The DigiTech Strategist is me, Jeremiah Adeyemi. BuildWithJA is where I teach what I've learned from building." },
@@ -46,8 +46,8 @@ const Professionals = () => {
         <img src={cover} alt="Cover of The Professional Builder's Blueprint" loading="lazy" className="w-56 lg:w-full lg:max-w-sm" />
         <div>
           <h2 className="display text-[clamp(2.4rem,5vw,5.4rem)]">Start with seven days.</h2>
-          <p className="lede mt-5 max-w-[50ch]">The Professional Builder's Blueprint is a free email guide. You get one practical step a day.</p>
-          <BlueprintForm source="professionals-page" />
+          <p className="lede mt-5 max-w-[50ch]">The Professional Builder's Blueprint is a free PDF guide. Work through one practical step a day.</p>
+          <BlueprintForm source="offer-section" />
         </div>
       </section>
 

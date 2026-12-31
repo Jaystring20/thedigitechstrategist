@@ -73,7 +73,7 @@ const BuildWithJA = () => {
         <div>
           <h2 className="display text-[clamp(2.4rem,5vw,5.4rem)]">Seven days to start building.</h2>
           <p className="lede mt-5 max-w-[52ch]">
-            The Professional Builder's Blueprint is a free 7-day email guide. Each day has one practical step to help
+            The Professional Builder's Blueprint is a free 7-day PDF guide. Each day has one practical step to help
             you build with AI instead of just reading about it.
           </p>
           <BlueprintForm />

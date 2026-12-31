@@ -7,7 +7,10 @@ const schema = z.object({
   email: z.string().trim().email('Enter a full email address, like you@example.com').max(255, 'That email is too long'),
 });
 
-export function BlueprintForm({ source = 'home-offer-form' }: { source?: string }) {
+/** The database accepts only these two labels and rejects any other sign-up. */
+type Source = 'home-offer-form' | 'offer-section';
+
+export function BlueprintForm({ source = 'home-offer-form' }: { source?: Source }) {
   const [form, setForm] = useState({ name: '', email: '' });
   const [errors, setErrors] = useState<{ name?: string; email?: string; form?: string }>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
