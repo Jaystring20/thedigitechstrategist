@@ -42,7 +42,14 @@ export function ClientIndex() {
             <li key={s.name} className="border-t-2 border-foreground last:border-b-2">
               <a
                 href={s.url} target="_blank" rel="noopener noreferrer"
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'mouse') return;
+                  // Scrolling can bring a row under a still cursor, so place the preview here too.
+                  rawX.set(e.clientX + 28);
+                  rawY.set(e.clientY - 120);
+                  if (active === null) { x.jump(e.clientX + 28); y.jump(e.clientY - 120); }
+                  setActive(i);
+                }}
                 className="focus-ring group flex flex-wrap items-baseline justify-between gap-x-6 px-1 py-3 transition-[background-color,padding] duration-200 hover:bg-gold hover:pl-5 hover:text-[hsl(90_7%_8%)]"
               >
                 <span className="display text-[clamp(2.2rem,5vw,4.6rem)] !leading-[0.95]">{s.name}</span>
